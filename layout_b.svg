@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-26 -30 258 184" width="258mm" height="184mm">
+<!--
+  方案 B · 一体板排布（按实物尺寸重画） · 1:1 · 单位 mm
+  一体板实测 42.18 × 29.92，含电池总高约 9mm
+  底板 88 × 58，孔位 (5,5)(83,5)(5,53)(83,53)，柱 Ø5.5
+-->
+<defs>
+  <marker id="ar" markerWidth="1.8" markerHeight="1.6" refX="1.7" refY="0.8"
+          orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+    <path d="M0,0 L1.8,0.8 L0,1.6 z" fill="#5c6672"/>
+  </marker>
+  <style>
+    text{font-family:"Inter","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;fill:#23282f}
+    .pg{fill:#f7f9fb;stroke:#23282f;stroke-width:0.34}
+    .zone{fill:#e9eef4;stroke:#7c8695;stroke-width:0.2;stroke-dasharray:1.5,1}
+    .mod{fill:#dfe7f2;stroke:#4a6b8c;stroke-width:0.3}
+    .bat{fill:#eef2e6;stroke:#6f8a5e;stroke-width:0.22;stroke-dasharray:1.6,1.1}
+    .dim{fill:none;stroke:#5c6672;stroke-width:0.2;marker-start:url(#ar);marker-end:url(#ar)}
+    .ext{fill:none;stroke:#5c6672;stroke-width:0.16}
+    .lead{fill:none;stroke:#8b95a1;stroke-width:0.18}
+    .t1{font-size:5.2px;font-weight:700;letter-spacing:0.6}
+    .t2{font-size:2.2px;fill:#7c8695;letter-spacing:0.5}
+    .t3{font-size:2.1px;fill:#7c8695}
+    .t4{font-size:2.7px;font-weight:700;letter-spacing:0.3}
+    .n{font-size:2.05px;fill:#414b58}
+    .ns{font-size:1.85px;fill:#5a6470}
+    .zl{font-size:1.75px;fill:#4c5866;text-anchor:middle}
+    .zb{font-size:2.3px;fill:#2f3a47;text-anchor:middle;font-weight:700;letter-spacing:0.3}
+    .d{font-size:2.4px;fill:#3f4956;text-anchor:middle}
+    .num{font-size:2.6px;fill:#8a6d28;font-weight:700}
+    .hl{fill:#8a5a1e;font-weight:700}
+  </style>
+</defs>
+
+<rect x="-26" y="-30" width="258" height="184" fill="#fcfcfa"/>
+
+<text x="-24" y="-22" class="t1">方案 B · 一体板排布（实物尺寸）</text>
+<text x="-24" y="-14.5" class="t2">SINGLE-BOARD POWER　底板俯视 1 : 1　单位 mm</text>
+<text x="188" y="-14.5" class="t3" text-anchor="end">虚线为摆放参考，不切</text>
+<line x1="-24" y1="-10" x2="188" y2="-10" stroke="#cdd2d8" stroke-width="0.3"/>
+
+<!-- ===== 底板 ===== -->
+<rect x="0" y="0" width="88" height="58" rx="6" class="pg"/>
+
+<!-- 铜柱投影 -->
+<g>
+  <circle cx="5" cy="5" r="2.75" fill="#ecdfbc" stroke="#8a7333" stroke-width="0.3"/>
+  <circle cx="83" cy="5" r="2.75" fill="#ecdfbc" stroke="#8a7333" stroke-width="0.3"/>
+  <circle cx="5" cy="53" r="2.75" fill="#ecdfbc" stroke="#8a7333" stroke-width="0.3"/>
+  <circle cx="83" cy="53" r="2.75" fill="#ecdfbc" stroke="#8a7333" stroke-width="0.3"/>
+</g>
+<g fill="#ffffff" stroke="#23282f" stroke-width="0.3">
+  <circle cx="5" cy="5" r="1.6"/><circle cx="83" cy="5" r="1.6"/>
+  <circle cx="5" cy="53" r="1.6"/><circle cx="83" cy="53" r="1.6"/>
+</g>
+
+<!-- ① ESP32 竖放 -->
+<rect x="8.25" y="3.5" width="25.5" height="51.5" rx="1" class="zone"/>
+<text class="num" x="9.7" y="7.4">①</text>
+<text class="zb" x="17.6" y="29.25" transform="rotate(-90 17.6 29.25)">ESP32 · 竖放</text>
+<text class="zl" x="22.8" y="29.25" transform="rotate(-90 22.8 29.25)">25.5 × 51.5　针脚朝上</text>
+
+<!-- ③ 电池（压在 ② 下面） -->
+<rect x="37" y="5" width="30" height="48" rx="1.2" class="bat"/>
+<text class="num" x="38.4" y="9">③</text>
+<text class="zl" x="52" y="12.2" style="fill:#5f7a4e">30 × 48</text>
+<text class="zb" x="52" y="48.6" style="fill:#4d6b3e;font-size:2.1px">③ 电池 30 × 48 × 9</text>
+<text class="zl" x="52" y="52.2" style="fill:#6f8a5e;font-size:1.6px">压在 ② 下面</text>
+
+<!-- ② 一体板 -->
+<rect x="35" y="14" width="42.18" height="29.92" rx="0.8" class="mod"/>
+<text class="num" x="36.4" y="18">②</text>
+<text class="zb" x="56.1" y="36.2" style="font-size:2.4px">充放电一体板</text>
+<text class="zl" x="56.1" y="40" style="font-size:1.9px">42.18 × 29.92　含电池总高 9</text>
+<!-- 四角安装孔 -->
+<g fill="#ffffff" stroke="#4a6b8c" stroke-width="0.22">
+  <circle cx="37.6" cy="16.6" r="1.1"/><circle cx="74.6" cy="16.6" r="1.1"/>
+  <circle cx="37.6" cy="41.3" r="1.1"/><circle cx="74.6" cy="41.3" r="1.1"/>
+</g>
+<!-- Type-C 朝右 -->
+<rect x="76.9" y="24" width="3.4" height="7.4" fill="#8b95a1" stroke="#4c5866" stroke-width="0.2"/>
+<text x="78.4" y="35.4" class="ns" style="font-size:1.7px;fill:#414b58">Type-C</text>
+<text x="78.4" y="38" class="ns" style="font-size:1.7px;fill:#414b58">朝右出线</text>
+
+<!-- 尺寸 -->
+<line class="ext" x1="0" y1="58" x2="0" y2="63.5"/>
+<line class="ext" x1="88" y1="58" x2="88" y2="63.5"/>
+<line class="dim" x1="0" y1="62" x2="88" y2="62"/>
+<text x="44" y="60.6" class="d" style="font-size:2.2px">88</text>
+
+<line class="ext" x1="0" y1="0" x2="-6.5" y2="0"/>
+<line class="ext" x1="0" y1="58" x2="-6.5" y2="58"/>
+<line class="dim" x1="-5" y1="0" x2="-5" y2="58"/>
+<text x="-7.2" y="29" class="d" transform="rotate(-90 -7.2 29)">58</text>
+
+<!-- 横向尺寸链 -->
+<line class="ext" x1="8.25" y1="3.5" x2="8.25" y2="-3.2"/>
+<line class="ext" x1="33.75" y1="3.5" x2="33.75" y2="-3.2"/>
+<line class="dim" x1="8.25" y1="-1.8" x2="33.75" y2="-1.8"/>
+<text x="21" y="-2.9" class="d" style="font-size:2.1px">25.5</text>
+
+<line class="ext" x1="35" y1="14" x2="35" y2="-6.6"/>
+<line class="ext" x1="77.18" y1="14" x2="77.18" y2="-6.6"/>
+<line class="dim" x1="35" y1="-5.4" x2="77.18" y2="-5.4"/>
+<text x="56.1" y="-6.5" class="d" style="font-size:2.1px">42.18</text>
+
+<!-- 右侧文字 -->
+<text x="96" y="-3" class="t4">一、尺寸重算</text>
+<text x="96" y="3.4" class="n">一体板实测 <tspan class="hl">42.18 × 29.92</tspan>，含电池总高约 9。</text>
+<text x="96" y="8.8" class="n">旧稿按 45 × 28 估的，实际窄了 2.8mm。</text>
+<text x="96" y="14.2" class="n">ESP32 竖放 25.5 + 板宽 42.18 = 67.68</text>
+<text x="96" y="19.6" class="n">铜柱之间净宽 72.5，<tspan class="hl">横排余 4.8mm</tspan>。</text>
+<text x="96" y="25" class="n">旧稿只剩 2mm，现在不用硬卡了。</text>
+<text x="96" y="30.4" class="n">右侧那格因此空出 46 × 54，电池才有地方放。</text>
+
+<text x="96" y="39" class="t4">二、高度够不够</text>
+<text x="96" y="45.4" class="n">腔体净高 20，但屏从顶板吊下来 3.5，</text>
+<text x="96" y="50.8" class="n">屏底下只剩 <tspan class="hl">16.5</tspan> 可用——电池只能塞这层。</text>
+<text x="96" y="56.2" class="n">板 + 泡棉 + PCB + 元件 = 5.8，余下的才是电池厚度。</text>
+
+<!-- ===== 剖面 ===== -->
+<text x="0" y="67.5" class="t4">三、装配剖面</text>
+<text x="26" y="67.5" class="t3">1 : 1　左：ESP32 侧　右：电池 + 一体板</text>
+
+<rect x="0" y="93" width="88" height="3" fill="#3a4048" stroke="#23282f" stroke-width="0.25"/>
+<rect x="0" y="71" width="88" height="2" fill="#3a4048" stroke="#23282f" stroke-width="0.25"/>
+
+<!-- ESP32：PCB + 排针 -->
+<rect x="8.25" y="87.4" width="25.5" height="5.6" fill="#1f3a30" stroke="#12241d" stroke-width="0.2"/>
+<g stroke="#12161c" stroke-width="0.7">
+  <line x1="11" y1="87.4" x2="11" y2="78.4"/><line x1="16" y1="87.4" x2="16" y2="78.4"/>
+  <line x1="21" y1="87.4" x2="21" y2="78.4"/><line x1="26" y1="87.4" x2="26" y2="78.4"/>
+  <line x1="31" y1="87.4" x2="31" y2="78.4"/>
+</g>
+<text x="21" y="76.6" class="zl" style="font-size:1.7px;fill:#3d4a57">ESP32 + 排针 + 杜邦头 14.1</text>
+
+<!-- 电池 / 泡棉 / 一体板 -->
+<rect x="37" y="84" width="30" height="9" fill="#dfe9d2" stroke="#6f8a5e" stroke-width="0.25"/>
+<rect x="37" y="83" width="30" height="1" fill="#f0e6cf" stroke="#b9a271" stroke-width="0.15"/>
+<rect x="35" y="81.4" width="42.18" height="1.6" fill="#22303f" stroke="#12181f" stroke-width="0.2"/>
+<g fill="#3c4d5f" stroke="#1a232c" stroke-width="0.15">
+  <rect x="56" y="78.2" width="6" height="3.2"/><rect x="64" y="78.6" width="4" height="2.8"/>
+  <rect x="70" y="78.2" width="3" height="3.2"/><rect x="40" y="78.8" width="5" height="2.6"/>
+</g>
+<text x="52" y="89.6" class="zl" style="fill:#4d6b3e;font-size:1.7px">电池 9</text>
+<text x="52" y="83.3" class="zl" style="fill:#8a7333;font-size:1.2px">泡棉</text>
+
+<!-- OLED -->
+<rect x="56.1" y="73" width="27" height="3.5" fill="#1b2027" stroke="#0e1116" stroke-width="0.2"/>
+<text x="69.6" y="75.6" class="zl" style="fill:#c9d6e6;font-size:1.6px">屏 3.5</text>
+
+<!-- 净高虚线 -->
+<line x1="44" y1="76.5" x2="89" y2="76.5" stroke="#b04a4a" stroke-width="0.18" stroke-dasharray="1.4,1"/>
+
+<!-- 剖面标注 -->
+<line class="lead" x1="83" y1="74.75" x2="89" y2="72.4"/>
+<text x="89.6" y="72.9" class="ns" style="font-size:1.8px">上盖 2</text>
+<line class="lead" x1="77.2" y1="79.6" x2="89" y2="78.6"/>
+<text x="89.6" y="79.1" class="ns" style="font-size:1.8px">板 1.6 + 元件 3.2</text>
+<line class="lead" x1="67" y1="86" x2="89" y2="85.6"/>
+<text x="89.6" y="86.1" class="ns" style="font-size:1.8px">泡棉 1 + 电池 9</text>
+<line class="lead" x1="88" y1="94.5" x2="89" y2="94.5"/>
+<text x="89.6" y="95" class="ns" style="font-size:1.8px">底板 3</text>
+
+<!-- 尺寸：16.5 / 20 -->
+<line class="ext" x1="0" y1="93" x2="-9" y2="93"/>
+<line class="dim" x1="-7" y1="93" x2="-7" y2="76.5"/>
+<text x="-8.4" y="84.8" class="d" transform="rotate(-90 -8.4 84.8)" style="font-size:2px;fill:#a03b3b">16.5 可用</text>
+
+<line class="ext" x1="0" y1="73" x2="-14" y2="73"/>
+<line class="dim" x1="-12" y1="93" x2="-12" y2="73"/>
+<text x="-13.4" y="83" class="d" transform="rotate(-90 -13.4 83)" style="font-size:2px">20 柱间</text>
+
+<!-- ===== 电池表 ===== -->
+<text x="0" y="105" class="t4">四、电池选哪个（右格 46 × 54 都放得下，卡的是厚度）</text>
+
+<g stroke="#c8ced6" stroke-width="0.18">
+  <line x1="0" y1="108.6" x2="196" y2="108.6"/>
+  <line x1="0" y1="114.8" x2="196" y2="114.8"/>
+  <line x1="0" y1="121" x2="196" y2="121"/>
+  <line x1="0" y1="127.2" x2="196" y2="127.2"/>
+  <line x1="0" y1="133.4" x2="196" y2="133.4"/>
+  <line x1="0" y1="139.6" x2="196" y2="139.6"/>
+</g>
+<text x="0" y="112.9" class="ns" style="fill:#8a6d28;font-weight:700">电池</text>
+<text x="46" y="112.9" class="ns" style="fill:#8a6d28;font-weight:700">尺寸 mm</text>
+<text x="80" y="112.9" class="ns" style="fill:#8a6d28;font-weight:700">标称容量</text>
+<text x="108" y="112.9" class="ns" style="fill:#8a6d28;font-weight:700">堆多高</text>
+<text x="134" y="112.9" class="ns" style="fill:#8a6d28;font-weight:700">屏下余量</text>
+<text x="160" y="112.9" class="ns" style="fill:#8a6d28;font-weight:700">续航@8mA</text>
+<text x="188" y="112.9" class="ns" style="fill:#8a6d28;font-weight:700">结论</text>
+
+<text x="0" y="119.1" class="ns">803040（随板带）</text>
+<text x="46" y="119.1" class="ns">30 × 40 × 8</text>
+<text x="80" y="119.1" class="ns">1000mAh</text>
+<text x="108" y="119.1" class="ns">13.8</text>
+<text x="134" y="119.1" class="ns">2.7</text>
+<text x="160" y="119.1" class="ns">5 天</text>
+<text x="188" y="119.1" class="ns">省事</text>
+
+<text x="0" y="125.3" class="ns" style="font-weight:700;fill:#8a5a1e">903048（推荐）</text>
+<text x="46" y="125.3" class="ns" style="font-weight:700;fill:#8a5a1e">30 × 48 × 9</text>
+<text x="80" y="125.3" class="ns" style="font-weight:700;fill:#8a5a1e">1200mAh</text>
+<text x="108" y="125.3" class="ns" style="font-weight:700;fill:#8a5a1e">14.8</text>
+<text x="134" y="125.3" class="ns" style="font-weight:700;fill:#8a5a1e">1.7</text>
+<text x="160" y="125.3" class="ns" style="font-weight:700;fill:#8a5a1e">6 天</text>
+<text x="188" y="125.3" class="ns" style="font-weight:700;fill:#8a5a1e">甜点</text>
+
+<text x="0" y="131.5" class="ns">103450</text>
+<text x="46" y="131.5" class="ns">34 × 50 × 10</text>
+<text x="80" y="131.5" class="ns">1800mAh</text>
+<text x="108" y="131.5" class="ns">15.8</text>
+<text x="134" y="131.5" class="ns">0.7</text>
+<text x="160" y="131.5" class="ns">9 天</text>
+<text x="188" y="131.5" class="ns" style="fill:#a03b3b">太挤</text>
+
+<text x="0" y="137.7" class="ns" style="fill:#8a95a3">402030（原设计）</text>
+<text x="46" y="137.7" class="ns" style="fill:#8a95a3">30 × 20 × 4</text>
+<text x="80" y="137.7" class="ns" style="fill:#8a95a3">240mAh</text>
+<text x="108" y="137.7" class="ns" style="fill:#8a95a3">9.8</text>
+<text x="134" y="137.7" class="ns" style="fill:#8a95a3">6.7</text>
+<text x="160" y="137.7" class="ns" style="fill:#8a95a3">1.2 天</text>
+<text x="188" y="137.7" class="ns" style="fill:#8a95a3">别用</text>
+
+<text x="0" y="147.4" class="n" style="fill:#7c8695">续航按平均 8mA 估：一体板待机 4-6mA + ESP32 睡 0.8mA + 亮屏那几秒。买到手先量空载电流，再按 容量 ÷ 电流 ÷ 24 重算。</text>
+</svg>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>装配与粘合 · 每个件贴哪一面</title>
+<style>
+  :root{
+    --bg:#0d1117; --card:#111827; --line:#2b3648;
+    --text:#e6edf3; --muted:#8b9bb4; --gold:#d9b26a; --blue:#5b7cfa;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Microsoft YaHei",Arial,sans-serif;line-height:1.75}
+  .wrap{max-width:940px;margin:0 auto;padding:48px 24px 80px}
+  .eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px}
+  h1{font-size:34px;margin:12px 0 8px}
+  h2{font-size:21px;margin:44px 0 14px;padding-left:12px;border-left:3px solid var(--gold)}
+  h3{font-size:16px;margin:0 0 6px}
+  p{color:#cbd5e1}
+  .lead{font-size:16px;color:var(--muted);max-width:720px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:18px 0}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--gold);font-weight:600;white-space:nowrap}
+  td:first-child{white-space:nowrap;color:#dce6f4}
+  td:last-child{color:var(--muted);white-space:nowrap}
+  code{background:#1f2937;border-radius:5px;padding:2px 6px;color:#a5d6ff;font-family:Consolas,monospace;font-size:13px}
+  .part{border-left:3px solid #3c4a63;padding-left:16px;margin:26px 0}
+  .part h3{color:var(--gold);font-size:17px}
+  .part ul{margin:8px 0 0;padding-left:20px;color:#cbd5e1;font-size:14.5px}
+  .part li{margin:5px 0}
+  .part li b{color:#e6edf3}
+  .warn{border-left:3px solid #ff6b6b;padding-left:14px;color:#ffc2c2}
+  .ok{border-left:3px solid #7bd88f;padding-left:14px}
+  .tip{border-left:3px solid var(--gold);padding-left:14px;color:#e8d9b8}
+  figure{margin:0}
+  figcaption{color:var(--muted);font-size:12.5px;margin-top:8px;text-align:center}
+  a{color:var(--gold)}
+  .files{display:flex;flex-wrap:wrap;gap:10px}
+  .files a{padding:8px 14px;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:#16223a;font-size:14px}
+  @media(max-width:720px){h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="eyebrow">ASSEMBLY · 装配工艺</div>
+<h1>每个件贴哪一面，用多少胶</h1>
+<p class="lead">全机十个零件，三件靠螺丝和螺纹（上盖、底板、铜柱），其余七件全要贴。胶贴错面比不贴更糟——1mm 的胶就能让屏漏光、让触摸失灵、让电池两年后拆不下来。</p>
+
+<h2>一、先看总表</h2>
+<div class="card">
+  <table>
+    <tr><th>零件</th><th>怎么固定</th><th>贴哪一面</th><th>用什么</th><th>以后能不能拆</th></tr>
+    <tr><td>上盖 2.8mm</td><td>4 颗 M3×8 拧进铜柱</td><td><b>不粘</b></td><td>—</td><td>能，拧四颗</td></tr>
+    <tr><td>底板 2.8mm</td><td>4 颗 M3×8 从背面穿上来</td><td><b>不粘</b></td><td>—</td><td>能</td></tr>
+    <tr><td>铜柱 ×4</td><td>螺纹，双通</td><td><b>不粘</b></td><td>—</td><td>能</td></tr>
+    <tr><td>0.96 寸屏</td><td>两条胶带贴在 PCB 上下边</td><td>玻璃朝外，贴上盖内表面</td><td>0.15mm 薄双面胶</td><td>半可拆，要撬</td></tr>
+    <tr><td>黑色导电布 Ø18</td><td>自带导电胶</td><td>上盖内表面，正对印刷圈</td><td>双面导电，哑光黑</td><td>一次性，撕了就废</td></tr>
+    <tr><td>TTP223</td><td>薄胶压住，或胶布绑住</td><td>感应面朝下，压住导电布</td><td>0.15mm 薄胶 / 醋酸胶布</td><td>能，剪带子</td></tr>
+    <tr><td>ESP32</td><td>VHB 垫到 3mm</td><td>元件面朝下，贴两条排针座下面</td><td>3mm 泡棉胶</td><td>半可拆</td></tr>
+    <tr><td>TP4056</td><td>两条 VHB</td><td>背面（无元件面）贴底板</td><td>1mm VHB</td><td>半可拆，中间能撬</td></tr>
+    <tr><td>稳压模块</td><td>一小片 VHB</td><td>背面贴底板</td><td>1mm VHB</td><td>半可拆</td></tr>
+    <tr><td>402030 电池</td><td>两条 VHB + 拉手</td><td>背面铝塑膜贴底板</td><td>1mm VHB</td><td>能，拉拉手</td></tr>
+  </table>
+</div>
+
+<h2>二、层叠关系</h2>
+<div class="card">
+<figure>
+<svg viewBox="0 0 880 264" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Microsoft YaHei',Arial">
+  <!-- ① 上盖侧 -->
+  <text x="0" y="16" fill="#d9b26a" font-size="13" font-weight="600">① 上盖这一侧</text>
+  <text x="120" y="16" fill="#8b9bb4" font-size="10.5">玻璃朝外，贴在上盖内表面</text>
+
+  <rect x="118" y="30" width="180" height="16" fill="#1b2333" stroke="#5a6a86"/>
+  <rect x="118" y="46" width="180" height="11" fill="#0a1018" stroke="#4f6b8f"/>
+  <rect x="118" y="57" width="180" height="13" fill="#16233a" stroke="#4f6b8f"/>
+  <rect x="118" y="70" width="180" height="20" fill="#1f2b3f" stroke="#4f6b8f"/>
+  <line x1="140" y1="90" x2="140" y2="106" stroke="#7b8ea8"/>
+  <line x1="166" y1="90" x2="166" y2="106" stroke="#7b8ea8"/>
+  <line x1="192" y1="90" x2="192" y2="106" stroke="#7b8ea8"/>
+  <line x1="218" y1="90" x2="218" y2="106" stroke="#7b8ea8"/>
+  <line x1="244" y1="90" x2="244" y2="106" stroke="#7b8ea8"/>
+  <line x1="270" y1="90" x2="270" y2="106" stroke="#7b8ea8"/>
+
+  <text x="110" y="42" fill="#dce6f4" font-size="10.5" text-anchor="end">上盖 2.0</text>
+  <text x="110" y="54.6" fill="#a5d6ff" font-size="10.5" text-anchor="end">玻璃 1.4</text>
+  <text x="110" y="67" fill="#a5d6ff" font-size="10.5" text-anchor="end">屏 PCB 1.6</text>
+  <text x="110" y="83" fill="#a5d6ff" font-size="10.5" text-anchor="end">排针座 2.5</text>
+
+  <path d="M306 46 h8 v44 h-8" fill="none" stroke="#d9b26a" stroke-width="1"/>
+  <text x="320" y="63" fill="#e8d9b8" font-size="10.5">屏共占 5.5</text>
+  <text x="320" y="78" fill="#8b9bb4" font-size="10.5">屏下还剩 14.5</text>
+
+  <!-- ② 底板侧 -->
+  <text x="470" y="16" fill="#d9b26a" font-size="13" font-weight="600">② 底板这一侧</text>
+  <text x="590" y="16" fill="#8b9bb4" font-size="10.5">元件面朝下，垫高到 3.0</text>
+
+  <rect x="578" y="30" width="180" height="100" fill="#1a2333" stroke="#4f6b8f"/>
+  <rect x="578" y="130" width="180" height="13" fill="#16302a" stroke="#4f8f7a"/>
+  <rect x="578" y="143" width="180" height="24" fill="#3a2f14" stroke="#c8a86a"/>
+  <rect x="578" y="167" width="180" height="24" fill="#1b2333" stroke="#5a6a86"/>
+
+  <line x1="600" y1="30" x2="600" y2="12" stroke="#7b8ea8"/>
+  <line x1="626" y1="30" x2="626" y2="12" stroke="#7b8ea8"/>
+  <line x1="652" y1="30" x2="652" y2="12" stroke="#7b8ea8"/>
+  <line x1="704" y1="30" x2="704" y2="12" stroke="#7b8ea8"/>
+  <line x1="730" y1="30" x2="730" y2="12" stroke="#7b8ea8"/>
+
+  <text x="570" y="84" fill="#a5d6ff" font-size="10.5" text-anchor="end">杜邦母头 12.5</text>
+  <text x="570" y="140" fill="#8fd8c0" font-size="10.5" text-anchor="end">ESP32 PCB 1.6</text>
+  <text x="570" y="158" fill="#e8d9b8" font-size="10.5" text-anchor="end">泡棉垫 3.0</text>
+  <text x="570" y="182" fill="#dce6f4" font-size="10.5" text-anchor="end">底板 3.0</text>
+
+  <path d="M766 30 h8 v137 h-8" fill="none" stroke="#d9b26a" stroke-width="1"/>
+  <text x="780" y="92" fill="#e8d9b8" font-size="10.5">到板面</text>
+  <text x="780" y="108" fill="#e8d9b8" font-size="10.5">共 17.1</text>
+
+  <text x="0" y="212" fill="#cbd5e1" font-size="11">左右两条竖线同一比例。屏只占 5.5，ESP32 那侧要 17.1，腔体一共只有 20——</text>
+  <text x="0" y="229" fill="#cbd5e1" font-size="11">屏在平面图上压住的那 3.5mm 里，不能出现杜邦母头。</text>
+  <text x="0" y="252" fill="#6b7a92" font-size="10">纵向 1:8，横向不按比例；数字是实的。</text>
+</svg>
+<figcaption>同一纵向比例下的两条竖线：上面是屏往下悬，下面是 ESP32 往上堆。</figcaption>
+</figure>
+</div>
+
+<h2>三、上盖这一侧</h2>
+
+<div class="part">
+  <h3>1. 屏：只用 0.15mm 的薄胶，别用 VHB</h3>
+  <ul>
+    <li><b>贴哪面</b>：上盖<b>内表面</b>（朝腔体那一面），玻璃正对窗口。</li>
+    <li><b>为什么不能用 1mm VHB</b>：胶把屏从亚克力上推开 1mm，侧面看是一道缝，正面看显示区四周会有一圈虚边，屏亮时最明显。</li>
+    <li><b>胶贴哪两条</b>：模块 27.3 见方，玻璃只有 19.3 高，上下各剩 4mm 的 PCB 光板——胶剪成两条 8×20，就贴在这两条带上。<b>窗口只有 23.5×12.5，胶条不能进窗口范围</b>，否则边缘会露出来。</li>
+    <li><b>对位</b>：显示区 21.7×10.9，窗口 23.5×12.5，四周只有 0.9mm 余量。先别撕胶，把模块搁上去，从正面看四边黑边一样宽再按下去。偏 1mm 就有一边被切掉。</li>
+    <li><b>排针朝向</b>：4P 排针朝上边（y 小的那一侧），朝下会撞到下面的触摸模块。</li>
+    <li><b>灰尘</b>：贴之前在台灯侧光下看一眼，玻璃和亚克力之间夹一粒灰，亮屏就是一个亮斑。用气吹或一条胶带粘掉。</li>
+  </ul>
+</div>
+
+<div class="part">
+  <h3>2. 电极：用黑色导电布，不能用裸铜箔</h3>
+  <ul>
+    <li><b>位置</b>：圆心 (69.6, 45)，就是正面那个 Ø13.6 印刷圈的正后方。</li>
+    <li><b>为什么不铺铜箔</b>：这块的遮光油墨被挖空了（直径 Ø18 内不印），你贴一张裸铜箔上去，从正面隔着 2.8mm 板看就是一块金属反光的圆盘。房间里一开灯就看得见，暗处被屏一照更明显。</li>
+    <li><b>用什么</b>：<b>黑色导电布胶带</b>，剪 Ø18，要双面导电的那种。哑光黑那面朝板、负责遮光，导电面当电极，一层顶两层，厚度只有 0.1。</li>
+    <li><b>退一步的方案</b>：买不到双面导电布，就用一片 Ø18 的黑色遮光 PET 胶带贴住挖空区，再把 Ø12 铜箔贴在它上面。厚度多 0.05，一样能用。</li>
+    <li><b>尺寸 Ø18</b>：不是比画上的圈随便剪大，是<b>正好盖满不印遮光的那块</b>。小了，边缘那圈裸板会漏光，暗处能看到一圈亮边；大了，压到外面的遮光油墨上，黑对黑看不出来，也不碍事。</li>
+    <li><b>贴法</b>：用指甲从圆心往外压，把气泡赶干净。有气泡的地方电容会变，触摸时灵时不灵。</li>
+  </ul>
+</div>
+
+<div class="part">
+  <h3>3. TTP223：只能用薄胶，不能用 1mm VHB</h3>
+  <ul>
+    <li><b>朝向</b>：<b>感应面朝下</b>，压在导电布上。先确认哪一面是感应面：通电，手指隔一张纸分别靠近两面，有反应的那面就是。</li>
+    <li><b>胶只能用薄的</b>：1mm 的 VHB 会把感应面抬离电极，中间多一层空气加一层胶，灵敏度掉一半，隔 2.8mm 亚克力就基本没反应。用贴屏那一卷 <b>0.15mm 薄双面胶</b>，剪两小片贴在模块两端的边沿，把中间压到电极上，这才是"零间隙"。</li>
+    <li><b>不想用胶</b>：剪一条 10mm 宽的醋酸胶布，横跨模块两端，两头粘在亚克力上，把它"绑"在板上。要拆剪断就行——好处是永远不担心胶层。</li>
+    <li><b>电连接</b>：感应面直接压住导电布，导电布就是这块"外接电极"，不用焊。如果模块的感应焊盘在另一面，剪一条 6mm 宽的导电布从圆片边缘引过来压在焊盘上。</li>
+    <li><b>先测再装，别等封盖</b>：2.8mm 板已经贴着 TTP223 的上限。电极贴好、模块压上、通电，手指隔着装好的板按一下，看模块指示灯。不亮就把导电布从 Ø18 加到 Ø22（黑对黑，看不出边界），还不行就换 <b>TTP223B</b>，它比 TTP223 灵敏一档。</li>
+    <li><b>高度</b>：模块 1.6 + 电极 0.1 = 1.7，离屏那一侧还有 1.8 的余量，不会打架。</li>
+  </ul>
+</div>
+
+<h2>四、底板这一侧</h2>
+
+<div class="part">
+  <h3>4. ESP32：唯一一件不能直接贴平的</h3>
+  <ul>
+    <li><b>问题</b>：针脚朝上放，板子其实是被<b>屏蔽罩和 USB 座</b>顶起来的，板面离底板 3mm，1mm 的 VHB 根本够不着底。</li>
+    <li><b>做法</b>：VHB 贴在<b>两条排针塑胶座的正下方</b>，垫到 3mm——1mm 的叠三层，或者直接买一卷 3mm 亚克力泡棉胶，一条到位。压下去泡棉被压实，屏蔽罩轻轻抵住底板。屏蔽罩是平的，等于一个天然支点，板子不会翘。</li>
+    <li><b>位置</b>：(8,10) 起，51.5 × 25.5，<b>元件面朝下</b>，USB 座朝左，插线从左边开口伸进来。</li>
+    <li><b>别把线压在板下</b>：屏蔽罩接地，压到裸线就短路。所有走线绕到板子外面。</li>
+    <li><b>别贴满</b>：只贴两条，以后要拆还能撬。中间贴满，拆的时候板子会跟着变形。</li>
+  </ul>
+</div>
+
+<div class="part">
+  <h3>5. TP4056：两条胶，中间留空</h3>
+  <ul>
+    <li><b>贴哪面</b>：背面（没有元件那一面）贴底板，位置 (8,38)，25×16。</li>
+    <li><b>方向</b>：Type-C 朝左，和 ESP32 的 USB 共用左边那个开口，两根线都从左边出来。</li>
+    <li><b>胶怎么贴</b>：两条 8mm 宽的 1mm VHB，贴在板子长边的两端，<b>中间留 10mm 空档</b>。留空就是为了以后能从中间下刀撬。</li>
+    <li><b>别盖焊盘</b>：B+/B-/OUT 那几个焊盘要插线，胶压上去就插不进去了。贴之前把胶对着光比一下位置。</li>
+  </ul>
+</div>
+
+<div class="part">
+  <h3>6. 稳压模块：一小片就够</h3>
+  <ul>
+    <li><b>位置</b>：ESP32 下方、TP4056 右边那格，(40,40)，11×9。</li>
+    <li><b>胶</b>：5×5 的一小片 1mm VHB，贴在无元件的那一面。模块只有指甲盖大，胶别贴满。</li>
+    <li><b>方向</b>：三根针朝天，方便插杜邦线。针朝下就顶到底板了。</li>
+  </ul>
+</div>
+
+<div class="part">
+  <h3>7. 电池：两条胶 + 一条拉手</h3>
+  <ul>
+    <li><b>贴哪面</b>：铝塑膜那一面贴底板，位置 (62,14)，20×30。</li>
+    <li><b>胶</b>：两条 8×20 的 1mm VHB，贴在电池长边的两端。</li>
+    <li><b>先放拉手</b>：贴之前，在电池底下垫一条 8cm 长的棉线或细胶带，两头各留 15mm 露在电池外。两年后换电池一拉就开，不用拿刀撬——铝塑膜被撬破，这块电池就废了，还有起火风险。</li>
+    <li><b>别贴满整面</b>：满贴以后电池一鼓就顶屏，拆的时候必破。两端受力、中间能喘气，反而更稳。</li>
+  </ul>
+</div>
+
+<h2>五、三处不用胶</h2>
+<div class="card">
+  <p><b>铜柱</b>：M3×8 从底板背面穿上来拧进柱里，靠螺纹。想防松点一点指甲油，别用 502（会把螺纹粘死，以后拧不出来）。</p>
+  <p><b>上盖</b>：4 颗 M3×8 压紧。<b>上盖和铜柱之间不要垫任何东西</b>——垫 0.5mm 的垫片，净空就少 0.5，屏会顶到杜邦头。</p>
+  <p style="margin-bottom:0"><b>底板</b>：靠螺丝头压住。背面那四个凸出来的头就是脚，机器站在这四个点上。</p>
+</div>
+
+<h2>六、胶本身的五条规矩</h2>
+<div class="card">
+  <p><b>1. 擦。</b>亚克力用酒精棉片，PCB 用酒精加棉签，电池背面擦完等一分钟挥发。有油有灰，VHB 只能发挥三成粘性——大部分"贴不住"都是这一步省了。</p>
+  <p><b>2. 裁。</b>VHB 用剪刀会粘刀，改用美工刀在蜡纸背面划，撕蜡纸的时候顺带就分开了。</p>
+  <p><b>3. 压。</b>贴上后手指压 30 秒，重点压边角。<b>24 小时后才到最大强度</b>，所以装完当天别晃它。</p>
+  <p><b>4. 只贴边，不贴满。</b>留空是为了以后能撬，也让平整的面真正贴合——中间贴满，边缘反而翘。</p>
+  <p style="margin-bottom:0"><b>5. 冬天先暖一下。</b>低于 10℃ 时 VHB 初粘很差，先在暖气边放十分钟再贴。</p>
+</div>
+
+<h2>七、这四种别用</h2>
+<div class="card">
+  <p class="warn"><b>502</b>：渗进亚克力会发白起雾，正好毁在面板上；而且脆，一磕就开，拆的时候只能上刀。</p>
+  <p class="warn"><b>热熔胶</b>：夏天车里 60℃ 就软，ESP32 会移位，线跟着被扯。</p>
+  <p class="warn"><b>几块钱一卷的普通泡棉胶</b>：半年后自己掉，掉的还是胶那一面，亚克力上留一层洗不掉的胶印。</p>
+  <p class="warn" style="margin-bottom:0"><b>玻璃胶 / 硅酮</b>：固化要一天，还放醋酸，对铜箔和焊点都不友好。</p>
+</div>
+
+<h2>八、粘之前先干试一遍</h2>
+<div class="card">
+  <p>螺丝拧上 → ESP32、TP4056、稳压、电池摆进去（<b>都不撕胶</b>）→ 屏和触摸模块放上盖（<b>也不撕胶</b>）→ 合盖拧两颗螺丝 → 从侧面和开口看进去，确认没有东西顶住。都对了再一件一件撕胶。</p>
+  <p class="tip"><b>重点看一处：屏下面那 3.5mm。</b>屏连排针悬在上盖下 5.5，屏底到板面只剩 14.5；ESP32 那侧 3.0（垫高）+ 1.6（板）+ 12.5（母头）= 17.1。<b>差 2.6，插着母头一定顶屏。</b>屏在平面图上正好压住 ESP32 右端约 3.5mm，也就是最边上 1–2 个针位——那几个位置别插母头。</p>
+  <p class="tip" style="margin-bottom:0">干试时如果母头顶到屏，两个办法：换 <b>90° 弯头杜邦线</b>（高度从 12.5 降到 3 左右），或者<b>把那 4 根线直接焊在排针上</b>，不要母头。别硬压——屏是玻璃的，压出内伤当场看不出来，装好以后某一列像素不亮。</p>
+</div>
+
+<h2>文件</h2>
+<div class="card files">
+  <a href="index.html">index.html · 制作说明与采购</a>
+  <a href="setup.html">setup.html · 环境与烧录</a>
+  <a href="battery_case.svg">battery_case.svg · 加工图</a>
+  <a href="acrylic_cut.svg">acrylic_cut.svg · 纯切割图</a>
+</div>
+
+</div>
+</body>
+</html>

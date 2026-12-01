@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -50 252 228" width="252mm" height="228mm">
+<!--
+  亚克力加工图 · 1:1 · 单位 mm
+  ① 上盖 2mm ｜ ② 底板 3mm ｜ 4 x M3x20 双通铜柱 ｜ 4 x M3x8 盘头螺丝
+  叠层：2 + 20 + 3 = 25，净空 20
+  过孔 Ø3.2 @ (5,5)(83,5)(5,53)(83,53)，孔心距边 5，孔距 78 x 48，圆角 R6
+  开窗 23.5 x 12.5 R1.5 @ (57.85,15.75)；触摸圈 Ø13.6 @ (69.6,45) 雕刻
+-->
+<defs>
+  <marker id="ar" markerWidth="1.8" markerHeight="1.6" refX="1.7" refY="0.8"
+          orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+    <path d="M0,0 L1.8,0.8 L0,1.6 z" fill="#5c6672"/>
+  </marker>
+  <pattern id="hatch" width="2.6" height="2.6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="2.6" stroke="#98a1ac" stroke-width="0.2"/>
+  </pattern>
+  <style>
+    text{font-family:"Inter","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;fill:#23282f}
+    .pg{fill:#eef1f4;stroke:#23282f;stroke-width:0.34}
+    .cut{fill:#ffffff;stroke:#23282f;stroke-width:0.34}
+    .ref{fill:none;stroke:#98a1ac;stroke-width:0.2;stroke-dasharray:1.6,1.1}
+    .eng{fill:none;stroke:#a8802f;stroke-width:0.32}
+    .zone{fill:#e2e7ed;stroke:#8b95a1;stroke-width:0.2;stroke-dasharray:1.5,1}
+    .dim{fill:none;stroke:#5c6672;stroke-width:0.2;marker-start:url(#ar);marker-end:url(#ar)}
+    .ext{fill:none;stroke:#5c6672;stroke-width:0.16}
+    .lead{fill:none;stroke:#8b95a1;stroke-width:0.18}
+    .t1{font-size:5.2px;font-weight:700;letter-spacing:0.6}
+    .t2{font-size:2.2px;fill:#7c8695;letter-spacing:0.5}
+    .t3{font-size:2.1px;fill:#7c8695}
+    .t4{font-size:2.9px;font-weight:700;letter-spacing:0.3}
+    .t5{font-size:2px;fill:#8b95a1;letter-spacing:0.3}
+    .d{font-size:2.4px;fill:#3f4956;text-anchor:middle}
+    .n{font-size:2.1px;fill:#414b58}
+    .s{font-size:1.75px;fill:#414b58}
+    .zl{font-size:1.7px;fill:#586372;text-anchor:middle}
+    .sl{font-size:2.15px;fill:#2b3138}
+  </style>
+</defs>
+
+<rect x="-30" y="-50" width="252" height="228" fill="#fcfcfa"/>
+
+<!-- ================= 图头 ================= -->
+<text x="-24" y="-30" class="t1">亚克力加工图</text>
+<text x="-24" y="-22" class="t2">ACRYLIC LASER CUT　　88 × 58 × 25 mm　　2 PARTS</text>
+<text x="222" y="-30" class="t3" text-anchor="end">比例 1 : 1　单位 mm</text>
+<text x="222" y="-23" class="t3" text-anchor="end">切割公差 ±0.2　板厚公差 ±0.2</text>
+<line x1="-24" y1="-16" x2="222" y2="-16" stroke="#cdd2d8" stroke-width="0.3"/>
+
+<text x="0" y="-8" class="t4">① 上盖</text>
+<text x="17" y="-8" class="t5">2mm 纯黑 · 开窗 + 雕刻</text>
+<text x="126" y="-8" class="t4">② 底板</text>
+<text x="143" y="-8" class="t5">3mm 黑 · 元件面朝上</text>
+
+<!-- ================= ① 上盖 ================= -->
+<g>
+  <rect x="0" y="0" width="88" height="58" rx="6" class="pg"/>
+
+  <rect x="57.85" y="15.75" width="23.5" height="12.5" rx="1.5" class="cut"/>
+
+  <g class="cut">
+    <circle cx="5" cy="5" r="1.6"/><circle cx="83" cy="5" r="1.6"/>
+    <circle cx="5" cy="53" r="1.6"/><circle cx="83" cy="53" r="1.6"/>
+  </g>
+
+  <!-- 雕刻 -->
+  <circle cx="69.6" cy="45" r="6.8" class="eng"/>
+  <path d="M69.6,47.1 C67.3,45.3 67.9,42.9 69.6,44.2 C71.3,42.9 71.9,45.3 69.6,47.1 z" class="eng"/>
+  <text x="69.6" y="34.6" text-anchor="middle"
+        style="fill:#a8802f;font-size:3.4px;font-weight:700;letter-spacing:0.5">TOGETHER</text>
+  <text x="11" y="51.5" style="fill:#9aa3ad;font-size:2.2px;letter-spacing:0.3">Han EDITION</text>
+
+  <!-- 总长 88 -->
+  <line class="ext" x1="0" y1="52" x2="0" y2="70"/>
+  <line class="ext" x1="88" y1="52" x2="88" y2="70"/>
+  <line class="dim" x1="0" y1="66" x2="88" y2="66"/>
+  <text x="44" y="64.4" class="d" text-anchor="middle">88</text>
+
+  <!-- 总宽 58 -->
+  <line class="ext" x1="6" y1="0" x2="-16.5" y2="0"/>
+  <line class="ext" x1="6" y1="58" x2="-16.5" y2="58"/>
+  <line class="dim" x1="-13" y1="0" x2="-13" y2="58"/>
+  <text x="-14.6" y="29" class="d" text-anchor="middle" transform="rotate(-90 -14.6 29)">58</text>
+
+  <!-- R6 -->
+  <line class="lead" x1="1.76" y1="1.76" x2="-8" y2="-4"/>
+  <text x="-9" y="-4.4" class="n" text-anchor="end">R6</text>
+
+  <!-- 孔标注 -->
+  <line class="lead" x1="84.3" y1="54.3" x2="92" y2="61.5"/>
+  <text x="92.8" y="62.6" class="n">4 × Ø3.2</text>
+
+  <text x="0" y="77" class="n">4 个 Ø3.2 通孔，孔心距边 5，孔距 78 × 48　·　外形 88 × 58，四角 R6</text>
+  <text x="0" y="83" class="n">开窗 23.5 × 12.5，R1.5；右距 6.65、上距 15.75（切穿）</text>
+  <text x="0" y="89" class="n">触摸圈 Ø13.6 圆心 (69.6, 45)；TOGETHER / 爱心 / Han EDITION 为雕刻，不切穿</text>
+</g>
+
+<!-- ================= ② 底板 ================= -->
+<g transform="translate(126 0)">
+  <rect x="0" y="0" width="88" height="58" rx="6" class="pg"/>
+
+  <!-- 元件参考位 -->
+  <rect x="8" y="10" width="51.5" height="25.5" rx="1" class="zone"/>
+  <rect x="62" y="14" width="20" height="30" rx="1" class="zone"/>
+  <rect x="8" y="38" width="25" height="16" rx="1" class="zone"/>
+  <rect x="40" y="40" width="11" height="9" rx="0.8" class="zone"/>
+
+  <g class="cut">
+    <circle cx="5" cy="5" r="1.6"/><circle cx="83" cy="5" r="1.6"/>
+    <circle cx="5" cy="53" r="1.6"/><circle cx="83" cy="53" r="1.6"/>
+  </g>
+  <text x="33.75" y="19.5" class="zl" text-anchor="middle" style="font-size:2.4px;font-weight:700">ESP32</text>
+  <text x="33.75" y="24.5" class="zl" text-anchor="middle">51.5 × 25.5</text>
+  <text x="33.75" y="29" class="zl" text-anchor="middle">针脚朝上 · VHB</text>
+
+  <text x="72" y="24" class="zl" text-anchor="middle" style="font-size:2.1px;font-weight:700">402030</text>
+  <text x="72" y="29" class="zl" text-anchor="middle">20 × 30 × 4</text>
+
+  <text x="20.5" y="45" class="zl" text-anchor="middle" style="font-size:2.1px;font-weight:700">TP4056</text>
+  <text x="20.5" y="49" class="zl" text-anchor="middle">25 × 16</text>
+
+  <text x="45.5" y="45.4" class="zl" text-anchor="middle" style="font-size:2px">稳压</text>
+
+  <text x="0" y="77" class="n">外形、R6、4 个 Ø3.2 孔位与 ① 完全相同，同一份图切两片</text>
+  <text x="0" y="83" class="n">全板只有 4 个 Ø3.2 孔，没有别的小孔；电池用双面胶固定</text>
+  <text x="0" y="89" class="n">虚线为元件摆放位置参考，不切；元件面朝上，装在板的内表面</text>
+</g>
+
+<!-- ================= 剖面 ================= -->
+<text x="0" y="96.4" class="t4" style="font-size:2.7px">M3 柱装配剖面　2 : 1</text>
+
+<g>
+  <!-- 底板 3mm -->
+  <rect x="0" y="148" width="40" height="6" fill="#e6eaef" stroke="#23282f" stroke-width="0.34"/>
+  <rect x="0" y="148" width="40" height="6" fill="url(#hatch)"/>
+  <!-- 上盖 2mm -->
+  <rect x="0" y="104" width="40" height="4" fill="#e6eaef" stroke="#23282f" stroke-width="0.34"/>
+  <rect x="0" y="104" width="40" height="4" fill="url(#hatch)"/>
+  <!-- 铜柱 20mm -->
+  <rect x="14.5" y="108" width="11" height="40" fill="#e8d8b0" stroke="#23282f" stroke-width="0.34"/>
+  <line x1="17" y1="108" x2="17" y2="148" stroke="#c0a870" stroke-width="0.25"/>
+  <line x1="23" y1="108" x2="23" y2="148" stroke="#c0a870" stroke-width="0.25"/>
+
+  <!-- 上螺丝 M3x8 -->
+  <rect x="17" y="104" width="6" height="16" fill="#3c434c"/>
+  <path d="M14.5,104 L14.5,101.4 Q14.5,100.4 16,100.4 L24,100.4 Q25.5,100.4 25.5,101.4 L25.5,104 Z"
+        fill="#3c434c"/>
+  <!-- 下螺丝 M3x8 -->
+  <rect x="17" y="138" width="6" height="16" fill="#3c434c"/>
+  <path d="M14.5,154 L14.5,156.6 Q14.5,157.6 16,157.6 L24,157.6 Q25.5,157.6 25.5,156.6 L25.5,154 Z"
+        fill="#3c434c"/>
+
+  <!-- 总厚 25 -->
+  <line class="ext" x1="0" y1="104" x2="-12" y2="104"/>
+  <line class="ext" x1="0" y1="154" x2="-12" y2="154"/>
+  <line class="dim" x1="-8" y1="104" x2="-8" y2="154"/>
+  <text x="-9.6" y="129" class="d" text-anchor="middle" transform="rotate(-90 -9.6 129)">25</text>
+
+  <!-- 引线 -->
+  <line class="lead" x1="40" y1="106" x2="48" y2="106.5"/>
+  <text x="49" y="107.4" class="sl">① 上盖 2mm（螺纹吃进铜柱 6mm）</text>
+
+  <line class="lead" x1="25.5" y1="130" x2="48" y2="128"/>
+  <text x="49" y="128.6" class="sl">M3 × 20 双通铜柱 · 对边 5.0</text>
+
+  <line class="lead" x1="40" y1="151" x2="48" y2="155"/>
+  <text x="49" y="155.6" class="sl">② 底板 3mm（螺纹吃进铜柱 5mm）</text>
+
+  <text x="0" y="166" class="n">铜柱两端都是内螺纹，板子只开间隙孔；M3×8 螺丝上下各 4 颗，柱内余 9mm，不会顶到底</text>
+  <text x="0" y="171.6" class="n">螺丝头高 1.8、头径 5.6，上下各 4 颗 → 外廓实高 28.6mm，整机靠底部四个头当脚</text>
+</g>
+
+<!-- ================= 说明 ================= -->
+<g>
+  <text x="124" y="100" class="t4" style="font-size:2.7px">装配与核对</text>
+
+  <text x="124" y="106.4" class="n">两片板 + 四根柱，四边敞开 —— USB 与 Type-C 直接从侧面插，不用开侧孔</text>
+  <text x="124" y="111.6" class="n">上盖 2 + 铜柱 20 + 底板 3 = 25mm，板间净空 20mm</text>
+
+  <text x="124" y="118.6" class="t4" style="font-size:2.3px">M3 五金</text>
+  <text x="124" y="123.8" class="n">铜柱　M3×20 双通 · 对边 5.0 · 外径 5.5 · 黄铜镀镍 ×4</text>
+  <text x="124" y="129" class="n">螺丝　M3×8 盘头 · 头径 5.5 与柱径齐平 · 黑 ×8</text>
+  <text x="124" y="134.2" class="n">过孔　Ø3.2 标准间隙孔 · 激光后实测约 3.3-3.4</text>
+  <text x="124" y="139.4" class="n">咬合　上盖 6mm / 底板 5mm · 均 ≥ 1.6 倍螺纹直径</text>
+  <text x="124" y="144.2" class="n">头部　盘头 Ø5.6 高 1.8 · 与柱外径齐平 · 凸出当脚</text>
+
+  <text x="124" y="151.4" class="t4" style="font-size:2.3px">电池固定</text>
+  <text x="124" y="156.6" class="n">1mm VHB 双面胶贴在电池背面，粘在底板 20 × 30 的位置</text>
+  <text x="124" y="161.8" class="n">底板只开 4 个 Ø3.2 孔，无其他孔位</text>
+
+  <text x="124" y="169" class="t4" style="font-size:2.3px">图例</text>
+  <line x1="124" y1="173.8" x2="134" y2="173.8" stroke="#23282f" stroke-width="0.34"/>
+  <text x="136" y="174.6" class="s">切穿</text>
+  <line x1="148" y1="173.8" x2="158" y2="173.8" stroke="#8b95a1" stroke-width="0.2" stroke-dasharray="1.5,1"/>
+  <text x="160" y="174.6" class="s">参考位（不切）</text>
+  <line x1="124" y1="174.4" x2="134" y2="174.4" stroke="#a8802f" stroke-width="0.34"/>
+  <text x="136" y="175.2" class="s">雕刻</text>
+</g>
+</svg>

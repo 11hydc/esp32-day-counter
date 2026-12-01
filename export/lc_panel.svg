@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-28 -46 246 156" width="246mm" height="156mm">
+<!--
+  亚克力面板印刷图 · 立创面板定制 · 1:1 · 单位 mm
+  ① 上盖 2.8mm 黑色半透明亚克力｜底面印刷 + 强遮光 2 层
+  ② 底板 2.8mm 同材质｜正面无内容
+  切割线（外框 / Ø3.6 孔 / 窗口）统一用红色；印刷内容用暖白；窗口填页面底色，表示切穿无材料
+  本文件文字已全部转为曲线路径，不依赖任何字体
+-->
+<defs>
+  <marker id="ar2" markerWidth="1.8" markerHeight="1.6" refX="1.7" refY="0.8"
+          orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+    <path d="M0,0 L1.8,0.8 L0,1.6 z" fill="#59626d"/>
+  </marker>
+  <marker id="ao" markerWidth="1.4" markerHeight="1.2" refX="1.3" refY="0.6"
+          orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+    <path d="M0,0 L1.4,0.6 L0,1.2 z" fill="#1f9ec9"/>
+  </marker>
+</defs>
+
+<rect x="-28" y="-46" width="246" height="156" fill="#fbfbf9"/>
+
+<!-- 图头 -->
+<text x="-22" y="-30" font-size="5.2" font-weight="700" fill="#22272e" letter-spacing="0.6">亚克力面板印刷图</text>
+<text x="-22" y="-22.4" font-size="2.2" fill="#6f7883" letter-spacing="0.5">ACRYLIC PANEL · 2 款各 1 片 · 1 : 1</text>
+<text x="211" y="-30" font-size="2.1" fill="#6f7883" text-anchor="end">单位 mm　按 1:1 出图，勿缩放</text>
+<text x="211" y="-22.4" font-size="2.1" fill="#6f7883" text-anchor="end">基材：黑色半透明亚克力　2.8mm　底面印刷</text>
+<line x1="-22" y1="-16.5" x2="218" y2="-16.5" stroke="#cfd4da" stroke-width="0.3"/>
+
+<text x="0" y="-8" font-size="3.3" font-weight="700" fill="#22272e" letter-spacing="0.2">① 上盖</text>
+<text x="15" y="-8" font-size="1.9" fill="#8b95a1" letter-spacing="0.2">正面效果图，油墨在背面</text>
+<text x="126" y="-8" font-size="3.3" font-weight="700" fill="#22272e" letter-spacing="0.2">② 底板</text>
+<text x="141" y="-8" font-size="1.9" fill="#8b95a1" letter-spacing="0.2">正面效果图，无印刷内容</text>
+
+<!-- ① 上盖：黑底实色 + 红色切割线 -->
+<g>
+  <rect x="0" y="0" width="88" height="58" rx="6" fill="#121212" stroke="#dd3b2e" stroke-width="0.3"/>
+  <rect x="57.85" y="15.75" width="23.5" height="12.5" rx="1.5" fill="#fbfbf9" stroke="#dd3b2e" stroke-width="0.3"/>
+
+  <g fill="#fbfbf9" stroke="#dd3b2e" stroke-width="0.3">
+    <circle cx="5" cy="5" r="1.8"/><circle cx="83" cy="5" r="1.8"/>
+    <circle cx="5" cy="53" r="1.8"/><circle cx="83" cy="53" r="1.8"/>
+  </g>
+
+  <circle cx="69.6" cy="45" r="6.8" fill="none" stroke="#f2e6d5" stroke-width="0.55"/>
+  <circle cx="69.6" cy="45" r="9" fill="none" stroke="#1f9ec9" stroke-width="0.25" stroke-dasharray="1.2,0.9"/>
+  <path d="M69.6,47.4 C66.9,45.3 67.6,42.5 69.6,44.1 C71.6,42.5 72.3,45.3 69.6,47.4 z" fill="#f2e6d5"/>
+  <text x="69.6" y="34.8" font-size="3.4" font-weight="700" fill="#f2e6d5" letter-spacing="0.55" text-anchor="middle">TOGETHER</text>
+  <text x="11" y="51.8" font-size="2.5" font-weight="700" fill="#8c8c8c" letter-spacing="0.25">Han EDITION</text>
+
+  <line x1="0" y1="58" x2="0" y2="70" stroke="#59626d" stroke-width="0.16"/>
+  <line x1="88" y1="58" x2="88" y2="70" stroke="#59626d" stroke-width="0.16"/>
+  <line x1="0" y1="66" x2="88" y2="66" stroke="#59626d" stroke-width="0.2" marker-start="url(#ar2)" marker-end="url(#ar2)"/>
+  <text x="44" y="64.2" font-size="2.4" fill="#3f4956" text-anchor="middle">88 mm</text>
+
+  <line x1="0" y1="0" x2="-16" y2="0" stroke="#59626d" stroke-width="0.16"/>
+  <line x1="0" y1="58" x2="-16" y2="58" stroke="#59626d" stroke-width="0.16"/>
+  <line x1="-11.5" y1="0" x2="-11.5" y2="58" stroke="#59626d" stroke-width="0.2" marker-start="url(#ar2)" marker-end="url(#ar2)"/>
+  <text x="-13.3" y="29" font-size="2.4" fill="#3f4956" text-anchor="middle" transform="rotate(-90 -13.3 29)">58 mm</text>
+
+  <line x1="1.76" y1="1.76" x2="-7" y2="-4" stroke="#8b95a1" stroke-width="0.18"/>
+  <text x="-8" y="-4.4" font-size="1.75" fill="#414b58" text-anchor="end">R6</text>
+
+  <!-- 尺寸标注层：青色，成品上不存在 -->
+  <g stroke="#1f9ec9" fill="none" stroke-width="0.18">
+    <line x1="5" y1="5" x2="83" y2="5" marker-start="url(#ao)" marker-end="url(#ao)"/>
+    <line x1="5" y1="5" x2="5" y2="53" marker-start="url(#ao)" marker-end="url(#ao)"/>
+  </g>
+  <g fill="#1f9ec9">
+    <text x="44" y="3.4" font-size="2.2" fill="#1f9ec9" text-anchor="middle" letter-spacing="0.2">78</text>
+    <text x="7.4" y="29" font-size="2.2" fill="#1f9ec9" text-anchor="middle" letter-spacing="0.2" transform="rotate(-90 7.4 29)">48</text>
+  </g>
+
+  <!-- 右侧引注 -->
+  <line x1="81.35" y1="21.4" x2="88" y2="21.4" stroke="#1f9ec9" stroke-width="0.18"/>
+  <rect x="88" y="13.2" width="33" height="20.4" fill="none" stroke="#1f9ec9" stroke-width="0.2" rx="0.8"/>
+  <text x="90" y="16.4" font-size="1.95" fill="#414b58">窗口　无色透明 · 切穿</text>
+  <text x="90" y="20.2" font-size="1.75" fill="#1f9ec9">23.5 × 12.5　R1.5</text>
+  <text x="90" y="23.8" font-size="1.75" fill="#1f9ec9">左边 57.85　上边 15.75</text>
+  <text x="90" y="27.4" font-size="1.75" fill="#8b95a1">内缘 1mm 不留油墨</text>
+  <text x="90" y="31" font-size="1.75" fill="#8b95a1">正面外圈再印 3mm 黑环挡散射光</text>
+
+  <line x1="78.6" y1="45" x2="89.4" y2="45" stroke="#8b95a1" stroke-width="0.18"/>
+  <text x="90" y="45.8" font-size="2" fill="#414b58">触摸圈 Ø13.6（印刷，不切穿）</text>
+  <text x="90" y="48.6" font-size="1.7" fill="#8b95a1">虚线 Ø18 内不印黑遮光层</text>
+
+  <line x1="84.6" y1="5" x2="89.4" y2="5" stroke="#8b95a1" stroke-width="0.18"/>
+  <text x="90" y="5.8" font-size="2" fill="#414b58">Ø3.6 通孔 ×4</text>
+  <text x="90" y="8.6" font-size="1.7" fill="#8b95a1">全部切穿，孔心距边 5</text>
+
+  <text x="0" y="73" font-size="1.9" fill="#414b58" letter-spacing="0.1">外框 88 × 58mm，四角 R6；Ø3.6 通孔 ×4，孔心距边 5（孔距 78 × 48）</text>
+  <text x="0" y="76.5" font-size="1.9" fill="#414b58" letter-spacing="0.1">孔径比 M3 放 0.6，用来吃掉 ±0.3 切割公差；窗口 23.5 × 12.5 R1.5 切穿</text>
+  <text x="0" y="80" font-size="1.9" fill="#414b58" letter-spacing="0.1">底面印刷：字与图印背面，正面透过板体观看；满版黑 + 强遮光（仅窗口开窗）</text>
+  <text x="0" y="83.5" font-size="1.9" fill="#414b58" letter-spacing="0.1">底色 C40 M40 Y40 K100；主字与圆圈 C0 M5 Y12 K5；落款 C0 M0 Y0 K45</text>
+  <text x="0" y="87" font-size="1.9" fill="#414b58" letter-spacing="0.1">底面层序（贴板面起）：彩 → 白托底 → 黑遮光；白比色线内缩 0.1</text>
+  <text x="0" y="90.5" font-size="1.9" fill="#414b58" letter-spacing="0.1">不保留边框线（外框只切不印）；整单不贴背胶，故无需挖空</text>
+  <text x="0" y="94" font-size="1.9" fill="#414b58" letter-spacing="0.1">触摸区 Ø18 内不印黑遮光层（碳黑导电，屏蔽电场），彩圈与爱心照印</text>
+</g>
+
+<!-- ② 底板 -->
+<g transform="translate(126 0)">
+  <rect x="0" y="0" width="88" height="58" rx="6" fill="#121212" stroke="#dd3b2e" stroke-width="0.3"/>
+  <g fill="#fbfbf9" stroke="#dd3b2e" stroke-width="0.3">
+    <circle cx="5" cy="5" r="1.8"/><circle cx="83" cy="5" r="1.8"/>
+    <circle cx="5" cy="53" r="1.8"/><circle cx="83" cy="53" r="1.8"/>
+  </g>
+
+  <line x1="0" y1="58" x2="0" y2="70" stroke="#59626d" stroke-width="0.16"/>
+  <line x1="88" y1="58" x2="88" y2="70" stroke="#59626d" stroke-width="0.16"/>
+  <line x1="0" y1="66" x2="88" y2="66" stroke="#59626d" stroke-width="0.2" marker-start="url(#ar2)" marker-end="url(#ar2)"/>
+  <text x="44" y="64.2" font-size="2.4" fill="#3f4956" text-anchor="middle">88 mm</text>
+
+  <text x="0" y="73" font-size="1.9" fill="#414b58" letter-spacing="0.1">外形 88 × 58mm、R6、Ø3.6 ×4 与 ① 完全一致，图面即实际尺寸</text>
+  <text x="0" y="76.5" font-size="1.9" fill="#414b58" letter-spacing="0.1">正面无任何印刷内容；背面满版黑 + 强遮光 2 层，与 ① 同工艺</text>
+  <text x="0" y="80" font-size="1.9" fill="#414b58" letter-spacing="0.1">与 ① 同材质同厚度；两片各自独立出图，拼版间距须＞2mm；不贴背胶</text>
+</g>
+
+<!-- 底部：色值 + 图例 -->
+<line x1="-22" y1="96" x2="218" y2="96" stroke="#e2e5e9" stroke-width="0.25"/>
+
+<rect x="-22" y="98.6" width="6" height="3.2" fill="#121212" stroke="#b9bfc6" stroke-width="0.15"/>
+<text x="-14" y="101" font-size="1.85" fill="#414b58">底色 C40 M40 Y40 K100</text>
+<rect x="13" y="98.6" width="6" height="3.2" fill="#f2e6d5" stroke="#b9bfc6" stroke-width="0.15"/>
+<text x="21" y="101" font-size="1.85" fill="#414b58">主字 C0 M5 Y12 K5</text>
+<rect x="48" y="98.6" width="6" height="3.2" fill="#8c8c8c" stroke="#b9bfc6" stroke-width="0.15"/>
+<text x="56" y="101" font-size="1.85" fill="#414b58">落款 C0 M0 Y0 K45</text>
+
+<line x1="132" y1="99.4" x2="140" y2="99.4" stroke="#dd3b2e" stroke-width="0.4"/>
+<text x="141.5" y="100.2" font-size="1.8" fill="#414b58">红色＝切割轮廓，红框内空＝切穿无材料</text>
+<rect x="141.5" y="101.9" width="8" height="3.2" fill="#121212"/>
+<line x1="141.5" y1="103.5" x2="149.5" y2="103.5" stroke="#f2e6d5" stroke-width="0.5"/>
+<text x="151" y="104.3" font-size="1.8" fill="#414b58">暖白＝印刷内容（不切穿）</text>
+<line x1="132" y1="107.2" x2="140" y2="107.2" stroke="#1f9ec9" stroke-width="0.35"/>
+<text x="141.5" y="108" font-size="1.8" fill="#414b58">青色＝标注层，不印刷（尺寸线与 Ø18 不印区）</text>
+
+<text x="-22" y="105.6" font-size="1.75" fill="#6f7883">图中颜色为屏幕示意，实际油墨以标注 CMYK 为准；文字已全部转为曲线</text>
+<text x="211" y="105.6" font-size="1.75" fill="#6f7883" text-anchor="end">2 款各 1 片　合计 2 片</text>
+</svg>

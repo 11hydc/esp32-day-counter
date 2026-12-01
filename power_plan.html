@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方案 B · 一体板重构（按实物尺寸重算）</title>
+<style>
+  :root{
+    --bg:#0d1117; --card:#111827; --line:#2b3648;
+    --text:#e6edf3; --muted:#8b9bb4; --gold:#d9b26a; --blue:#5b7cfa;
+    --red:#ff6b6b; --green:#7bd88f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Microsoft YaHei",Arial,sans-serif;line-height:1.75}
+  .wrap{max-width:940px;margin:0 auto;padding:48px 24px 80px}
+  .eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px}
+  h1{font-size:34px;margin:12px 0 8px}
+  h2{font-size:21px;margin:44px 0 14px;padding-left:12px;border-left:3px solid var(--gold)}
+  p{color:#cbd5e1}
+  .lead{font-size:16px;color:var(--muted);max-width:720px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;margin:18px 0}
+  .hero{background:linear-gradient(135deg,#1c1a12,#111827);border-color:#4a3f22}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--gold);font-weight:600}
+  td:last-child{color:var(--muted)}
+  code{background:#1f2937;border-radius:5px;padding:2px 6px;color:#a5d6ff;font-family:Consolas,monospace;font-size:13px}
+  .steps{counter-reset:s}
+  .step{position:relative;padding:0 0 22px 46px}
+  .step:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700}
+  .step h3{margin:2px 0 8px;font-size:16px;color:var(--gold)}
+  .warn{border-left:3px solid var(--red);padding-left:14px;color:#ffc2c2}
+  .tip{border-left:3px solid var(--gold);padding-left:14px;color:#e8d9b8}
+  .ok{border-left:3px solid var(--green);padding-left:14px;color:#c6efd0}
+  a{color:var(--gold)}
+  .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0 0}
+  .kv div{background:#0e1624;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .kv b{display:block;color:var(--gold);font-size:19px;font-family:monospace}
+  .kv span{color:var(--muted);font-size:13px}
+  .fig{background:#fcfcfa;border-radius:12px;padding:10px;margin:16px 0}
+  .fig img{display:block;width:100%}
+  .cap{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
+  .files{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .files a{padding:8px 14px;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:#16223a;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">ALTERNATIVE · 2026.11 · 实物尺寸版</div>
+  <h1>方案 B · 一体板重构</h1>
+  <p class="lead">按你这块板的真实尺寸 42.18 × 29.92 重新算了一遍。宽度比上次宽松，但冒出两个新门槛：厚度，和 3V3 这一路到底省不省电。</p>
+
+  <div class="card hero">
+    <p style="margin:0 0 6px"><strong>重算后的结论：装得进去，比我上次说的宽松，但电池要跟着板子重新选。</strong></p>
+    <p style="margin:0;color:#c9c0a8">上次我按 45 × 28 估的，实际窄了 2.8mm。ESP32 竖放 25.5 加板宽 42.18 是 67.68，铜柱之间净宽 72.5——<strong>横排还剩 4.8mm</strong>，不是原来的 2mm。真正的限制换到了高度：屏吊在顶板下面，屏底下只剩 16.5mm，板加电池必须压进这 16.5 里。</p>
+  </div>
+
+  <h2>一、尺寸重算</h2>
+  <div class="card">
+    <div class="kv">
+      <div><b>42.18 × 29.92</b><span>一体板实测 mm</span></div>
+      <div><b>≈ 9</b><span>含电池总高 mm</span></div>
+      <div><b>67.68 / 72.5</b><span>横排占用 / 净宽</span></div>
+      <div><b>16.5</b><span>屏下可用净高</span></div>
+    </div>
+    <table style="margin-top:20px">
+      <tr><th>项目</th><th>上一版估算</th><th>按实物重算</th></tr>
+      <tr><td>一体板</td><td>45 × 28</td><td><strong>42.18 × 29.92</strong>（窄 2.8、高 1.9）</td></tr>
+      <tr><td>横向占用</td><td>70.5，余 2.0mm</td><td><strong>67.68，余 4.82mm</strong></td></tr>
+      <tr><td>板与板之间</td><td>1mm（硬卡）</td><td>1.25mm（可以放心贴）</td></tr>
+      <tr><td>右侧到铜柱</td><td>0.8mm</td><td>3.07mm</td></tr>
+      <tr><td>腔体高度</td><td>20</td><td>20，但屏占 3.5，<strong>屏下只剩 16.5</strong></td></tr>
+      <tr><td>电池位置</td><td>单独一格 30 × 20</td><td>右格 46 × 54 整块，压在板下面</td></tr>
+    </table>
+    <p class="ok" style="margin-bottom:0">亚克力两张图依然<strong>一张都不用改</strong>：外形 88 × 58、R6、四个 Ø3.2 孔全都不变，变的只是板面上元件怎么摆。</p>
+  </div>
+
+  <h2>二、底板怎么排</h2>
+  <div class="fig">
+    <img src="layout_b.svg" alt="方案 B 底板排布图">
+    <div class="cap">1:1 排布图 · 含装配剖面与电池选型表 · 虚线为摆放参考，不切</div>
+  </div>
+  <p>ESP32 转 90° 竖放占左侧 25.5，右侧空出 42.18 给一体板，中间留 1.25mm 走线。电池不进独立小格了，直接铺在右格底板上，一体板压在它上面——这也是这块板出厂时的样子（电池用胶粘在板背）。</p>
+  <p class="tip"><strong>先量三样东西再动手：</strong>板的长、宽，以及电池装上去以后的<strong>总厚度</strong>。前两个超了还能挪，厚度超了就顶屏，没得救。</p>
+
+  <h2>三、电池选哪个</h2>
+  <div class="card">
+    <table>
+      <tr><th>电池</th><th>尺寸 mm</th><th>标称</th><th>堆多高</th><th>屏下余量</th><th>理论（8mA 负载）</th></tr>
+      <tr><td>803040（随板带）</td><td>30 × 40 × 8</td><td>1000mAh</td><td>13.8</td><td>2.7</td><td>约 5 天</td></tr>
+      <tr><td><strong>903048（推荐）</strong></td><td>30 × 48 × 9</td><td>1200mAh</td><td>14.8</td><td>1.7</td><td><strong>约 6 天</strong></td></tr>
+      <tr><td>103450</td><td>34 × 50 × 10</td><td>1800mAh</td><td>15.8</td><td>0.7</td><td>约 9 天</td></tr>
+      <tr><td>402030（原设计）</td><td>30 × 20 × 4</td><td>240mAh</td><td>9.8</td><td>6.7</td><td>约 1.2 天</td></tr>
+    </table>
+    <p style="color:#8a93a0;font-size:14px">最后一列是纯按容量除以电流算的上限，没算转换损耗：3V3 直出打九折，绕一趟升压打六折。</p>
+    <p class="tip"><strong>选 903048。</strong>30 × 48 正好塞进右格，9mm 厚留 1.7mm 余量，比随板带的 803040 多两成容量，多花十来块。</p>
+    <p><strong>为什么不上 103450：</strong>它确实能到 9 天，但 10mm 厚只剩 0.7mm 余量。锂电池用两三年会轻微鼓包，鼓 1mm 就顶到屏背面——屏是硬连接在顶板上的，一顶就是一条亮斑。为多三天续航赌这个不值。</p>
+    <p><strong>402030 别用了。</strong>240mAh 配这块板只能撑一天出头，等于每天充电。</p>
+    <p class="warn" style="margin-bottom:0"><strong>买电池三个注意：</strong>① 要带保护板的（别买裸电芯）；② 插头要和板上那个座子匹配，多半是 <code>PH2.0</code>，买之前拍板子给卖家看；③ 容量看标称就行，实际能到八九成，别为“足容 2000”多花钱。</p>
+  </div>
+
+  <h2>四、接线</h2>
+  <div class="card">
+    <p><strong>板上有 3V3 焊盘，就走 3V3，5V 空着。</strong>Type-C 只负责进电充电，它不给外面供电；出电全在那几排焊盘上。</p>
+    <table>
+      <tr><th>板上焊盘</th><th>接到</th><th>说明</th></tr>
+      <tr><td><code>3V3</code></td><td>ESP32 的 <code>3V3</code></td><td><strong>就走这一路</strong>，跳过 ESP32 板载的那颗 AMS1117</td></tr>
+      <tr><td><code>GND</code> ×2</td><td>ESP32 一路 / 屏和触摸一路</td><td>两个地正好分开走，一分二杜邦线省了</td></tr>
+      <tr><td><code>5V</code></td><td><strong>空着，不接</strong></td><td>接 VIN 等于让板载 AMS1117 再降一级，白绕一圈</td></tr>
+      <tr><td>Type-C</td><td>只插充电器</td><td>进电口，别指望它带负载</td></tr>
+      <tr><td>OLED SCL / SDA</td><td>GPIO22 / GPIO21</td><td>代码里 <code>Wire.begin(21, 22)</code></td></tr>
+      <tr><td>TTP223 SIG</td><td>GPIO4</td><td>固件按 RISING 中断写的</td></tr>
+    </table>
+    <p><strong>为什么不是 5V 接 VIN：</strong>板上的 5V 是先升压再出来的，进了 ESP32 又得被 AMS1117 降一次——两级变换来回折腾，同一块电池只能跑一半时间。3V3 已经是稳压完的成品，直接喂芯片。</p>
+    <p><strong>3V3 要供三处</strong>（ESP32、OLED、TTP223），一个焊盘分不出来，用一根一分三杜邦线；或者把屏和触摸的 VCC 并在 ESP32 的 3V3 针脚上，效果一样。</p>
+    <p class="warn"><strong>烧录时先把一体板断电。</strong>USB 插上 ESP32，板载 AMS1117 也往 3V3 上灌电，和一体板的 3V3 顶在一起，谁高谁低看运气。烧之前拔电池插头或按掉板上开关，烧完插回。这一步不做，轻则串口认不到，重则顶坏其中一颗稳压。</p>
+    <p class="tip" style="margin-bottom:0">别把 5V 接到 3V3——3V3 脚直通芯片，绝对最大 3.6V，5V 上去当场就废。反过来 3.3V 接 VIN 也不行，AMS1117 要 4.6V，接上什么都不亮。</p>
+  </div>
+
+  <h2>五、装配顺序</h2>
+  <div class="card">
+    <div class="steps">
+      <div class="step"><h3>先验板子，别急着装</h3><p>只接电池和一体板，输出端串个万用表量空载电流；再接一个 20mA 左右的小负载放十分钟。<strong>这一步不过，后面全白做</strong>——很多充电宝板小电流会自动关断。</p></div>
+      <div class="step"><h3>量厚度</h3><p>板 + 电池叠起来量一次，超过 10.5mm 就换薄电池。屏底下只有 16.5，堆到 15.8 就是极限。</p></div>
+      <div class="step"><h3>电池铺底</h3><p>电池背面贴 1mm VHB，粘在底板 (37,5) 的 30 × 48 格里，左边比板缩进 2mm；上面再垫一片 1mm 泡棉，防止压到板底焊点。</p></div>
+      <div class="step"><h3>一体板压上</h3><p>板背面贴 1mm VHB，压在电池上，<strong>Type-C 朝右</strong>，左右各比电池宽 6mm、上下电池探出 9mm；贴之前先插一次线，确认插头能直着进出。</p></div>
+      <div class="step"><h3>ESP32 竖放</h3><p>左侧 (8.25, 3.5) 占 25.5 × 51.5，<strong>针脚朝上</strong>。USB 端朝上还是朝下自己定，两边都得斜着插。</p></div>
+      <div class="step"><h3>接线验电</h3><p>只接 3V3 和地，量 ESP32 的 3V3 对 GND 稳在 3.3V；再接屏和触摸，看串口有没有打印。都正常再合盖。<strong>烧录时记得先拔电池。</strong></p></div>
+    </div>
+  </div>
+
+  <h2>六、成本</h2>
+  <div class="card">
+    <table>
+      <tr><th>变动</th><th>金额</th></tr>
+      <tr><td>删掉 TP4056 充电板</td><td>− ¥3-6</td></tr>
+      <tr><td>删掉低压差稳压模块</td><td>− ¥1-6</td></tr>
+      <tr><td>删掉一分二杜邦线</td><td>− ¥2-4</td></tr>
+      <tr><td>加入充放电一体板</td><td>+ ¥8-20（带 1000mAh 电池的套餐约 20）</td></tr>
+      <tr><td>换 903048 电池</td><td>+ ¥10-15</td></tr>
+      <tr><td><strong>合计变化</strong></td><td><strong>约 +¥10-20</strong></td></tr>
+    </table>
+    <p class="tip" style="margin-bottom:0">省掉的是两级之间的两根线和“买不到 LDO”这个麻烦；多花的是电池钱。真要省钱就买带 803040 的套餐，别单买电池。</p>
+  </div>
+
+  <h2>七、开工前先验三件事</h2>
+  <div class="card">
+    <p><strong>1. 3V3 的电是从哪儿变来的。</strong>这决定续航差一倍，测法很简单：找一颗 100Ω 电阻跨在 3V3 和 GND 之间（约 33mA 负载），万用表串在电池正极上量电流。<strong>读数 30 出头</strong> → 3V3 是电池过 LDO 直接来的，效率约 90%；<strong>读数 50 上下</strong> → 3V3 是把电池升到 5V 再降下来的，效率只剩 58%。两种情况都能用，接法也一样，区别只是你能跑几天。</p>
+    <p><strong>2. 会不会小电流自动断电。</strong>接着上一条，让那 33mA 负载跑十分钟，看 3V3 有没有掉。掉了就是板上有充电宝那种低电流保护，得换板子。你这块 Type-C 只进不出、板上没有 USB-A，多半是普通升压模块，不带这个逻辑——但还是要试，两分钟的事。</p>
+    <p><strong>3. 厚度只有 16.5。</strong>屏吊在顶板下 3.5mm，板加电池加泡棉必须压进 16.5。9mm 电池配 1mm 泡棉是 14.8，留 1.7；10mm 的只剩 0.7，别赌。</p>
+    <p class="ok" style="margin-bottom:0"><strong>都过了</strong>，这台机器就比方案 A 少两个接头、少一处接触不良。续航看第 1 条的读数：3V3 直出约 <strong>14 天</strong>，绕一趟 5V 再降约 <strong>8 天</strong>（1200mAh，方案 A 是 20 天）。都比上一版估的六天好，那次是按最坏情况算的。</p>
+  </div>
+
+  <h2>文件</h2>
+  <div class="files">
+    <a href="index.html">← 回到主文档（方案 A）</a>
+    <a href="layout_b.svg">排布图 SVG（1:1）</a>
+    <a href="acrylic_cut.svg">亚克力切割图（两方案通用）</a>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="820" viewBox="0 0 760 820" font-family="Arial, 'Microsoft YaHei', sans-serif">
+  <rect x="-20" y="0" width="900" height="820" fill="#0d1117"/>
+  
+<rect x="16" y="16" width="868" height="788" rx="18" fill="#111827" stroke="#2b3648" stroke-width="2"/>
+  <text x="40" y="54" fill="#f5e6c8" font-size="24" font-weight="bold">接线孔位对照 · ESP32 DevKit V1 30 针</text>
+  <text x="40" y="80" fill="#8b9bb4" font-size="13">按实物照片重画：USB 口朝下。彩色框是我们要接的 6 个孔，其他一概不碰。</text>
+
+  <!-- 板子：USB 在底部 -->
+  <rect x="216" y="128" width="328" height="596" rx="8" fill="#0b3d2e" stroke="#14664d" stroke-width="2"/>
+  <rect x="250" y="316" width="260" height="130" rx="5" fill="#15181d" stroke="#5b7cfa" stroke-width="1.5"/>
+  <text x="380" y="368" fill="#cfe0ff" font-size="15" font-weight="bold" text-anchor="middle">ESP32-WROOM-32</text>
+  <text x="380" y="392" fill="#7f94b8" font-size="11" text-anchor="middle">WiFi + 蓝牙 · CH340 / CP2102</text>
+
+  <!-- 15 个孔的 y 坐标：160 198 236 274 312 350 388 426 464 502 540 578 616 654 692 -->
+  <!-- 左排：EN VP VN 34 35 32 33 25 26 27 14 12 13 GND VIN -->
+  <g fill="#5b6b5f">
+    <circle cx="230" cy="160" r="4"/><circle cx="230" cy="198" r="4"/>
+    <circle cx="230" cy="236" r="4"/><circle cx="230" cy="274" r="4"/>
+    <circle cx="230" cy="312" r="4"/><circle cx="230" cy="350" r="4"/>
+    <circle cx="230" cy="388" r="4"/><circle cx="230" cy="426" r="4"/>
+    <circle cx="230" cy="464" r="4"/><circle cx="230" cy="502" r="4"/>
+    <circle cx="230" cy="540" r="4"/><circle cx="230" cy="578" r="4"/>
+    <circle cx="230" cy="616" r="4"/><circle cx="230" cy="654" r="4"/>
+    <circle cx="230" cy="692" r="4"/>
+  </g>
+  <!-- 右排：D23 D22 TX0 RX0 D21 D19 D18 D5 D17 D16 D4 D2 D15 GND 3V3 -->
+  <g fill="#5b6b5f">
+    <circle cx="530" cy="160" r="4"/><circle cx="530" cy="198" r="4"/>
+    <circle cx="530" cy="236" r="4"/><circle cx="530" cy="274" r="4"/>
+    <circle cx="530" cy="312" r="4"/><circle cx="530" cy="350" r="4"/>
+    <circle cx="530" cy="388" r="4"/><circle cx="530" cy="426" r="4"/>
+    <circle cx="530" cy="464" r="4"/><circle cx="530" cy="502" r="4"/>
+    <circle cx="530" cy="540" r="4"/><circle cx="530" cy="578" r="4"/>
+    <circle cx="530" cy="616" r="4"/><circle cx="530" cy="654" r="4"/>
+    <circle cx="530" cy="692" r="4"/>
+  </g>
+
+  <!-- 用到的 6 个孔 -->
+  <g stroke-width="3" fill="none">
+    <rect x="222" y="646" width="16" height="16" rx="3" stroke="#8b9bb4"/>
+    <rect x="522" y="190" width="16" height="16" rx="3" stroke="#ffd166"/>
+    <rect x="522" y="304" width="16" height="16" rx="3" stroke="#5bc0eb"/>
+    <rect x="522" y="532" width="16" height="16" rx="3" stroke="#7bd88f"/>
+    <rect x="522" y="646" width="16" height="16" rx="3" stroke="#8b9bb4"/>
+    <rect x="522" y="684" width="16" height="16" rx="3" stroke="#ff6b6b"/>
+  </g>
+
+  <!-- 左排丝印 -->
+  <g fill="#9fb8a8" font-size="10" text-anchor="end">
+    <text x="220" y="164">EN</text><text x="220" y="202">VP</text>
+    <text x="220" y="240">VN</text><text x="220" y="278">34</text>
+    <text x="220" y="316">35</text><text x="220" y="354">32</text>
+    <text x="220" y="392">33</text><text x="220" y="430">25</text>
+    <text x="220" y="468">26</text><text x="220" y="506">27</text>
+    <text x="220" y="544">14</text><text x="220" y="582">12</text>
+    <text x="220" y="620">13</text>
+    <text x="220" y="658" fill="#e6edf3">GND</text>
+    <text x="220" y="696">VIN</text>
+  </g>
+  <!-- 右排丝印 -->
+  <g fill="#9fb8a8" font-size="10">
+    <text x="540" y="164">D23</text>
+    <text x="540" y="202" fill="#ffd166">D22</text>
+    <text x="540" y="240">TX0</text><text x="540" y="278">RX0</text>
+    <text x="540" y="316" fill="#5bc0eb">D21</text>
+    <text x="540" y="354">D19</text><text x="540" y="392">D18</text>
+    <text x="540" y="430">D5</text><text x="540" y="468">D17</text>
+    <text x="540" y="506">D16</text>
+    <text x="540" y="544" fill="#7bd88f">D4</text>
+    <text x="540" y="582">D2</text><text x="540" y="620">D15</text>
+    <text x="540" y="658" fill="#e6edf3">GND</text>
+    <text x="540" y="696" fill="#ff6b6b">3V3</text>
+  </g>
+
+  <!-- USB 口在底部 -->
+  <rect x="326" y="712" width="108" height="34" rx="4" fill="#8b9bb4" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="380" y="735" fill="#1a2130" font-size="12" font-weight="bold" text-anchor="middle">USB</text>
+  <text x="300" y="700" fill="#9fb8a8" font-size="10" text-anchor="end">EN</text>
+  <text x="462" y="700" fill="#9fb8a8" font-size="10">BOOT</text>
+
+  <!-- 标注 -->
+  <g font-size="12">
+    <path d="M222 654 H150" stroke="#8b9bb4" stroke-width="2" fill="none"/>
+    <text x="144" y="650" fill="#8b9bb4" text-anchor="end">GND → 稳压模块 GND</text>
+
+    <path d="M538 198 H595" stroke="#ffd166" stroke-width="2" fill="none"/>
+    <text x="602" y="202" fill="#ffd166">SCL</text>
+
+    <path d="M538 312 H595" stroke="#5bc0eb" stroke-width="2" fill="none"/>
+    <text x="602" y="316" fill="#5bc0eb">SDA</text>
+
+    <path d="M538 540 H595" stroke="#7bd88f" stroke-width="2" fill="none"/>
+    <text x="602" y="544" fill="#7bd88f">触摸 SIG</text>
+
+    <path d="M538 654 H595" stroke="#8b9bb4" stroke-width="2" fill="none"/>
+    <text x="602" y="658" fill="#8b9bb4">地（分2）</text>
+
+    <path d="M538 692 H595" stroke="#ff6b6b" stroke-width="2" fill="none"/>
+    <text x="602" y="696" fill="#ff6b6b">3V3（分3）</text>
+  </g>
+
+  <text x="40" y="772" fill="#ffc2c2" font-size="13" font-weight="bold">VIN 空着不接！锂电直接进 VIN 会欠压复位，进 3V3 会烧芯片。</text>
+  <text x="40" y="796" fill="#f5e6c8" font-size="12">锂电 → TP4056 → 低压差稳压模块（AP2112K-3.3 / HT7333-3.3）→ 3V3。</text>
+</svg>

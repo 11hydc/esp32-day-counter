@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>真实显示仿真 · 跨年电子摆件</title>
+<style>
+  :root{--bg:#0d1117;--card:#111827;--line:#2b3648;--text:#e6edf3;--muted:#8b9bb4;--gold:#d4af6a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Microsoft YaHei",Arial,sans-serif;line-height:1.7}
+  .wrap{max-width:1000px;margin:0 auto;padding:44px 24px 80px}
+  h1{font-size:32px;margin:8px 0 6px}
+  .eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px}
+  .lead{color:var(--muted);max-width:720px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;margin:20px 0}
+  .stage{display:flex;justify-content:center;align-items:center;min-height:440px;background:#080b10;border:1px solid var(--line);border-radius:12px;padding:24px;overflow:auto}
+  .device{position:relative;width:600px;height:400px;flex:0 0 auto;background-image:url('faceplate.svg');background-size:100% 100%;border-radius:8px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+  #oled{position:absolute;left:73px;top:79px;width:145px;height:72px;image-rendering:pixelated;background:#000;box-shadow:0 0 14px rgba(190,215,255,.28)}
+  .device.bare{background:none;box-shadow:none;width:640px;height:320px}
+  .device.bare #oled{left:0;top:0;width:640px;height:320px;box-shadow:0 0 40px rgba(190,215,255,.2)}
+  .controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:18px}
+  button,select,input{font:inherit;color:var(--text);background:#16223a;border:1px solid var(--line);border-radius:8px;padding:9px 14px}
+  button{cursor:pointer}
+  button.touch{background:#6d5218;border-color:var(--gold);color:#fff2d6;font-weight:600}
+  label{color:var(--muted);font-size:14px}
+  .meta{margin-top:16px;color:var(--muted);font-size:14px}
+  .meta b{color:var(--gold);font-weight:600}
+  .note{border-left:3px solid var(--gold);padding-left:14px;color:#cbd5e1}
+  code{background:#1f2937;border-radius:5px;padding:2px 6px;color:#a5d6ff;font-family:Consolas,monospace}
+  @media(max-width:700px){.stage{padding:10px}.device{transform:scale(.62);transform-origin:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">OLED 128×64 · 逐帧仿真</div>
+  <h1>真实显示情况</h1>
+  <p class="lead">下面这块屏不是图片，是按 <code>gift.ino</code> 的绘制函数一帧一帧画出来的。字模、心跳节奏、字幕节奏、触摸彩蛋都跟烧进板子的代码一致。亮度设成 150/255。现在改成触摸唤醒：平时熄屏睡觉，摸一下亮 15 秒，到点自己灭。</p>
+
+  <div class="card">
+    <div class="stage">
+      <div class="device bare" id="device">
+        <canvas id="oled" width="128" height="64"></canvas>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="touch" id="touchBtn">摸一下感应区</button>
+      <label>显示天数 <input id="days" type="number" min="1" max="9999" value="49" style="width:90px"></label>
+      <label>视角 <select id="view"><option value="bare">裸屏放大</option><option value="panel">装好面板</option></select></label>
+      <label><input type="checkbox" id="stayOn"> 保持常亮（不自动熄屏）</label>
+    </div>
+    <div class="meta">状态：<b id="state">点亮中</b>　·　当前字幕：<b id="caption">I LOVE YOU</b>　·　触摸后亮 15 秒自动熄屏</div>
+  </div>
+
+  <div class="card note">
+    <p style="margin-top:0">几点跟真机完全对应：</p>
+    <p>数字用 5×7 点阵，size 3，所以天数是三个大像素字。右上角那颗心每秒跳两下，间隔 100 毫秒，代码里写死的。底部情话放大到 size 2，每句都在 10 个字符以内、居中静止不滚动，七秒换一句。</p>
+    <p>摸感应区那下，TTP223 输出高电平唤醒芯片，屏幕点亮，跳成 <code>FOR YOU</code> 六秒，然后随机换一句继续轮。15 秒一到自动熄屏，芯片进 light sleep 省电。再摸一次重新亮 15 秒。这里点按钮效果一样。</p>
+    <p style="margin-bottom:0">真机屏幕上不会有中文，Adafruit GFX 默认字库不带中文字形。全英文是故意的，配黑金面板反而更耐看。想改字幕直接编辑 <code>gift.ino</code> 里的 <code>MESSAGES</code> 数组，只能用大写字母和数字，每句控制在 10 个字符以内（字号 2 每字符 12px，屏宽 128，超过就会被切边）。</p>
+  </div>
+</div>
+
+<script>
+const G={
+' ':'00000/00000/00000/00000/00000/00000/00000',
+'A':'01110/10001/10001/11111/10001/10001/10001',
+'B':'11110/10001/10001/11110/10001/10001/11110',
+'C':'01110/10001/10000/10000/10000/10001/01110',
+'D':'11110/10001/10001/10001/10001/10001/11110',
+'E':'11111/10000/10000/11110/10000/10000/11111',
+'F':'11111/10000/10000/11110/10000/10000/10000',
+'G':'01110/10001/10000/10111/10001/10001/01111',
+'H':'10001/10001/10001/11111/10001/10001/10001',
+'I':'01110/00100/00100/00100/00100/00100/01110',
+'J':'00111/00010/00010/00010/00010/10010/01100',
+'K':'10001/10010/10100/11000/10100/10010/10001',
+'L':'10000/10000/10000/10000/10000/10000/11111',
+'M':'10001/11011/10101/10101/10001/10001/10001',
+'N':'10001/11001/10101/10011/10001/10001/10001',
+'O':'01110/10001/10001/10001/10001/10001/01110',
+'P':'11110/10001/10001/11110/10000/10000/10000',
+'Q':'01110/10001/10001/10001/10101/10010/01101',
+'R':'11110/10001/10001/11110/10100/10010/10001',
+'S':'01111/10000/10000/01110/00001/00001/11110',
+'T':'11111/00100/00100/00100/00100/00100/00100',
+'U':'10001/10001/10001/10001/10001/10001/01110',
+'V':'10001/10001/10001/10001/10001/01010/00100',
+'W':'10001/10001/10001/10101/10101/11011/10001',
+'X':'10001/10001/01010/00100/01010/10001/10001',
+'Y':'10001/10001/01010/00100/00100/00100/00100',
+'Z':'11111/00001/00010/00100/01000/10000/11111',
+'0':'01110/10001/10011/10101/11001/10001/01110',
+'1':'00100/01100/00100/00100/00100/00100/01110',
+'2':'01110/10001/00001/00010/00100/01000/11111',
+'3':'11111/00010/00100/00010/00001/10001/01110',
+'4':'00010/00110/01010/10010/11111/00010/00010',
+'5':'11111/10000/11110/00001/00001/10001/01110',
+'6':'00110/01000/10000/11110/10001/10001/01110',
+'7':'11111/00001/00010/00100/01000/01000/01000',
+'8':'01110/10001/10001/01110/10001/10001/01110',
+'9':'01110/10001/10001/01111/00001/00010/01100',
+'?':'01110/10001/00001/00010/00100/00000/00100'
+};
+
+const MESSAGES=[
+  'I LOVE YOU',
+  'MISS YOU',
+  'ALL YOURS',
+  'GOOD NIGHT',
+  'BE MINE',
+  'STAY CLOSE'
+];
+const SPECIAL_MSG='FOR YOU';
+
+const cv=document.getElementById('oled');
+const ctx=cv.getContext('2d');
+const ON='#cfd8e6';
+let msgIndex=0, lastMsgSwitch=0, specialUntil=0, lastTouch=0;
+let awake=true, wakeUntil=performance.now()+20000;   // 首次上电亮 20 秒
+const LIGHT_MS=15000;
+
+function px(x,y){ctx.fillRect(Math.round(x),Math.round(y),1,1)}
+
+function drawChar(ch,x,y,s){
+  const rows=(G[ch]||G['?']).split('/');
+  for(let r=0;r<7;r++){
+    for(let c=0;c<5;c++){
+      if(rows[r][c]==='1'){
+        for(let dy=0;dy<s;dy++)for(let dx=0;dx<s;dx++)px(x+c*s+dx,y+r*s+dy);
+      }
+    }
+  }
+}
+function tw(t,s){return t.length? t.length*6*s-s:0}
+
+function dot(cx,cy,r){
+  for(let y=Math.floor(cy-r);y<=Math.ceil(cy+r);y++){
+    for(let x=Math.floor(cx-r);x<=Math.ceil(cx+r);x++){
+      if((x-cx)*(x-cx)+(y-cy)*(y-cy)<=r*r+0.2)px(x,y);
+    }
+  }
+}
+function tri(x1,y1,x2,y2,x3,y3){
+  const minY=Math.min(y1,y2,y3),maxY=Math.max(y1,y2,y3);
+  const es=[[x1,y1,x2,y2],[x2,y2,x3,y3],[x3,y3,x1,y1]];
+  for(let y=minY;y<=maxY;y++){
+    const xs=[];
+    for(const [ax,ay,bx,by] of es){
+      if(ay===by)continue;
+      const yy=y+0.5;
+      if(yy>=Math.min(ay,by)&&yy<Math.max(ay,by))xs.push(ax+(yy-ay)/(by-ay)*(bx-ax));
+    }
+    if(xs.length>=2){
+      const a=Math.ceil(Math.min(...xs)-0.5),b=Math.floor(Math.max(...xs)-0.5);
+      for(let x=a;x<=b;x++)px(x,y);
+    }
+  }
+}
+function heart(cx,cy,r){
+  dot(cx-Math.floor(r/2),cy-Math.floor(r/3),Math.floor(r/2));
+  dot(cx+Math.floor(r/2),cy-Math.floor(r/3),Math.floor(r/2));
+  tri(cx-r,cy-Math.floor(r/3),cx+r,cy-Math.floor(r/3),cx,cy+r);
+}
+
+function drawFrame(now){
+  ctx.fillStyle='#000';ctx.fillRect(0,0,128,64);
+
+  if(!awake){
+    document.getElementById('caption').textContent='已熄屏，点按钮或触摸感应区唤醒';
+    document.getElementById('state').textContent='睡眠中';
+    requestAnimationFrame(drawFrame);
+    return;
+  }
+  document.getElementById('state').textContent='点亮中';
+
+  const special=now<specialUntil;
+  ctx.fillStyle=ON;
+
+  drawChar('D',4,1,1);drawChar('A',10,1,1);drawChar('Y',16,1,1);
+
+  const t=now%1000;
+  let r=4;
+  if(t<130||(t>230&&t<360))r=6;
+  heart(113,7,r);
+
+  const num=String(document.getElementById('days').value||'49');
+  drawChar(num[0],Math.round((128-tw(num,3))/2),9,3);
+  for(let i=1;i<num.length;i++)drawChar(num[i],Math.round((128-tw(num,3))/2)+i*18,9,3);
+
+  const tag='TOGETHER';
+  drawCentered(tag,35,1);
+
+  const msg=special?SPECIAL_MSG:MESSAGES[msgIndex];
+  drawCentered(msg,46,2);
+
+  document.getElementById('caption').textContent=msg;
+  requestAnimationFrame(drawFrame);
+}
+function drawCentered(s,y,size){
+  let x=Math.round((128-tw(s,size))/2);
+  for(const ch of s){drawChar(ch,x,y,size);x+=6*size}
+}
+
+document.getElementById('touchBtn').onclick=()=>{
+  const now=performance.now();
+  if(now-lastTouch>700){
+    lastTouch=now;
+    awake=true;
+    wakeUntil=now+LIGHT_MS;
+    specialUntil=now+6000;
+    msgIndex=Math.floor(Math.random()*MESSAGES.length);
+    lastMsgSwitch=now;
+  }
+};
+document.getElementById('view').onchange=e=>{
+  document.getElementById('device').classList.toggle('bare',e.target.value==='bare');
+};
+setInterval(()=>{
+  const now=performance.now();
+  if(!document.getElementById('stayOn').checked && awake && now>wakeUntil){
+    awake=false;
+    return;
+  }
+  if(awake&&now-lastMsgSwitch>7000&&now>specialUntil){
+    lastMsgSwitch=now;
+    msgIndex=(msgIndex+1)%MESSAGES.length;
+  }
+},100);
+requestAnimationFrame(drawFrame);
+</script>
+</body>
+</html>

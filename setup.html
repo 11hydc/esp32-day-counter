@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>环境配置与烧录教程</title>
+<style>
+  :root{--bg:#0d1117;--card:#111827;--line:#2b3648;--text:#e6edf3;--muted:#8b9bb4;--gold:#d9b26a;--blue:#5b7cfa}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Microsoft YaHei",Arial,sans-serif;line-height:1.75}
+  .wrap{max-width:940px;margin:0 auto;padding:48px 24px 80px}
+  .eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px}
+  h1{font-size:36px;margin:12px 0 8px}
+  h2{font-size:22px;margin:44px 0 14px;padding-left:12px;border-left:3px solid var(--gold)}
+  h3{font-size:16px;margin:24px 0 8px;color:#dbe6f5}
+  p{color:#cbd5e1}
+  .lead{font-size:16px;color:var(--muted);max-width:720px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;margin:18px 0}
+  code{background:#1f2937;border-radius:5px;padding:2px 6px;color:#a5d6ff;font-family:Consolas,monospace;font-size:13px}
+  pre{background:#05070d;border:1px solid var(--line);border-radius:10px;padding:16px;overflow:auto;color:#a5d6ff;font-size:13px;line-height:1.6}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--gold);font-weight:600}
+  td:last-child{color:var(--muted)}
+  .steps{counter-reset:s}
+  .step{position:relative;padding:0 0 22px 46px}
+  .step:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700}
+  .step h3{margin:2px 0 8px}
+  .warn{border-left:3px solid #ff6b6b;padding-left:14px;color:#ffc2c2}
+  .ok{border-left:3px solid #7bd88f;padding-left:14px}
+  .tip{border-left:3px solid var(--gold);padding-left:14px;color:#e8d9b8}
+  a{color:var(--gold)}
+  .files{display:flex;flex-wrap:wrap;gap:10px}
+  .files a{padding:8px 14px;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:#16223a;font-size:14px}
+  .badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;background:#1c2b47;color:#9fb3d9;margin-left:6px}
+  @media(max-width:720px){h1{font-size:28px}}
+  @media print{body{background:#fff;color:#111}.card{background:#fff;border-color:#ccc}.wrap{max-width:none;padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">SETUP GUIDE · WINDOWS</div>
+  <h1>环境配置与烧录</h1>
+  <p class="lead">从零装到能看见天数。按顺序做完，中间别跳步。全程免费，不用买任何软件。</p>
+
+  <div class="card">
+    <p style="margin:0"><strong>先烧录，再装壳。</strong>装进亚克力盒子就不好插 USB 了。现在先拿杜邦线把屏和触摸模块接到开发板上，烧完验证通过，再拆下来装壳。</p>
+  </div>
+
+  <h2>第一步 · 装 Arduino IDE</h2>
+  <div class="card">
+    <div class="steps">
+      <div class="step"><h3>下软件</h3><p>打开 <code>https://www.arduino.cc/en/software</code>，下载 Windows 版 Arduino IDE 2.x，装 .exe 安装包。一路下一步。</p></div>
+      <div class="step"><h3>装串口驱动</h3><p>看你开发板上的小芯片。写 <strong>CH340</strong> 就搜「CH340 驱动 Windows」装，写 <strong>CP2102</strong> 就搜「CP210x 驱动」。装完把 USB 线插上电脑，右键开始菜单 → 设备管理器 → 端口，能看到一个 COM 口就对了。<strong>数据线必须能传数据</strong>，很多便宜线只能充电，插上没反应。</p></div>
+      <div class="step"><h3>先换国内镜像（不然很慢）</h3><p>默认源在国外，几百 MB 能拖一晚上。换乐鑫官方中文镜像：菜单 <strong>文件 → 首选项</strong>，找到「附加开发板管理器网址」，点右边的小图标，在新行粘贴：</p>
+      <pre>https://jihulab.com/esp-mirror/espressif/arduino-esp32/-/raw/gh-pages/package_esp32_index_cn.json</pre>
+      <p>点好保存。这个地址打不开就换备用的 <code>https://arduino.me/packages/esp32.json</code>。</p></div>
+      <div class="step"><h3>装 ESP32 开发板包</h3><p>左边栏点「开发板管理器」，搜 <code>esp32</code>，找到 <strong>esp32 by Espressif Systems</strong>。<strong>版本选带 -cn 后缀的，比如 2.0.17-cn</strong>，这个包小、稳，跟你这份代码兼容。别装 3.x，新版常有人卡在 60% 报超时，而且 API 变动大，代码可能要改。点安装，国内源几分钟就好。</p></div>
+      <div class="step"><h3>装两个库</h3><p>左边栏点「库管理器」（书本图标）。搜 <code>Adafruit GFX Library</code>，就是 Adafruit 出的那个，版本 2.0.0 直接装。再搜 <code>Adafruit SSD1306</code>，<strong>版本选 2.x 最新的</strong>，GFX 2.0 配老版 SSD1306 会编译报错。中途弹窗问要不要装依赖，点 <strong>Install all</strong>。<code>Preferences</code> 库是 ESP32 包自带的，不用单独装。</p>
+      <p class="warn">万一编译时报 <code>Adafruit_GFX.h</code> 相关错误，把 GFX 版本下拉换成 1.11.x，重装一次。你这份代码两个版本都能跑。</p></div>
+    </div>
+    <p class="ok" style="margin-bottom:0">到这儿环境就好了。IDE 能选到 esp32 开发板、能看到 COM 口，就算过关。</p>
+  </div>
+
+  <h2>第二步 · 算出在一起那天</h2>
+  <div class="card">
+    <p>代码里要填一个秒数，代表你们在一起的第一天。<strong>这个礼物已经算好了：2026 年 10 月 7 日对应 <code>1791331200</code>，代码里也改好了。</strong>下面是以后想改日期时怎么自己算。</p>
+
+    <h3>有 Python</h3>
+    <p>在项目文件夹空白处按住 Shift 点右键，选「在终端中打开」，然后敲：</p>
+    <pre>python date_to_epoch.py 2026-10-07</pre>
+    <p>把日期换成你自己的。带时间也行，<code>python date_to_epoch.py "2026-10-07 20:00"</code>。屏幕会吐一串数字，复制它。</p>
+
+    <h3>没装 Python</h3>
+    <p>打开浏览器，按 F12，点「控制台」，粘贴这行回车：</p>
+    <pre>Date.UTC(2026,9,7)/1000</pre>
+    <p>括号里改成你的日期。<strong>月份从 0 开始</strong>，1 月写 0，2 月写 1，12 月写 11。出来的数字带小数点，取整数部分就行。</p>
+
+    <p class="tip" style="margin-top:20px;margin-bottom:0">脚本按 UTC 算，跟代码里的算法一致，直接填不用换算时区。天数按整天跳，差几个小时不影响。</p>
+  </div>
+
+  <h2>第三步 · 改代码</h2>
+  <div class="card">
+    <p>用 Arduino IDE 打开 <code>gift.ino</code>。找到第 17 行，<strong>现在已经是 2026-10-07 对应的值，不用再改</strong>：</p>
+    <pre>const uint32_t START_EPOCH = 1791331200UL;</pre>
+    <p>以后想换日期，就把 <code>1791331200</code> 换成新算出来的数字。<strong>后面的 UL 留着别动</strong>。其他一行都别改。</p>
+    <p class="warn">想改情话内容，往下找 <code>MESSAGES</code> 数组，英文引号里随便换。中文不支持，点阵屏没字库，写英文。</p>
+  </div>
+
+  <h2>只想点亮屏 · 最小接线</h2>
+  <div class="card">
+    <p><strong>先别管电池、充电板、稳压模块、分线、TTP223 和外壳。</strong>点亮屏只用 5 根线，电脑 USB 一线供电。确认屏能亮、天数对，再往下做全套。</p>
+    <table>
+      <tr><th>从</th><th>到 ESP32</th><th>说明</th></tr>
+      <tr><td>OLED VCC</td><td>3V3</td><td>别接 VIN / 5V</td></tr>
+      <tr><td>OLED GND</td><td>GND</td><td>任一 GND</td></tr>
+      <tr><td>OLED SCL</td><td>D22（GPIO22）</td><td>接反屏不亮</td></tr>
+      <tr><td>OLED SDA</td><td>D21（GPIO21）</td><td>接反屏不亮</td></tr>
+      <tr><td>GPIO4 / D4</td><td><strong>GND</strong></td><td><strong>必须接，不能悬空。用一根母对母杜邦线，两头都是针</strong></td></tr>
+    </table>
+    <p class="warn" style="margin-top:16px"><strong>GPIO4 为什么必须接地。</strong>固件里写的是 <code>digitalRead(GPIO4) == HIGH</code> 就算被摸了一下。GPIO4 悬空时电平乱跳，屏幕会被反复触发，一直亮着不熄，你以为程序坏了。它是输入脚，直接接 GND 安全，把它按成稳定的低电平。等接上 TTP223 了，把这根线拆掉。</p>
+    <p class="ok" style="margin-top:16px">接好插 USB，按第五步烧录。屏幕亮 20 秒，显示一个两位数（今天 49）和 TOGETHER，然后自己熄屏。看到这个就对了。屏不亮先查 SDA/SCL 有没有反，再试第六步的 0x3D 地址。</p>
+  </div>
+
+  <h2>第四步 · 全套接线</h2>
+  <div class="card">
+    <p>屏点亮之后，再把触摸、供电这套接上。烧录用电脑 USB 供电，电池链路这会儿先不接。</p>
+    <p class="warn" style="margin-bottom:16px"><strong>一共只用 6 个孔：</strong>3V3、两个 GND、GPIO22、GPIO21、GPIO4。<strong>VIN 空着，别接。</strong>孔位看 <a href="board.svg">board.svg</a>，只画了这 6 个。</p>
+    <p class="tip">板子丝印各家写法不一样，<code>D21</code>、<code>21</code>、<code>GPIO21</code> 是同一个脚，<code>D22</code>、<code>22</code>、<code>GPIO22</code> 也是。认数字，别找 RX/TX，跟这个没关系。有的板子直接印 SDA、SCL，照着插更省事。针脚位置看 <a href="board.svg">board.svg</a>。</p>
+    <table>
+      <tr><th>模块</th><th>接 ESP32</th><th>说明</th></tr>
+      <tr><td>OLED VCC</td><td>3V3</td><td>别接 VIN / 5V</td></tr>
+      <tr><td>OLED GND</td><td>GND</td><td>任一 GND</td></tr>
+      <tr><td>OLED SCL</td><td>GPIO22</td><td>代码写死这两个脚</td></tr>
+      <tr><td>OLED SDA</td><td>GPIO21</td><td>接反屏不亮</td></tr>
+      <tr><td>TTP223 VCG（或 VCC）</td><td>3V3</td><td>接 5V 伤 GPIO</td></tr>
+      <tr><td>TTP223 GND</td><td>GND</td><td>共地</td></tr>
+      <tr><td>TTP223 SIG（或 OUT）</td><td>GPIO4</td><td>触摸信号</td></tr>
+    </table>
+
+    <p class="warn" style="margin-top:16px"><strong>分线要买两根，别只买一根。</strong>3V3 只有一个孔，但后面要接稳压模块输出、OLED VCC、TTP223 VCG 三路，买一根<strong>一分三</strong>母对母。GND 只有两个孔，其中一个要带 OLED 和 TTP223 两路，买一根<strong>一分二</strong>母对母。搜「杜邦线 一分三 母对母」和「一分二 母对母」，几块钱。GND 不是好几个，标准 30 针板就两个。</p>
+
+    <h3>两个模块的脚怎么认</h3>
+    <p><strong>TTP223</strong> 三根脚。常见印 <code>VCC</code> / <code>GND</code> / <code>OUT</code>，有的把 OUT 写成 <code>SIG</code>、<code>DAT</code> 或 <code>I/O</code>，把 VCC 写成 <code>VCG</code> 或 <code>VIN</code>，都是同一个。<strong>你的板印 SIG / VCG / GND，就按 SIG 接 GPIO4、VCG 接 3V3、GND 接 GND。</strong>板上还有两个小焊盘标 A 和 B，<strong>别短接</strong>，默认点动模式正好对上固件。感应面那面朝外贴面板，中间别留空气。</p>
+    <p><strong>TP4056</strong> 四根电源点，靠 USB 口那端是输入。电池侧印 <code>B+</code> / <code>B-</code>，有的写 <code>BAT+</code> / <code>BAT-</code>，接电池。输出侧印 <code>OUT+</code> / <code>OUT-</code>，有的写 <code>VCC</code> / <code>GND</code> 或只印 <code>+</code> <code>-</code>。<strong>OUT+ 不要直接接 ESP32 的 VIN 或 3V3</strong>，中间必须过一颗低压差稳压模块。</p>
+    <p><strong>稳压模块</strong>三根脚：<code>IN</code> 接 TP4056 的 OUT+，<code>GND</code> 接 OUT-（共地），<code>OUT</code> 接 ESP32 的 3V3。锂电满电 4.2V 从这里出来是稳稳的 3.3V。</p>
+    <p class="tip"><strong>买不到成品模块？</strong>搜型号基本搜不到，改搜「3.3V 低压差 稳压模块」。还不行就买 <code>HT7333 TO-92</code> 裸管，一颗几毛钱，三只脚。脚位别照着记，按卖家图接。焊完先别接 ESP32，万用表量 OUT 和 GND 之间，稳在 3.3V 才算对，量到 4.2V 就是脚接反了。</p>
+    <p class="warn">丝印太小看不清就拍照放大，别猜。正负接反一个就烧板。</p>
+    <p class="tip" style="margin-top:16px;margin-bottom:0">烧录阶段先用电脑 USB 给 ESP32 供电，上面这些供电零件都不用接。等烧完验证过了，再按 <a href="index.html">index.html</a> 装壳接线。</p>
+  </div>
+
+  <h2>第五步 · 上传程序</h2>
+  <div class="card">
+    <div class="steps">
+      <div class="step"><h3>选开发板</h3><p>顶部菜单 工具 → 开发板 → esp32 → <strong>ESP32 Dev Module</strong>。</p></div>
+      <div class="step"><h3>选端口</h3><p>工具 → 端口 → 选那个 COM 口。看不到就回去装驱动、换数据线。</p></div>
+      <div class="step"><h3>点上传</h3><p>点顶部右箭头按钮。等编译完成，出现 <code>Hard resetting the board... Resetting... done uploading</code> 就成了。</p></div>
+    </div>
+    <p class="warn">卡在 <code>Connecting......</code> 不动，就按住开发板上的 <strong>BOOT</strong> 键（有的写 BOOT，有的写 IO0）几秒，松手继续。有些板子自动下载电路做得烂，得手动。</p>
+    <p class="warn">编译报错 <code>Adafruit_SSD1306.h: No such file</code>，说明库没装好，回第一步重装两个库。</p>
+    <p class="warn"><code>setContrast: no member named</code> 或 <code>contrast is protected</code>：新版 SSD1306 库没有公开的亮度函数，得用底层命令 <code>ssd1306_command(SSD1306_SETCONTRAST)</code> 再跟一个 <code>ssd1306_command(150)</code>。项目里的 <code>gift.ino</code> 已经是这个写法，别改成 <code>contrast(150)</code>。</p>
+    <p class="warn"><code>stray '\' in program</code> 加一堆 <code>'workbuddyCG' was not declared</code>：<code>void setup() {</code> 那行后面被粘进了文件路径。打开 <code>gift/gift.ino</code> 第 132 行，把花括号后面的路径删掉，只留 <code>void setup() {</code>。复制代码时容易带进去。</p>
+    <p class="warn"><code>invalid conversion from int to gpio_num_t</code>：ESP32 2.0.x 内核要求 GPIO 号强转。代码里那行是 <code>gpio_wakeup_enable((gpio_num_t)TOUCH_PIN, ...)</code>，已经带强转了。</p>
+    <p class="tip" style="margin-bottom:0">日志里若出现 <code>grpc: error while marshaling: string field contains invalid UTF-8</code>，是项目路径含中文导致的 IDE 通信警告，不影响烧录。要彻底避开就把整个文件夹挪到纯英文路径，比如 <code>D:\gift</code>。</p>
+  </div>
+
+  <h2>第六步 · 验证</h2>
+  <div class="card">
+    <p>烧完别急着拔线。屏幕应该自己亮起来，显示：</p>
+    <div class="steps">
+      <div class="step"><h3>天数对不对</h3><p>屏幕中间一个大数字，就是你们在一起的天数。从 2026-10-07 算到今天，差几天就是几。比如 11 月 25 日烧录显示 49，11 月 26 日显示 50。要是从 2024 年开始算，说明 START_EPOCH 没改成，回去改。</p></div>
+      <div class="step"><h3>摸一下</h3><p>手指碰 TTP223 的感应面，屏幕跳出 <code>JUST FOR YOU</code>，亮 15 秒。松手后过一会儿自己熄屏。再摸一下又亮，说明触摸和休眠唤醒都正常。</p></div>
+      <div class="step"><h3>看串口</h3><p>工具 → 串口监视器，波特率设 115200。没有报错就是干净的。这步不看也行。</p></div>
+    </div>
+    <p class="ok" style="margin-bottom:0">三步都过了，拔掉 USB。现在才能开始装壳。</p>
+  </div>
+
+  <h2>出问题怎么办</h2>
+  <div class="card">
+    <p><strong>屏全黑，一点不亮。</strong>不一定是烧录问题。按这个顺序查：
+      <br>1. <strong>看屏的引脚顺序</strong>。四针有 <code>VCC GND SCL SDA</code> 和 <code>GND VCC SCL SDA</code> 两种，照屏上印的字接，别照表猜。VCC/GND 接反会烧屏。
+      <br>2. <strong>确认烧录真成功</strong>。IDE 底部出现 <code>done uploading</code>，中间无红字。只点编译不算烧进去。
+      <br>3. <strong>对调 SDA 和 SCL</strong>（D21 和 D22）。接反就是纯黑屏，没别的症状。
+      <br>4. <strong>改 I2C 地址</strong>。把 <code>#define OLED_ADDR 0x3C</code> 改成 <code>0x3D</code> 重烧，少数屏地址不一样。</p>
+    <p><strong>还是黑？用诊断脚本分清是硬件还是程序。</strong>打开 <a href="test_oled.ino">test_oled.ino</a> 烧进去，串口监视器设 115200，屏会全白全黑交替闪。分三种情况：
+      <br>• 串口打印 <code>device found: 0x3C</code> 或 <code>0x3D</code>，屏也闪 → 硬件没问题，回 <code>gift.ino</code> 把 <code>OLED_ADDR</code> 改成串口报的地址。
+      <br>• 串口打印 <code>NO DEVICE</code> → 接线错了，重点查 VCC/GND 和 SDA/SCL。
+      <br>• 串口有地址但屏不闪 → 屏坏了或者买到假 SSD1306。
+      <br>查完记得换回 <code>gift.ino</code> 重烧，诊断脚本只是工具，不用留在板子里。</p>
+    <p><strong>屏亮了但是花屏或半亮。</strong>SDA / SCL 接反了，对调 GPIO21 和 GPIO22。</p>
+    <p><strong>端口列表里没有 COM 口。</strong>驱动没装，或者线只能充电。换根能传数据的手机线试试。</p>
+    <p><strong>摸了没反应。</strong>TTP223 上电头 0.1 秒在自检，那时候别摸。再检查 A/B 两个焊盘没被短接，默认点动模式才对。感应面要贴紧面板，中间别留空气。</p>
+    <p><strong>天数显示 0 或者是个大数（比如 4233600）。</strong>全是单位问题。<code>compileEpoch()</code> 返回的必须是<strong>秒</strong>（<code>days * 86400</code>），跟 <code>START_EPOCH</code> 同单位相减，差出来还是秒，<strong>再除以 86400 才是天数</strong>。少乘少除都会错：少乘 → 编译日期只有两千多，比纪念日小，天数算成 0；少除 → 直接显示 4233600 这种七位数。现在代码两处都对了，烧完看串口 <code>compileEpoch=... flashDays=49 ... days=49</code> 就是对的。</p>
+    <p><strong>NVS 里还留着旧的大数怎么办。</strong>代码会自动纠：只要发现存的天数比编译算出来的还大一位以上，就按编译日期重算，所以刷完新固件自己会回到 49。实在不行把第 19 行 <code>RESET_NVS</code> 改 <code>true</code> 烧一次，再改回 <code>false</code> 烧一次。</p>
+    <p><strong>底下字幕被切边。</strong>现在这版<strong>不滚动</strong>，六句短句居中静止。字号 2 每个字符 12px，屏宽 128，所以一句最多 10 个字符（10 × 12 − 2 = 118px）。自己改 <code>MESSAGES</code> 时别超，超了就会左右切掉。烧进去串口会给每句打印宽度，标 <code>TOO WIDE</code> 的那句就得改短。</p>
+    <p><strong>天数彻底重来。</strong>天数存在 ESP32 的 NVS 里，断电不会丢。要清空就把 <code>RESET_NVS</code> 改 <code>true</code> 烧一次，或者临时加一行 <code>prefs.clear();</code> 烧完删掉。</p>
+    <p style="margin-bottom:0"><strong>触摸后亮一下马上灭。</strong>手指一直按着会这样，代码里已经等松手了。松开再等半秒。还不行检查 TTP223 是不是被设成了自锁模式。</p>
+  </div>
+
+  <h2>接下来</h2>
+  <div class="card files">
+    <a href="index.html">index.html · 回到制作与装配说明</a>
+    <a href="gift/gift.ino">gift.ino · 主程序</a>
+    <a href="date_to_epoch.py">date_to_epoch.py · 纪念日换算</a>
+    <a href="board.svg">board.svg · 开发板脚位对照</a>
+    <a href="preview.html">preview.html · 屏幕显示仿真</a>
+  </div>
+
+</div>
+</body>
+</html>

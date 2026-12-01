@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>螺丝 + 可换电池版 · 制作说明</title>
+<style>
+  :root{
+    --bg:#0d1117; --card:#111827; --line:#2b3648;
+    --text:#e6edf3; --muted:#8b9bb4; --gold:#d9b26a; --blue:#5b7cfa;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Microsoft YaHei",Arial,sans-serif;line-height:1.75}
+  .wrap{max-width:940px;margin:0 auto;padding:48px 24px 80px}
+  .eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px}
+  h1{font-size:36px;margin:12px 0 8px}
+  h2{font-size:22px;margin:44px 0 14px;padding-left:12px;border-left:3px solid var(--gold)}
+  h3{font-size:16px;margin:0 0 6px}
+  p{color:#cbd5e1}
+  .lead{font-size:16px;color:var(--muted);max-width:720px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;margin:18px 0}
+  .hero{background:linear-gradient(135deg,#182338,#111827);border-color:#3c4a63}
+  .bignum{font:700 38px/1.1 monospace;color:var(--gold);letter-spacing:-1px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .actions a{padding:9px 16px;border-radius:8px;text-decoration:none;background:#1c2b47;border:1px solid var(--line);color:#dce6f4;font-size:14px}
+  .actions a:first-child{background:#3a2f14;border-color:#c8a86a;color:#ffe9c2}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--gold);font-weight:600}
+  td:last-child{color:var(--muted)}
+  code{background:#1f2937;border-radius:5px;padding:2px 6px;color:#a5d6ff;font-family:Consolas,monospace;font-size:13px}
+  .steps{counter-reset:s}
+  .step{position:relative;padding:0 0 22px 46px}
+  .step:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700}
+  .step h3{margin:2px 0 8px}
+  .warn{border-left:3px solid #ff6b6b;padding-left:14px;color:#ffc2c2}
+  .ok{border-left:3px solid #7bd88f;padding-left:14px}
+  .tip{border-left:3px solid var(--gold);padding-left:14px;color:#e8d9b8}
+  a{color:var(--gold)}
+  .files{display:flex;flex-wrap:wrap;gap:10px}
+  .files a{padding:8px 14px;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:#16223a;font-size:14px}
+  .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0 0}
+  .kv div{background:#0e1624;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .kv b{display:block;color:var(--gold);font-size:19px;font-family:monospace}
+  .kv span{color:var(--muted);font-size:13px}
+  @media(max-width:720px){h1{font-size:28px}.bignum{font-size:28px}}
+  @media print{body{background:#fff;color:#111}.card{background:#fff;border-color:#ccc}.wrap{max-width:none;padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">FINAL BUILD · 88 × 58 × 25.6 mm</div>
+  <h1>螺丝 + 可换电池版</h1>
+  <p class="lead">四根 M3 铜柱撑起上下两片亚克力，402030 锂电池背面贴 1mm VHB 粘在底板上，XH2.54 插头接充电板，拧下四颗螺丝就能开盖。配 TP4056 充电板，免焊接、能拆开改线、拿在手里就能走。这一页只有这一版。</p>
+
+  <div class="card hero">
+    <p style="margin:0 0 10px;color:#8b9bb4">定稿尺寸</p>
+    <div class="bignum">88 × 58 × 25.6 mm</div>
+    <p style="margin:12px 0 0">2.8mm 上盖 + 20mm 铜柱净空 + 2.8mm 底板 = 25.6mm 机身。上下八颗螺丝头再各凸 1.8mm，落到桌面上是 29.2mm——那四个头正好当脚。整机约 131cm³，正面占地比桌面版底座小 27%。</p>
+    <div class="actions">
+      <a href="setup.html">环境配置和烧录教程</a>
+      <a href="case3d.html">转着看外观</a>
+      <a href="export/立创面板询价_88x58_1比1.pdf">1:1 面板图（发店家）</a>
+      <a href="power_plan.html">改用一体板的方案</a>
+      <a href="#buy">跳到购买清单</a>
+    </div>
+  </div>
+
+  <h2>样子</h2>
+  <div class="card">
+    <p>正面是一整块<strong>黑色亚克力</strong>，面上印黑再加两层遮光，一点光都漏不出来，四角各一颗十字 M3 螺丝。面板上只有一块屏、一个触摸圈和两行字，里面的板子和线全藏住，暗房里只剩屏在亮。右上角开一个 <strong>23.5 × 12.5mm</strong> 的通窗露出 0.96 寸 OLED，显示天数、心跳和情话；窗下方印一颗爱心，就是触摸区。底部印 <code>TOGETHER</code> 和 <code>Han EDITION</code>，暖白，不是金色。</p>
+    <p>两片亚克力夹着四根 M3 铜柱，<strong>四边是敞开的</strong>：USB 线从侧面直接插进 ESP32，充电线直接插 TP4056，都不用另开侧孔。四角螺丝拧下来就能开盖改线，不用拆胶。</p>
+    <div class="kv">
+      <div><b>88 × 58 × 25.6</b><span>机身 mm</span></div>
+      <div><b>2.8 / 2.8 mm</b><span>上盖 / 底板</span></div>
+      <div><b>M3×20 ×4</b><span>双通铜柱</span></div>
+      <div><b>M3×8 ×8</b><span>盘头螺丝（上下各 4）</span></div>
+      <div><b>Ø3.6 ×4</b><span>通孔 (5,5)(83,5)(5,53)(83,53)</span></div>
+      <div><b>R6</b><span>外框圆角</span></div>
+      <div><b>3-4 天</b><span>一次充电</span></div>
+    </div>
+    <p class="tip" style="margin-top:18px;margin-bottom:0">屏幕显示仿真在 <a href="preview.html">preview.html</a>，开机前可以先看看长什么样。想转着看结构点上面的「转着看外观」。</p>
+  </div>
+
+  <h2 id="buy">买什么</h2>
+  <div class="card">
+    <p>全部买齐大约 <strong>¥112-205</strong>（不含可选的万用表），家里有剪刀直尺就不用另买工具。面包板、洞洞板、烙铁、焊锡都不需要。单项取常见区间，表里逐项加起来是 112 到 205，运费另算。</p>
+    <table>
+      <tr><th>东西</th><th>规格 / 数量</th><th>淘宝搜索词</th><th>大概价格</th></tr>
+      <tr><td>ESP32 DevKit V1</td><td>30 针 WROOM-32，<strong>已焊排针</strong>，1 块</td><td><code>ESP32 DevKit V1 30针 已焊排针 WROOM-32</code></td><td>¥22-30</td></tr>
+      <tr><td>0.96 寸 OLED</td><td>SSD1306，I2C，4 针，128×64，1 块</td><td><code>0.96寸 OLED SSD1306 IIC 4针</code></td><td>¥10-15</td></tr>
+      <tr><td>TTP223 触摸模块</td><td>点动高电平有效，1 个</td><td><code>TTP223 触摸模块</code></td><td>¥1-5</td></tr>
+      <tr><td>402030 锂电池</td><td>3.7V，20×30×4mm，约 200mAh，<strong>带保护板</strong>，1 块；JST 插头，<strong>可拔插更换</strong></td><td><code>402030 聚合物锂电池 3.7V 带保护板</code></td><td>¥8-15</td></tr>
+      <tr><td>TP4056 充电板</td><td>Type-C 口，带保护，1 块</td><td><code>TP4056 Type-C 充电模块 带保护</code></td><td>¥3-6</td></tr>
+      <tr><td><strong>低压差稳压模块</strong></td><td>3.3V 低压差 LDO 小板，1 块。搜型号多半找不到成品，直接搜「3.3V 低压差 稳压模块」。实在没有就买 <strong>HT7333-A 直插 TO-92</strong> 裸管，一颗几毛钱，自己焊三根线。<strong>必须有，不然锂电直接进 VIN 会欠压复位</strong></td><td><code>3.3V 低压差 稳压模块</code><br><code>HT7333 TO-92</code></td><td>¥1-6</td></tr>
+      <tr><td>数据线</td><td>看板子是 Micro USB 还是 Type-C，必须能传数据</td><td><code>USB数据线 对应接口</code></td><td>¥5-15</td></tr>
+      <tr><td>上盖面板</td><td>2.8mm 黑色，88×58 R6，开窗 + 印字，1 片</td><td rowspan="2"><code>立创面板定制</code><br>黑色半透明亚克力 2.8mm，底面印刷 + 强遮光，不要背胶。上传 <a href="export/立创面板询价_88x58_1比1.pdf">1:1 PDF</a>，参数见下面「立创下单参数」<br><span style="color:#8b9bb4">备选淘宝激光切：2mm 上盖 + 3mm 底板，发 <a href="acrylic_cut.svg">acrylic_cut.svg</a></span></td><td>¥25-45</td></tr>
+      <tr><td>底板面板</td><td>2.8mm 黑色，88×58 R6，4 个 Ø3.6 孔，1 片</td><td>同上</td></tr>
+      <tr><td>M3 双通铜柱</td><td><strong>M3×20 双通</strong>（两端都是内螺纹），4 根；配 <strong>M3×8 盘头十字螺丝 8 颗</strong></td><td><code>M3 双通铜柱 20mm 六角</code><br><code>M3x8 盘头螺丝 黑色</code></td><td>¥6-10</td></tr>
+      <tr><td>3M VHB 双面胶</td><td>厚 1mm 灰色款，1 卷；贴 ESP32、电池、充电板、稳压</td><td><code>3M VHB 强力双面胶 10mm</code></td><td>¥10-18</td></tr>
+      <tr><td>薄双面胶</td><td><strong>0.15mm</strong> 黑色，宽 8-10mm，1 小卷；<strong>只用来贴屏</strong>，1mm 的 VHB 会把屏推离面板</td><td><code>手机维修 双面胶 0.15mm</code></td><td>¥3-8</td></tr>
+      <tr><td>黑色导电布胶带</td><td><strong>双面导电</strong>，哑光黑，厚 0.1mm，宽 20mm，1 卷；剪 Ø18 圆片用</td><td><code>黑色导电布胶带 双面导电 10mm</code></td><td>¥10-20</td></tr>
+      <tr><td>杜邦线</td><td>母对母 10cm，一板够用</td><td><code>杜邦线 母对母 10cm</code></td><td>¥3-5</td></tr>
+      <tr><td>一分三杜邦线</td><td>一母转三母，10-15cm；<strong>3V3 分给稳压输出、OLED、TTP223 三路</strong>，买 1 根</td><td><code>杜邦线 一分三 母对母</code></td><td>¥3-7</td></tr>
+      <tr><td>一分二杜邦线</td><td>一母转两母，10-15cm；<strong>GND 分给 OLED 和 TTP223</strong>，买 1 根</td><td><code>杜邦线 一分二 母对母</code></td><td>¥2-5</td></tr>
+      <tr><td>万用表</td><td>可选，排查短路用</td><td><code>万用表 数字 家用</code></td><td>¥20-50</td></tr>
+    </table>
+    <p class="ok" style="margin-top:16px;margin-bottom:0">电池是 XH2.54 公头，充电板是 XH2.54 母座，直接对插，卡扣咬住。不用转接线，也不用杜邦线。极性别靠颜色猜，上电前万用表量一遍。</p>
+  </div>
+
+  <h2>零件参数速查</h2>
+  <div class="card">
+    <p>下单前按这张表对一遍。标 <strong>必看</strong> 的买错就装不上或会烧板。</p>
+
+    <h3 style="color:#d9b26a;margin:20px 0 8px">电子元件</h3>
+    <table>
+      <tr><th>件</th><th>详细参数</th></tr>
+      <tr><td>ESP32 DevKit V1</td><td>WROOM-32 芯片，<strong>30 针</strong>（38 针的 DevKitC 针序不同，不能用）；板 51.5 × 25.5 × 1.6mm；双排针间距 2.54mm，<strong>已焊排针</strong>，板上方针长 8.5mm；USB 口 Micro USB 或 Type-C 都行，买前确认好；全板只有 <strong>1 个 3V3、1 个 VIN、2 个 GND</strong>；GPIO 是 3.3V 逻辑；程序里 I2C 固定 GPIO21(SDA) / GPIO22(SCL)</td></tr>
+      <tr><td>0.96 寸 OLED</td><td>SSD1306 驱动，I2C，<strong>4 针</strong>（VCC/GND/SCL/SDA，有的模块 VCC/GND 顺序相反，接反烧屏）；分辨率 128×64；模块 27.3 × 27.3mm；有效显示区 <strong>21.74 × 10.86mm</strong>；针距 2.54mm；I2C 地址 0x3C（少数 0x3D，改代码里的 OLED_ADDR）；接 3V3，别接 5V；白光或蓝光都可以</td></tr>
+      <tr><td>TTP223</td><td>供电 2.0-5.5V（本作品接 3V3），静态电流约 1.5µA；数字输出，<strong>高电平有效、点动模式</strong>（A/B 焊盘都别短接）；模块约 11 × 15mm，板上感应铜片约 10 × 10mm；可隔着 1-3mm 亚克力感应，<strong>感应面必须贴紧面板，中间不能有空气</strong>；上电头 0.1 秒自检，这段时间别摸</td></tr>
+      <tr><td>402030 锂电池</td><td>3.7V 锂聚合物，<strong>20 × 30 × 4mm</strong>（买前量，有 3mm / 5mm 厚版本）；容量 180-250mAh 都行；<strong>必须带保护板</strong>（DW01）；<strong>XH2.54 公头</strong>，配板上母座直接插；充电截止 4.2V，别用快充头硬灌。背面贴 <strong>1mm VHB</strong> 压在底板上，插头一拔就能换</td></tr>
+      <tr><td><strong>低压差稳压模块</strong></td><td>AP2112K-3.3（输出 600mA，压差约 0.25V）或 HT7333-3.3（输出 250mA，静态电流几 µA，更省电）。三根脚 <code>IN</code> / <code>GND</code> / <code>OUT</code>。输入吃 3.7-4.2V 锂电，输出稳 3.3V 送 ESP32 的 3V3。<strong>这颗不能省</strong>：ESP32 的 VIN 走板载 AMS1117，要 4.6V 以上才稳，单节锂电永远到不了。3V3 又只吃 3.0-3.6V，满电 4.2V 直接接会烧。买不到成品模块就买裸管 HT7333-A 或 MCP1700-3302E，都是 TO-92 三只脚，剪杜邦线焊上去，热缩管一套就行。这板子不跑 WiFi，OLED 亮着也就二十来毫安，250mA 的管子够用，不用非得 600mA 的 AP2112K</td></tr>
+      <tr><td>TP4056 充电板</td><td>Type-C 输入 5V/1A，<strong>带保护</strong>（DW01 + 8205，别买只有充电不给保护的）；模块约 25 × 16mm；B+ / B- 接电池，OUT+ / OUT- 输出；<strong>OUT 输出的是电池电压 3.7-4.2V，不能直接送 ESP32</strong>，必须先过稳压模块；板上 JST 座要跟电池插头匹配</td></tr>
+      <tr><td>USB 数据线</td><td>接口跟开发板一致；<strong>必须能传数据</strong>，很多便宜线只有电源线，插上电脑没反应；长度 30-50cm 够用</td></tr>
+    </table>
+
+    <h3 style="color:#d9b26a;margin:24px 0 8px">结构与耗材</h3>
+    <table>
+      <tr><th>件</th><th>详细参数</th></tr>
+      <tr><td>上盖面板</td><td><strong>2.8mm 黑色半透明亚克力</strong>（立创面板定制）；外形 88 × 58mm，圆角 R6；开窗 23.5 × 12.5mm、R1.5，定位 x=57.85 / y=15.75，<strong>通窗切穿</strong>；<code>TOGETHER</code>、触摸圈 Ø13.6、爱心、<code>Han EDITION</code> 走底面印刷，色值见下；4 个 Ø3.6 通孔（<strong>比 M3 放 0.6，专门用来吃 ±0.3 的切割公差</strong>）；上传 <a href="export/立创面板询价_88x58_1比1.pdf">1:1 PDF</a> 或 <a href="export/立创面板_88x58_2款.ai">AI</a></td></tr>
+      <tr><td>底板面板</td><td><strong>2.8mm</strong> 同材质同工艺（底面印刷 + 强遮光，不印内容）；外形 88 × 58mm，圆角 R6；4 个 Ø3.6 通孔 @ (5,5)(83,5)(5,53)(83,53)，<strong>除这 4 个孔外没有别的小孔</strong>。<strong>别降到 2mm</strong>：底板要兜住 ESP32 和电池的重量，螺丝头压的那一圈也容易裂</td></tr>
+      <tr><td>M3 铜柱</td><td><strong>M3×20 双通六角黄铜柱</strong>，螺纹 M3×0.5，对边 5.0mm、外径约 5.5mm，4 根。<strong>「双通」＝两端都是内螺纹</strong>，所以亚克力上只开 Ø3.6 的间隙孔（孔径比 M3 放 0.6，不是为了好看：立创切割公差 ±0.3，外形走负公差会把孔距压小 0.2 左右，Ø3.2 只剩 0.1 单边间隙，螺丝会拧不进去），螺丝穿过板子拧进柱子里，板子本身不吃螺纹。配套 <strong>M3×8 盘头十字螺丝 8 颗</strong>（黑色，头径 5.5 正好和外径齐平）：上盖 2.8mm 处咬合 5.2mm，底板 2.8mm 处咬合 5.2mm，柱内还剩 9.6mm，两头不会顶到一起。M3×15 的柱子不够高，会把上盖顶起来</td></tr>
+      <tr><td>3M VHB 双面胶</td><td>VHB 强粘系列，<strong>厚 1mm</strong>、宽 10mm、灰色（灰色款比透明款粘性强）；耐温 -30~90℃；一卷 3-5m 足够；普通泡棉胶遇热会软，别用</td></tr>
+      <tr><td><strong>黑色导电布胶带</strong></td><td><strong>双面导电</strong>，一面哑光黑一面导电；布层厚 <strong>0.1mm</strong>，含胶总厚 0.12-0.15mm，宽 10-20mm；表面电阻 ≤0.1Ω/sq；剪 <strong>Ø18mm</strong> 圆片 1 片贴在面板内侧，正好盖满不印遮光的挖空区，<strong>黑面朝板</strong>。为什么不用铜箔：这块的油墨被挖空了，裸铜从正面隔着 2.8mm 板看是一块反光的金属圆盘，暗处特别显眼。买不到就用「Ø18 黑色遮光 PET 胶带 + Ø12 双面导电铜箔」两层叠，厚 0.05 一样能活</td></tr>
+      <tr><td>杜邦线</td><td>母对母，长 10cm，间距 2.54mm，24AWG，<strong>单根 1P</strong> 不是排线；至少 8 根（屏 4、触摸 3、充电 2，留几根备用）</td></tr>
+      <tr><td>一分二杜邦线</td><td>一端母头，另一端分出两根母头，10-15cm，24AWG。ESP32 的 3V3 只有一个孔，OLED 和 TTP223 都要 3.3V，靠这根线分。GND 不用分，板上地脚够多</td></tr>
+    </table>
+
+    <h3 style="color:#d9b26a;margin:24px 0 8px">立创下单参数</h3>
+    <table>
+      <tr><th style="width:18%;white-space:nowrap">项</th><th>选</th></tr>
+      <tr><td>面板类型</td><td>亚克力面板</td></tr>
+      <tr><td>定制材料</td><td><strong>黑色半透明亚克力</strong>（不是乳白光面，也不是更透光黑）</td></tr>
+      <tr><td>基材厚度</td><td>2.8mm，两片都要（没有 3mm 档）</td></tr>
+      <tr><td>打印方式</td><td>底面印刷（客服已确认：通孔窗口走底面印即可）</td></tr>
+      <tr><td>遮光程度</td><td><strong>强遮光（2 层黑底）</strong>；选常规遮光会在窗口边缘露白</td></tr>
+      <tr><td>是否背胶</td><td>不需要</td></tr>
+      <tr><td>拼板款数</td><td>2 款，各 1 片</td></tr>
+      <tr><td>确认生产稿</td><td>需要</td></tr>
+      <tr><td>边框线</td><td><strong>不保留</strong>（外框只切不印，面板上不要出现一圈线）</td></tr>
+      <tr><td>图纸要求</td><td>上传 <strong>AI</strong>（首选，他们的推荐序列里排在 PDF 前面）或 1:1 PDF；<strong>文字已全部转曲线</strong>，无字体依赖；正面效果图非镜像；外框 88×58、孔距 78×48、窗口定位 57.85/15.75 都已在图上标出，<strong>青色是标注层，不出现在成品上</strong></td></tr>
+      <tr><td>特殊备注</td><td>底色 CMYK 40/40/40/100；<code>TOGETHER</code>、触摸圈、爱心 0/5/12/5；<code>Han EDITION</code> 0/0/0/45。<strong>所有浅色文字与图形先印白墨打底再印色</strong>，白墨比色线内缩 0.1mm，宁可露一点黑底，不能露白边。<strong>除 23.5×12.5 窗口外，整面加满黑底加强遮光；但触摸圈圆心 Ø18 范围内不印黑遮光层</strong>——碳黑油墨导电，会把手指的电场屏蔽掉，触摸直接废。<strong>该范围内的 Ø13.6 彩圈与爱心照常印，白托底也保留</strong>（钛白绝缘，几微米厚，不影响）。<strong>窗口正面外圈再印一圈 3mm 宽黑环</strong>压住板内散射光。窗口内缘 1mm 不留任何油墨。整单不贴背胶</td></tr>
+    </table>
+    <p class="tip" style="margin-top:16px">CMYK 是透明油墨，浅色直接压在黑底上会发暗，甚至完全消失。<code>Han EDITION</code> 只有 2.5mm 高，不打白底就是白做。这句必须写进备注，客服不会主动加。</p>
+    <p class="tip">他们那份《设计案例图纸》里有三条硬规矩，这版图都照着做了：<strong>切割线单独用红色</strong>（外框、四个孔、窗口），窗口填成和纸面同色，一眼能看出那里没有材料；<strong>必须填色画正面效果图</strong>，不能交白底线稿，也不能给背面镜像图；<strong>所有文字转成曲线</strong>，否则他们机器上用别的字体替换，2.5mm 高的落款一替换就糊。</p>
+    <p class="tip">格式说清楚：<code>.ai</code> 给的是 PDF 内核的 AI，Illustrator 9 以上和 CorelDRAW X4 以上都能直接打开，路径全可编辑，面板厂和印厂都认；它不是 Illustrator 原生另存的那份（那种带 AI 私有数据流），但对出图没有区别。<code>.cdr</code> 给不了——这台机器没装 CorelDRAW，CDR 是闭源格式，没有能可靠写出它的开源工具。真要 CDR，把 AI 拖进 CorelDRAW 另存一次，十秒钟的事。不过立创官方本来就接受 1:1 PDF，没必要为格式绕路。</p>
+    <p class="tip" style="margin-bottom:0">金色做不到。四色印出来的金是哑光土黄，压黑底上还发脏；真金属金要烫金，立创面板不接。这版用暖白，黑底配暖白是丝印仪表的路子，比假金耐看。</p>
+
+    <h3 style="color:#d9b26a;margin:24px 0 8px">工具</h3>
+    <table>
+      <tr><th>件</th><th>详细参数</th></tr>
+      <tr><td>电脑 + Arduino IDE</td><td>IDE 2.x，开发板管理器装 Espressif 的 esp32 包，库管理器装 Adafruit GFX 和 Adafruit SSD1306</td></tr>
+      <tr><td>万用表</td><td>可选但有最好：直流电压档 ≥20V，通断蜂鸣档；用来确认 TP4056 OUT 有 4.0-4.2V、查短路</td></tr>
+      <tr><td>手工具</td><td>剪刀、美工刀、直尺、酒精棉片（粘 VHB 前擦干净亚克力和 PCB）；不需要烙铁、焊锡、电钻</td></tr>
+    </table>
+
+    <p class="tip" style="margin-top:20px;margin-bottom:0"><strong>触摸只怕两件事：中间夹导电层，和留空气。</strong>先说导电层。四色黑墨里的碳黑导电，满版遮光正好压在触摸区背面，等于在手指和电极之间插了一块接地板，电场全被它吃掉，怎么按都没反应。所以 Ø18 这块必须挖空，只留一圈彩线。再说空气。2.8mm 板本身已经吃掉一半灵敏度，再叠 1mm 气隙就彻底没戏。电极贴平、TTP223 用薄胶压到零间隙、引线不超过 3cm。装完先别封盖，手指隔着板按一次确认有反应，再往里塞东西。</p>
+  </div>
+
+  <h2>接线</h2>
+  <div class="card">
+    <p class="warn" style="margin-bottom:16px"><strong>ESP32 上一共只用 6 个孔：</strong>3V3、两个 GND、GPIO22、GPIO21、GPIO4。<strong>VIN 空着不接。</strong>孔位看 <a href="board.svg">board.svg</a>，只画了这 6 个。</p>
+    <table>
+      <tr><th>从</th><th>到 ESP32</th><th>说明</th></tr>
+      <tr><td>稳压模块 OUT</td><td>3V3</td><td>3V3 走一分三：稳压输出 + OLED + TTP223</td></tr>
+      <tr><td>OLED VCC</td><td>3V3</td><td>同一分三的另一头</td></tr>
+      <tr><td>OLED GND</td><td>GND</td><td>GND 走一分二：OLED + TTP223</td></tr>
+      <tr><td>OLED SCL</td><td>GPIO22</td><td>代码里 Wire.begin(21, 22)</td></tr>
+      <tr><td>OLED SDA</td><td>GPIO21</td><td>部分模块引脚顺序相反，接反会烧屏</td></tr>
+      <tr><td>TTP223 VCG</td><td>3V3</td><td>一分三的第三头</td></tr>
+      <tr><td>TTP223 GND</td><td>GND</td><td>一分二的另一头。A/B 焊盘都别短接</td></tr>
+      <tr><td>TTP223 SIG</td><td>GPIO4</td><td>固件按 RISING 中断写的</td></tr>
+      <tr><td>稳压模块 GND</td><td>GND</td><td>单独占另一个 GND 孔</td></tr>
+    </table>
+    <p class="warn" style="margin-top:16px"><strong>TP4056 不直接接 ESP32。</strong>链路是：电池 → TP4056 的 B+/B- → TP4056 的 OUT+/OUT- → 稳压模块的 IN/GND → 稳压模块 OUT 送 ESP32 的 3V3。锂电 3.7-4.2V 直接进 VIN 会欠压复位，直接进 3V3 会烧芯片，必须过稳压模块。</p>
+    <p class="tip" style="margin-bottom:0">电池 XH2.54 公头插充电板母座。TP4056 的 OUT 是公座带针，稳压模块的脚也是针，两头都是针，用<strong>母对母杜邦线</strong>接。看丝印，别数孔。</p>
+  </div>
+
+  <h2>怎么装</h2>
+  <p class="tip">胶贴哪一面、贴多厚，单独整理在 <a href="assembly.html">assembly.html</a>；这里只讲顺序。</p>
+  <div class="card steps">
+    <div class="step"><h3>先烧录，再装壳</h3><p>电脑装 Arduino IDE 和 ESP32 开发板包，装 Adafruit GFX / SSD1306 库。打开 <code>gift.ino</code>，把 <code>START_EPOCH</code> 改成在一起那天的秒数（用 <a href="date_to_epoch.py">date_to_epoch.py</a> 算），先随便接几根线把程序烧进去。装进壳以后就不好插 USB 了。</p></div>
+    <div class="step"><h3>电池接充电板</h3><p>电池 XH2.54 公头插充电板 XH2.54 母座，卡扣咬住。插之前万用表量极性，量到 3.7-4.2V 的那根是正，对上板子 B+。接好 OUT 端应该有 4.0-4.2V。</p></div>
+    <div class="step"><h3>底板：铜柱和 ESP32</h3><p>四根 M3×20 铜柱用 4 颗 M3×8 从<strong>底板背面</strong>穿上来拧进铜柱，先别拧死。ESP32 <strong>针脚朝上</strong>放在 (8,10) 那一格（51.5 × 25.5）。它其实是被<strong>屏蔽罩和 USB 座</strong>顶起来的，板面离底板 3mm——1mm 的 VHB 贴不到底，要把胶垫到 3mm（1mm 叠三层，或买 3mm 泡棉胶），贴在两条排针塑胶座正下方；压下去屏蔽罩轻抵底板，正好当支点。杜邦线插上后立刻折 90° 贴着底板走，用小段胶带压住，别堆在屏后面。</p></div>
+    <div class="step"><h3>底板：电池、充电板、稳压模块</h3><p>电池平躺右侧 20×30 的位置，背面贴一片 1mm VHB 压在底板上，位置对准虚线框再压 30 秒。TP4056 用 VHB 粘在左下 25×16 的位置，Type-C 口朝左侧敞开处，插线不受挡。<strong>稳压模块粘在 ESP32 下方、TP4056 右边那块空位</strong>（内腔坐标 x40-51 / y40-49），图纸上有标注。三样都别盖住板子上的孔。</p></div>
+    <div class="step"><h3>稳压模块给 ESP32 供电</h3><p>TP4056 的 OUT+ 接稳压模块 IN，OUT- 接稳压模块 GND，都用母对母杜邦线，两头都是针。稳压模块的 OUT 引到 ESP32 的 3V3，GND 引到另一个 GND 孔。<strong>VIN 空着不接。</strong>接完万用表量稳压模块 OUT 和 GND 之间，应该稳在 3.3V，不是 3.7-4.2V。</p>
+      <p class="tip" style="margin-top:10px">地的完整链路：TP4056 OUT- → 稳压模块 GND → ESP32 的 GND 孔。三处是同一条地，别漏掉中间那根。OLED 和 TTP223 的地走另一个 GND 孔的一分二，最后也在 ESP32 内部汇到一起。</p></div>
+    <div class="step"><h3>3V3 和 GND 分线</h3><p>3V3 插一分三，三头分别是稳压模块 OUT、OLED VCC、TTP223 VCG。GND 有两个孔：一个插一分二给 OLED 和 TTP223，另一个单独接稳压模块 GND。总共占 6 个孔，其他一概不碰。</p></div>
+    <div class="step"><h3>上盖：屏和触摸片</h3><p>0.96 寸屏的显示区对准 23.5 × 12.5 的窗——四周只有 0.9mm 余量，先别撕胶，从正面看四边黑边一样宽再按下去。胶用 <strong>0.15mm 薄双面胶</strong>，剪两条 8×20 贴在玻璃上下的 PCB 光板上；别用 1mm VHB，会把屏推开，正面看一圈虚边。Ø18 黑色导电布贴印刷圈正后方（黑面朝板，盖满挖空区），TTP223 感应面<strong>朝下压住电极</strong>，用一条胶布横跨两端绑住——胶别粘在感应面上，会失灵。屏的四根线引到底板接 GPIO21/22 和 3V3/GND。</p></div>
+    <div class="step"><h3>合盖、通电、收紧</h3><p>上盖四个 Ø3.6 孔对准铜柱，拧上 4 颗 M3×8。先别拧死：通电后首次亮 20 秒，摸一下亮 15 秒出「FOR YOU」，松手熄屏，拔掉 USB 靠电池继续跑。都对了再收紧螺丝。断电再上电，确认天数没归零。</p></div>
+  </div>
+
+  <h2>换电池</h2>
+  <div class="card">
+    <p><strong>电池用 1mm VHB 粘在底板上。</strong>底板和上盖各只有 4 个 Ø3.6 孔，没有别的小孔，店家照图切就行。电池靠 XH2.54 插头接充电板，两三年后容量掉了再换一块，步骤见下。全程不用烙铁。</p>
+    <div class="steps">
+      <div class="step"><h3>换电池（四步）</h3><p>拧下上盖四颗 M3×8 螺丝 → 揭起电池、拔掉 XH2.54 插头 → 新电池背面贴 1mm VHB，按原位压住、插头插回（红线对 B+、黑线对 B-）→ 盖回外壳拧紧。全程不用烙铁。</p></div>
+      <div class="step"><h3>用双面胶粘的，换时这样做</h3><p>先断电，用薄卡片或美工刀从电池边角慢慢撬，别硬拽线。把旧胶用手指搓掉，贴一片新 VHB，再按原位置压住 30 秒。装的时候如果垫过拉手，新电池照样垫一条，下次还能拉。</p></div>
+      <div class="step"><h3>买替换电池要对齐的参数</h3><p>尺寸 20 × 30 × 4mm 以内、3.7V、带保护板、<strong>XH2.54 公头，极性别反</strong>。容量 180-250mAh 都能用，只是续航长短不同。别买 5mm 厚的版本，塞进去净空只剩 15mm，杜邦头会顶到屏。</p></div>
+    </div>
+    <p class="tip"><strong>想要更长续航：</strong>换 502535（5 × 25 × 35mm，约 400mAh），一次充电能用 6-8 天。但它厚 5mm、占位 25 × 35，机身要放大到约 <strong>92 × 62 × 26mm</strong>，上下盖图纸得重画——这不是换个电池那么简单。</p>
+    <p class="warn" style="margin-bottom:0"><strong>换回 5 号电池盒不现实：</strong>4 节 5 号电池盒约 60 × 50 × 26mm，比整个机身还大，塞进去就不是这个小盒子了。真要长期插电用，直接 USB 供电更省事。天数存在 NVS 里，换电池这几分钟不丢也不归零；但<strong>长时间断电不会自己补</strong>——ESP32 没有备用 RTC，断电就等于停表。放一阵再送人，送出去之前插一次 USB，在串口里输当天日期校准一次就行。</p>
+  </div>
+
+  <h2>几个别踩的坑</h2>
+  <div class="card">
+    <p class="warn"><strong>铜柱别买 M3×15。</strong>2.54 排针插上杜邦母头后，从 PCB 底面算约 17-18mm，15mm 净空会把上盖顶起来。必须 M3×20。</p>
+    <p class="warn"><strong>两片都是 2.8mm。</strong>立创的厚度档位没有 3mm（0.5 / 0.8 / 1 / 1.5 / 2 / 2.5 / 2.8 / 4 / 6），两片统一 2.8 才能一单下完，否则要拆两单。别降到 2mm：铜柱的拉力、ESP32 和电池的重量全压在底板上，2mm 会拱；螺丝头那一圈压在 2mm 上也容易裂。</p>
+    <p class="warn"><strong>螺丝头会凸出 1.8mm，这台机器是靠四个头当脚站着的。</strong>M3 盘头头径 5.6、头高 1.8，上下各 4 颗，实际外廓 29.2 而不是 25.6。底面四个头只碰到桌面四个点，不会晃。想让底部整圈贴桌面就得在底板上做沉孔，2.8mm 沉掉 1.54 只剩 1.26，钻的时候十有八九崩边，不值当。</p>
+    <p class="warn"><strong>手拧，用 PH1 批头。</strong>M3 盘头是 PH1 十字槽，PH2 会跳槽、划伤面板。别上电动螺丝刀——亚克力裂就发生在压紧那一瞬。拧到手感“顶住了”就停。</p>
+    <p class="warn"><strong>开窗别开成 30×30。</strong>只开 23.5 × 12.5 露显示区，开大了会把 27.3 见方的 PCB 和排针全露出来。</p>
+    <p class="warn" style="margin-bottom:0"><strong>双面胶别用普通泡棉胶。</strong>遇热会软，ESP32 一松动线就被扯掉。粘之前用酒精擦干净亚克力和 PCB。</p>
+  </div>
+
+  <h2>文件</h2>
+  <div class="card files">
+    <a href="assembly.html">assembly.html · 每个件贴哪一面</a>
+    <a href="setup.html">setup.html · 环境配置与烧录教程</a>
+    <a href="case3d.html">case3d.html · 可旋转外观</a>
+    <a href="battery_case.svg">battery_case.svg · 1:1 上下盖加工图</a>
+    <a href="preview.html">preview.html · 屏幕显示仿真</a>
+    <a href="board.svg">board.svg · 开发板脚位对照</a>
+    <a href="gift/gift.ino">gift.ino · 主程序</a>
+    <a href="date_to_epoch.py">date_to_epoch.py · 纪念日换算</a>
+  </div>
+
+</div>
+</body>
+</html>

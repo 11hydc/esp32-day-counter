@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-28 -46 246 150" width="246mm" height="150mm">
+<!--
+  亚克力切割图（只含两片板）· 1:1 · 单位 mm
+  ① 上盖 2mm 纯黑 ｜ ② 底板 3mm 黑
+  过孔 Ø3.2 @ (5,5)(83,5)(5,53)(83,53)；开窗 23.5x12.5 R1.5 @ (57.85,15.75)
+  雕刻：TOGETHER / 触摸圈 Ø13.6 @ (69.6,45) / 爱心 / Han EDITION
+-->
+<defs>
+  <marker id="ar2" markerWidth="1.8" markerHeight="1.6" refX="1.7" refY="0.8"
+          orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+    <path d="M0,0 L1.8,0.8 L0,1.6 z" fill="#5c6672"/>
+  </marker>
+  <style>
+    text{font-family:"Inter","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;fill:#23282f}
+    .pg{fill:#eef1f4;stroke:#23282f;stroke-width:0.34}
+    .cut{fill:#ffffff;stroke:#23282f;stroke-width:0.34}
+    .eng{fill:none;stroke:#a8802f;stroke-width:0.32}
+    .zone{fill:#f3f5f7;stroke:#c3c9d1;stroke-width:0.2;stroke-dasharray:1.5,1.1}
+    .dim{fill:none;stroke:#5c6672;stroke-width:0.2;marker-start:url(#ar2);marker-end:url(#ar2)}
+    .ext{fill:none;stroke:#5c6672;stroke-width:0.16}
+    .lead{fill:none;stroke:#8b95a1;stroke-width:0.18}
+    .t1{font-size:5.2px;font-weight:700;letter-spacing:0.6}
+    .t2{font-size:2.2px;fill:#7c8695;letter-spacing:0.5}
+    .t3{font-size:2.1px;fill:#7c8695}
+    .t4{font-size:2.9px;font-weight:700;letter-spacing:0.3}
+    .t5{font-size:2px;fill:#8b95a1;letter-spacing:0.3}
+    .d{font-size:2.4px;fill:#3f4956;text-anchor:middle}
+    .n{font-size:2.1px;fill:#414b58}
+    .s{font-size:1.75px;fill:#414b58}
+    .zl{font-size:1.7px;fill:#8b95a1;text-anchor:middle}
+  </style>
+</defs>
+
+<rect x="-28" y="-46" width="246" height="150" fill="#fcfcfa"/>
+
+<!-- 图头 -->
+<text x="-22" y="-30" class="t1">亚克力切割图</text>
+<text x="-22" y="-23" class="t2">ACRYLIC LASER CUT　　2 PCS　　1 : 1</text>
+<text x="218" y="-30" class="t3" text-anchor="end">单位 mm　请勿缩放</text>
+<text x="218" y="-23" class="t3" text-anchor="end">尺寸公差 ±0.2　孔位公差 ±0.15</text>
+<line x1="-22" y1="-17" x2="218" y2="-17" stroke="#cdd2d8" stroke-width="0.3"/>
+
+<text x="0" y="-9" class="t4">① 上盖</text>
+<text x="17" y="-9" class="t5">2mm 纯黑 · 1 片　开窗 + 雕刻</text>
+<text x="126" y="-9" class="t4">② 底板</text>
+<text x="143" y="-9" class="t5">3mm 黑 · 1 片　外形同上</text>
+
+<!-- ① 上盖 -->
+<g>
+  <rect x="0" y="0" width="88" height="58" rx="6" class="pg"/>
+
+  <rect x="57.85" y="15.75" width="23.5" height="12.5" rx="1.5" class="cut"/>
+
+  <g class="cut">
+    <circle cx="5" cy="5" r="1.6"/><circle cx="83" cy="5" r="1.6"/>
+    <circle cx="5" cy="53" r="1.6"/><circle cx="83" cy="53" r="1.6"/>
+  </g>
+
+  <circle cx="69.6" cy="45" r="6.8" class="eng"/>
+  <path d="M69.6,47.1 C67.3,45.3 67.9,42.9 69.6,44.2 C71.3,42.9 71.9,45.3 69.6,47.1 z" class="eng"/>
+  <text x="69.6" y="34.6" text-anchor="middle"
+        style="fill:#a8802f;font-size:3.4px;font-weight:700;letter-spacing:0.5">TOGETHER</text>
+  <text x="11" y="51.5" style="fill:#9aa3ad;font-size:2.2px;letter-spacing:0.3">Han EDITION</text>
+
+  <line class="ext" x1="0" y1="52" x2="0" y2="70"/>
+  <line class="ext" x1="88" y1="52" x2="88" y2="70"/>
+  <line class="dim" x1="0" y1="66" x2="88" y2="66"/>
+  <text x="44" y="64.4" class="d" text-anchor="middle">88</text>
+
+  <line class="ext" x1="6" y1="0" x2="-15" y2="0"/>
+  <line class="ext" x1="6" y1="58" x2="-15" y2="58"/>
+  <line class="dim" x1="-11.5" y1="0" x2="-11.5" y2="58"/>
+  <text x="-13.1" y="29" class="d" text-anchor="middle" transform="rotate(-90 -13.1 29)">58</text>
+
+  <line class="lead" x1="1.76" y1="1.76" x2="-7" y2="-4"/>
+  <text x="-8" y="-4.4" class="s" text-anchor="end">R6</text>
+
+  <text x="0" y="76" class="n">外形 88 × 58，四角 R6；4 个 Ø3.2 通孔，孔心距边 5（孔距 78 × 48）</text>
+  <text x="0" y="82" class="n">开窗 23.5 × 12.5，R1.5；右距 6.65、上距 15.75 —— 切穿</text>
+  <text x="0" y="88" class="n">TOGETHER、触摸圈 Ø13.6（圆心距右边 18.4、距下边 13）、爱心、Han EDITION —— 只雕刻</text>
+</g>
+
+<!-- ② 底板 -->
+<g transform="translate(126 0)">
+  <rect x="0" y="0" width="88" height="58" rx="6" class="pg"/>
+
+  <rect x="8" y="10" width="51.5" height="25.5" rx="1" class="zone"/>
+  <rect x="62" y="14" width="20" height="30" rx="1" class="zone"/>
+  <rect x="8" y="38" width="25" height="16" rx="1" class="zone"/>
+  <rect x="40" y="40" width="11" height="9" rx="0.8" class="zone"/>
+
+  <g class="cut">
+    <circle cx="5" cy="5" r="1.6"/><circle cx="83" cy="5" r="1.6"/>
+    <circle cx="5" cy="53" r="1.6"/><circle cx="83" cy="53" r="1.6"/>
+  </g>
+  <text x="0" y="76" class="n">外形、R6、4 个 Ø3.2 孔位与 ① 完全相同，同一份图切两片</text>
+  <text x="0" y="82" class="n">两片都只有 4 个 Ø3.2 孔；图内浅灰虚线框仅示意元件位置，不切</text>
+</g>
+
+<!-- 图例 -->
+<line x1="-22" y1="95" x2="218" y2="95" stroke="#dfe3e8" stroke-width="0.25"/>
+<line x1="-22" y1="101" x2="-12" y2="101" stroke="#23282f" stroke-width="0.34"/>
+<text x="-10" y="101.8" class="s">切穿</text>
+<line x1="8" y1="101" x2="18" y2="101" stroke="#a8802f" stroke-width="0.34"/>
+<text x="20" y="101.8" class="s">雕刻（不切穿）</text>
+<line x1="58" y1="101" x2="68" y2="101" stroke="#c3c9d1" stroke-width="0.2" stroke-dasharray="1.5,1.1"/>
+<text x="70" y="101.8" class="s">参考位（不切）</text>
+<text x="218" y="101.8" class="s" text-anchor="end">两片之间的空当是排版间距，不是零件；发文件前请确认按 1:1 打开</text>
+</svg>

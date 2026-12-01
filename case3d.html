@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>螺丝 + 可充电版 · 3D 外观</title>
+<style>
+  :root{--acc:#c8a86a;--muted:#8b9bb4}
+  *{box-sizing:border-box}
+  body{margin:0;background:#07090d;color:#e6edf3;font-family:-apple-system,"Microsoft YaHei",Arial,sans-serif;overflow:hidden}
+  #cv{display:block;width:100vw;height:100vh;cursor:grab}
+  #cv.drag{cursor:grabbing}
+  .ui{position:fixed;left:24px;top:22px;z-index:10;pointer-events:none}
+  .ui h1{font-size:19px;margin:0 0 4px;color:#eef2f6;letter-spacing:.5px}
+  .ui p{margin:0;color:var(--muted);font-size:13px}
+  .tag{position:fixed;right:24px;top:22px;z-index:10;color:var(--muted);font-size:12px;text-align:right;line-height:1.9;pointer-events:none}
+  .tag b{color:#e8e2d2;font-weight:600}
+  .bar{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:10;display:flex;gap:9px;flex-wrap:wrap;justify-content:center;max-width:96vw}
+  button{font:inherit;font-size:13px;color:#e6edf3;background:#16223a;border:1px solid #2b3648;border-radius:8px;padding:9px 14px;cursor:pointer}
+  button:hover{border-color:var(--acc)}
+  button.hi{background:#3a2f14;border-color:var(--acc);color:#ffe9c2}
+  button.on{border-color:var(--acc);color:#ffe9c2}
+  .info{position:fixed;left:24px;bottom:24px;z-index:10;font-size:12px;line-height:1.85;
+    color:#7f8ea6;background:rgba(10,14,20,.72);border:1px solid #1e2836;border-radius:10px;
+    padding:11px 14px;pointer-events:none;backdrop-filter:blur(6px);max-width:250px}
+  .info b{color:#dfe7f0;font-weight:600}
+  .info .cut{color:#6ecf9a}
+  .info .was{color:#7a6a5a;text-decoration:line-through}
+  @media (max-width:720px){.info{display:none}}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div class="ui">
+  <h1>螺丝 + 可换电池版 · 88 × 58 × 25.6mm</h1>
+  <p>2.8mm 上盖 + 2.8mm 底板 + 4 根 M3×20 铜柱，402030 贴在底板上。<br><b style="color:#c9d6e6;font-weight:600">没有侧壁、没有底壳</b>——四面敞开，USB 和充电线从侧面直接插。<br>拖鼠标转 / 滚轮缩放 / 双击复位；开参照物能看到跟银行卡的比例。</p>
+</div>
+<div class="tag" id="tag"></div>
+<div class="info" id="info"></div>
+<div class="bar">
+  <button class="hi" id="touch">摸一下</button>
+  <button id="card">参照物：关</button>
+  <button id="auto">自动旋转：关</button>
+  <button id="reset">复位</button>
+  <button id="wire">结构线：关</button>
+  <button id="home"><a href="index.html" style="color:inherit;text-decoration:none">制作清单</a></button>
+</div>
+
+<script>
+// ===== 5x7 点阵 =====
+const G={
+' ':'00000/00000/00000/00000/00000/00000/00000',
+'A':'01110/10001/10001/11111/10001/10001/10001',
+'B':'11110/10001/10001/11110/10001/10001/11110',
+'C':'01110/10001/10000/10000/10000/10001/01110',
+'D':'11110/10001/10001/10001/10001/10001/11110',
+'E':'11111/10000/10000/11110/10000/10000/11111',
+'F':'11111/10000/10000/11110/10000/10000/10000',
+'G':'01110/10001/10000/10111/10001/10001/01111',
+'H':'10001/10001/10001/11111/10001/10001/10001',
+'I':'01110/00100/00100/00100/00100/00100/01110',
+'J':'00111/00010/00010/00010/00010/10010/01100',
+'K':'10001/10010/10100/11000/10100/10010/10001',
+'L':'10000/10000/10000/10000/10000/10000/11111',
+'M':'10001/11011/10101/10101/10001/10001/10001',
+'N':'10001/11001/10101/10011/10001/10001/10001',
+'O':'01110/10001/10001/10001/10001/10001/01110',
+'P':'11110/10001/10001/11110/10000/10000/10000',
+'Q':'01110/10001/10001/10001/10101/10010/01101',
+'R':'11110/10001/10001/11110/10100/10010/10001',
+'S':'01111/10000/10000/01110/00001/00001/11110',
+'T':'11111/00100/00100/00100/00100/00100/00100',
+'U':'10001/10001/10001/10001/10001/10001/01110',
+'V':'10001/10001/10001/10001/10001/01010/00100',
+'W':'10001/10001/10001/10101/10101/11011/10001',
+'X':'10001/10001/01010/00100/01010/10001/10001',
+'Y':'10001/10001/01010/00100/00100/00100/00100',
+'Z':'11111/00001/00010/00100/01000/10000/11111',
+'0':'01110/10001/10011/10101/11001/10001/01110',
+'1':'00100/01100/00100/00100/00100/00100/01110',
+'2':'01110/10001/00001/00010/00100/01000/11111',
+'3':'11111/00010/00100/00010/00001/10001/01110',
+'4':'00010/00110/01010/10010/11111/00010/00010',
+'5':'11111/10000/11110/00001/00001/10001/01110',
+'6':'00110/01000/10000/11110/10001/10001/01110',
+'7':'11111/00001/00010/00100/01000/01000/01000',
+'8':'01110/10001/10001/01110/10001/10001/01110',
+'9':'01110/10001/10001/01111/00001/00010/01100',
+'.':'00000/00000/00000/00000/00000/01100/01100',
+'%':'11001/11010/00010/00100/01000/01011/10011',
+'/':'00001/00010/00010/00100/01000/01000/10000',
+'?':'01110/10001/00001/00010/00100/00000/00100'
+};
+function pxText(c,txt,x,y,s,color){
+  c.fillStyle=color;let cx=x;
+  for(const ch of txt){
+    const rows=(G[ch]||G['?']).split('/');
+    for(let r=0;r<7;r++)for(let k=0;k<5;k++)
+      if(rows[r][k]==='1')c.fillRect(cx+k*s,y+r*s,s,s);
+    cx+=6*s;
+  }
+}
+function rrPath(c,x,y,w,h,r){
+  r=Math.min(r,w/2,h/2);
+  c.beginPath();
+  c.moveTo(x+r,y);
+  c.lineTo(x+w-r,y);c.quadraticCurveTo(x+w,y,x+w,y+r);
+  c.lineTo(x+w,y+h-r);c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  c.lineTo(x+r,y+h);c.quadraticCurveTo(x,y+h,x,y+h-r);
+  c.lineTo(x,y+r);c.quadraticCurveTo(x,y,x+r,y);
+  c.closePath();
+}
+function ekg(c,x,y,w,h,ph,color,lw,amp){
+  c.strokeStyle=color;c.lineWidth=lw||2;c.beginPath();
+  for(let i=0;i<=w;i++){
+    const t=((i/w)*3+ph)%1;
+    let v=0;
+    if(t<0.12)v=0;
+    else if(t<0.16)v=-0.10;
+    else if(t<0.19)v=0.85;
+    else if(t<0.23)v=-0.35;
+    else if(t<0.32)v=0;
+    else if(t<0.5)v=0.16*Math.sin((t-0.32)/0.18*Math.PI);
+    const py=y+h/2-v*h*(amp||0.42);
+    i?c.lineTo(x+i,py):c.moveTo(x+i,py);
+  }
+  c.stroke();
+}
+
+// ===== 唯一版本：螺丝 + 可充电 =====
+// 面板坐标直接用毫米，跟实物一一对应：开窗尺寸就是真机开孔尺寸。
+const STYLES=[
+ {id:'battery',name:'螺丝 + 可充电版',w:88,h:58,d:25,r:6,old:[100,70,20],
+  note:'只有两片亚克力 + 四根铜柱，四边全敞开',
+  note2:'约 128cm³，3-4 天充一次',
+  shell:[40,43,49],side:[30,33,39],back:[24,27,32],gloss:.08,draw:drawBatteryFront}
+];
+let ST=STYLES[0];
+
+// ===== 画布 =====
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let W=0,H=0,DPR=1;
+function resize(){
+  DPR=window.devicePixelRatio||1;
+  W=window.innerWidth;H=window.innerHeight;
+  cv.width=W*DPR;cv.height=H*DPR;
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+}
+window.addEventListener('resize',resize);resize();
+
+// ===== 交互 =====
+let yaw=-0.72,pitch=-0.16,zoom=1;
+let autoRot=false,showWire=false,showCard=false,standOpen=false,standA=0;
+let dragging=false,lx=0,ly=0;
+cv.addEventListener('mousedown',e=>{dragging=true;lx=e.clientX;ly=e.clientY;cv.classList.add('drag')});
+window.addEventListener('mouseup',()=>{dragging=false;cv.classList.remove('drag')});
+window.addEventListener('mousemove',e=>{
+  if(!dragging)return;
+  yaw+=(e.clientX-lx)*0.008;
+  pitch+=(e.clientY-ly)*0.006;
+  pitch=Math.max(-1.0,Math.min(0.85,pitch));
+  lx=e.clientX;ly=e.clientY;
+});
+window.addEventListener('wheel',e=>{
+  e.preventDefault();
+  zoom*=e.deltaY>0?0.92:1.08;
+  zoom=Math.max(0.55,Math.min(2.6,zoom));
+},{passive:false});
+cv.addEventListener('dblclick',()=>{yaw=-0.72;pitch=-0.16;zoom=1});
+
+let lastTouch=0,specialUntil=0;
+document.getElementById('touch').onclick=()=>{
+  const now=performance.now();
+  if(now-lastTouch>600){lastTouch=now;specialUntil=now+5000}
+};
+document.getElementById('auto').onclick=e=>{autoRot=!autoRot;e.target.textContent='自动旋转：'+(autoRot?'开':'关')};
+document.getElementById('reset').onclick=()=>{yaw=-0.72;pitch=-0.16;zoom=1};
+document.getElementById('wire').onclick=e=>{showWire=!showWire;e.target.textContent='结构线：'+(showWire?'开':'关')};
+document.getElementById('card').onclick=e=>{showCard=!showCard;e.target.textContent='参照物：'+(showCard?'开':'关')};
+
+// ===== 屏幕 UI（三种风格共用一套版式，换配色）=====
+const screens={};
+function screenFor(key,w,h){
+  if(!screens[key]){const c=document.createElement('canvas');c.width=w;c.height=h;screens[key]=c}
+  return screens[key];
+}
+function drawUI(cnv,w,h,now,pal,opt){
+  const c=cnv.getContext('2d');
+  const sp=now<specialUntil;
+  c.fillStyle=pal.bg;c.fillRect(0,0,w,h);
+  c.fillStyle=pal.bar;c.fillRect(0,0,w,Math.round(h*0.094));
+  pxText(c,'SINCE 2024',10,Math.round(h*0.028),2,pal.accent);
+  ekg(c,w-194,6,150,20,(now%1800)/1800,pal.fg,1.6,0.5);
+  pxText(c,'64',w-34,Math.round(h*0.028),2,pal.fg);
+  c.strokeStyle=pal.dim;c.lineWidth=1;c.strokeRect(w-204,3,200,24);
+
+  if(sp){
+    pxText(c,'JUST',Math.round(w*0.06),Math.round(h*0.19),9,pal.accent);
+    pxText(c,'FOR YOU',Math.round(w*0.06),Math.round(h*0.44),7,pal.accent);
+    heart(c,w-80,h-90,26,pal.accent);
+    c.fillStyle=pal.dim;c.fillRect(0,h-20,w,1);
+    return;
+  }
+  const day='759';
+  pxText(c,day,Math.round(w*0.054),Math.round(h*0.175),12,pal.fg);
+  pxText(c,'DAY',Math.round(w*0.546),Math.round(h*0.313),7,pal.fg);
+
+  const bx=Math.round(w*0.05),by=Math.round(h*0.612);
+  c.strokeStyle=pal.accent;c.lineWidth=2;c.strokeRect(bx,by,164,30);
+  pxText(c,'EST. TOGETHER',bx+7,by+8,2,pal.accent);
+  c.fillStyle=pal.accent;c.fillRect(bx,by,5,30);
+
+  c.strokeStyle=pal.dim;c.lineWidth=1;
+  for(let i=0;i<=6;i++){const x=200+i*44;c.beginPath();c.moveTo(x,h*0.612);c.lineTo(x,h*0.895);c.stroke()}
+  c.strokeStyle=pal.accent;c.lineWidth=2;c.beginPath();
+  for(let i=0;i<=40;i++){
+    const x=200+i*7,v=Math.sin(i*0.35)*8+i*0.42;
+    i?c.lineTo(x,h*0.818-v):c.moveTo(x,h*0.818-v);
+  }
+  c.stroke();
+  if(!opt||opt.pct!==false)pxText(c,'99.9%',372,Math.round(h*0.775),3,pal.fg);
+  c.fillStyle=pal.dim;
+  for(let i=0;i<9;i++)c.fillRect(w-14,40+i*28,10,3);
+}
+const PAL={
+  compact:{bg:'#04070c',bar:'#0a1018',fg:'#eef6ff',accent:'#a8c8e2',dim:'#3a5568'},
+  monitor:{bg:'#06090c',bar:'#0d1418',fg:'#ffffff',accent:'#3fd0c9',dim:'#24343a'},
+  clear:{bg:'#9bbc0f',bar:'#8aa80d',fg:'#0f380f',accent:'#306230',dim:'#6b8a0c'},
+  camera:{bg:'#0e0d0b',bar:'#16130f',fg:'#f4e8d2',accent:'#d8a24a',dim:'#2c251c'}
+};
+
+// ===== 小屏（OLED 128x64）=====
+const oled=document.createElement('canvas');oled.width=128;oled.height=64;
+function drawOLED(now,pal){
+  const oc=oled.getContext('2d');
+  oc.fillStyle=pal.bg;oc.fillRect(0,0,128,64);
+  if(now<specialUntil){
+    pxText(oc,'JUST FOR',4,10,1,pal.accent);
+    pxText(oc,'YOU',34,26,2,pal.accent);
+    return;
+  }
+  ekg(oc,4,8,80,30,(now%1600)/1600,pal.accent,1.2,0.55);
+  pxText(oc,'64',88,22,3,pal.fg);
+  pxText(oc,'BPM',88,52,1,pal.dim);
+}
+
+// ===== 主屏：跟固件 drawFrame() 完全同一套版式 =====
+const oledMain=document.createElement('canvas');oledMain.width=128;oledMain.height=64;
+function drawOLEDMain(now,pal){
+  const c=oledMain.getContext('2d');
+  c.fillStyle=pal.bg;c.fillRect(0,0,128,64);
+  const sp=now<specialUntil;
+
+  if(sp){   // 摸一下的彩蛋：整屏一颗心 + 一行小字
+    heart(c,64,24,11,pal.fg);
+    pxText(c,'FOR YOU',Math.round((128-7*6)/2),48,1,pal.dim);
+    return;
+  }
+
+  // 左上 DAY，右上心形：一秒钟收缩两次，跟固件同一个节拍
+  pxText(c,'DAY',4,1,1,pal.dim);
+  const t=now%1000;
+  heart(c,113,6,(t<130||(t>230&&t<360))?5:3,pal.fg);
+
+  // 天数：size 3 居中
+  const day='759';
+  pxText(c,day,Math.round((128-day.length*18)/2),9,3,pal.fg);
+  pxText(c,'TOGETHER',Math.round((128-8*6)/2),35,1,pal.dim);
+
+  // 情话：跟固件一样居中静止，不滚动。最长 10 个字符 = 118px
+  const msg='I LOVE YOU';
+  pxText(c,msg,Math.round((128-(msg.length*12-2))/2),46,2,pal.accent);
+}
+
+// ===== 正面贴图 =====
+const S=5;
+let panel=document.createElement('canvas');
+let pc=panel.getContext('2d');
+
+function drawMonitorFront(c,S,now,st){
+  const w=st.w*S,h=st.h*S,pal=PAL.monitor;
+  drawUI(screenFor('monitor',480,320),480,320,now,pal);
+  drawOLED(now,pal);
+  const g=c.createLinearGradient(0,0,0,h);
+  g.addColorStop(0,'#f3f0e7');g.addColorStop(.55,'#e9e5da');g.addColorStop(1,'#dcd7ca');
+  c.fillStyle=g;c.fillRect(0,0,w,h);
+  c.strokeStyle='rgba(120,112,95,.24)';c.lineWidth=1.5;
+  rrPath(c,2,2,w-4,h-4,st.r*S-3);c.stroke();
+
+  // 大屏：2.0 寸 IPS 320×240，模块 46×40.5，显示区 40.8×30.6
+  const M={x:6,y:15,w:48,h:43.5},WIN={x:8.6,y:21.2,w:42.4,h:32.2};
+  c.fillStyle='#d3ccbc';rrPath(c,M.x*S,M.y*S,M.w*S,M.h*S,4*S);c.fill();
+  c.fillStyle='#0c0f13';rrPath(c,WIN.x*S,WIN.y*S,WIN.w*S,WIN.h*S,2*S);c.fill();
+  c.drawImage(screens['monitor'],WIN.x*S,WIN.y*S,WIN.w*S,WIN.h*S);
+
+  // 小屏：0.96 寸 OLED，模块 27×27，显示区 21.7×10.9，正面只开一条窗
+  const OM={x:59.6,y:12.1,w:26.8,h:15.8},OW={x:61.2,y:13.7,w:23.6,h:12.6};
+  c.fillStyle='#d3ccbc';rrPath(c,OM.x*S,OM.y*S,OM.w*S,OM.h*S,2*S);c.fill();
+  c.fillStyle='#0c0f13';rrPath(c,OW.x*S,OW.y*S,OW.w*S,OW.h*S,1.2*S);c.fill();
+  c.drawImage(oled,OW.x*S,OW.y*S,OW.w*S,OW.h*S);
+
+  // 指示灯
+  c.fillStyle='#c9483f';c.beginPath();c.arc(75*S,43*S,1.7*S,0,7);c.fill();
+  c.fillStyle='#4fae74';c.beginPath();c.arc(75*S,49*S,1.7*S,0,7);c.fill();
+
+  // 触摸圆钮 D13
+  const cxb=93*S,cyb=47*S,rb=6.5*S;
+  c.fillStyle='#c9c3b4';c.beginPath();c.arc(cxb,cyb,rb+2.5*S,0,7);c.fill();
+  const bg2=c.createRadialGradient(cxb-rb*.3,cyb-rb*.35,rb*.1,cxb,cyb,rb);
+  bg2.addColorStop(0,'#63e3dc');bg2.addColorStop(1,'#2bb3ac');
+  c.fillStyle=bg2;c.beginPath();c.arc(cxb,cyb,rb,0,7);c.fill();
+  c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=1;
+  c.beginPath();c.arc(cxb,cyb,rb*.72,0,7);c.stroke();
+
+  c.fillStyle='rgba(90,84,70,.45)';c.font='5px -apple-system,Arial';c.textAlign='left';
+  c.fillText('TOGETHER · MODEL X1',6*S,64.5*S);
+}
+
+function drawClearFront(c,S,now,st){
+  const w=st.w*S,h=st.h*S,pal=PAL.clear;
+  drawUI(screenFor('clear',480,300),480,300,now,pal);
+
+  c.fillStyle='#15181c';c.fillRect(0,0,w,h);
+
+  // ===== 内部元件（透过半透明壳看得见）=====
+  // XIAO ESP32-S3 主板，21 × 17.5
+  c.fillStyle='#0f1b22';rrPath(c,60*S,5*S,21*S,17.5*S,1.5*S);c.fill();
+  c.strokeStyle='#5c6b76';c.lineWidth=1;rrPath(c,60*S,5*S,21*S,17.5*S,1.5*S);c.stroke();
+  c.fillStyle='#9fb0bd';rrPath(c,63*S,7*S,12*S,8*S,1*S);c.fill();
+  c.fillStyle='#d8c07a';
+  for(let i=0;i<7;i++){c.fillRect(60*S,(6.5+i*2.2)*S,1.4*S,1);c.fillRect(79.6*S,(6.5+i*2.2)*S,1.4*S,1)}
+  c.fillStyle='#2fa3a0';c.fillRect(76*S,19*S,2.5*S,1.5*S);
+
+  // 锂电 402030，20 × 30
+  c.fillStyle='#2c7391';rrPath(c,60*S,26*S,20*S,28*S,2*S);c.fill();
+  c.fillStyle='rgba(255,255,255,.16)';c.fillRect(61.5*S,27.5*S,17*S,3*S);
+  c.fillStyle='#d8d3c4';c.fillRect(77.5*S,24.5*S,2*S,2*S);
+
+  // 屏排线：屏右侧 → 主板
+  c.strokeStyle='#c9a23f';c.lineWidth=2.2;c.lineCap='round';
+  c.beginPath();c.moveTo(53*S,40*S);c.bezierCurveTo(56*S,32*S,57*S,18*S,60*S,12*S);c.stroke();
+
+  // 电池引线 → 主板
+  for(const [x0,col] of [[63,'#c34d4d'],[66,'#3f7ec3']]){
+    c.strokeStyle=col;c.lineWidth=1.5;c.beginPath();
+    c.moveTo(x0*S,22.5*S);
+    c.bezierCurveTo((x0+3)*S,24*S,(x0+2)*S,25*S,(x0+2)*S,26*S);
+    c.stroke();
+  }
+
+  // ===== 烟灰半透明壳 =====
+  const smoke=c.createLinearGradient(0,0,w*0.25,h);
+  smoke.addColorStop(0,'rgba(26,31,37,.72)');
+  smoke.addColorStop(.5,'rgba(18,22,27,.66)');
+  smoke.addColorStop(1,'rgba(28,33,39,.74)');
+  c.fillStyle=smoke;c.fillRect(0,0,w,h);
+  c.save();c.globalCompositeOperation='lighter';
+  const gl=c.createLinearGradient(w*0.15,0,w*0.4,h);
+  gl.addColorStop(0,'rgba(150,190,255,0)');gl.addColorStop(.45,'rgba(150,190,255,.07)');
+  gl.addColorStop(.52,'rgba(190,220,255,.14)');gl.addColorStop(.6,'rgba(150,190,255,.06)');
+  gl.addColorStop(1,'rgba(150,190,255,0)');
+  c.fillStyle=gl;c.fillRect(0,0,w,h);c.restore();
+  c.strokeStyle='rgba(255,255,255,.20)';c.lineWidth=2;
+  rrPath(c,2,2,w-4,h-4,st.r*S-3);c.stroke();
+
+  // ===== 屏幕：2.0 寸 320×240 =====
+  const M={x:8,y:8,w:46,h:40.5},WIN={x:10.6,y:12.95,w:40.8,h:30.6};
+  c.fillStyle='#0a0c0f';rrPath(c,M.x*S,M.y*S,M.w*S,M.h*S,2.5*S);c.fill();
+  c.fillStyle='#000';rrPath(c,WIN.x*S,WIN.y*S,WIN.w*S,WIN.h*S,1.5*S);c.fill();
+  c.imageSmoothingEnabled=false;
+  c.drawImage(screens['clear'],WIN.x*S,WIN.y*S,WIN.w*S,WIN.h*S);
+  c.imageSmoothingEnabled=true;
+  c.strokeStyle='rgba(255,255,255,.14)';c.lineWidth=1;
+  c.strokeRect(WIN.x*S,WIN.y*S,WIN.w*S,WIN.h*S);
+
+  // ===== 十字键 + AB =====
+  const dx=20*S,dy=54*S,ds=7*S;
+  c.fillStyle='#0f1216';
+  c.beginPath();
+  c.rect(dx-ds*.34,dy-ds,ds*.68,ds*2);
+  c.rect(dx-ds,dy-ds*.34,ds*2,ds*.68);
+  c.fill();
+  c.fillStyle='rgba(255,255,255,.08)';
+  c.beginPath();c.arc(dx,dy,ds*.3,0,7);c.fill();
+
+  for(const [bx,by,label] of [[85,52,'A'],[94,52,'B']]){
+    c.fillStyle='#0f1216';c.beginPath();c.arc(bx*S,by*S,4.4*S,0,7);c.fill();
+    c.strokeStyle='rgba(255,255,255,.12)';c.lineWidth=1;
+    c.beginPath();c.arc(bx*S,by*S,4.4*S,0,7);c.stroke();
+    c.fillStyle='rgba(255,255,255,.32)';c.font='bold 6px Arial';c.textAlign='center';
+    c.fillText(label,bx*S,by*S+2*S);
+  }
+
+  // 螺丝
+  for(const [sx2,sy2] of [[5,5],[101,5],[5,61],[101,61]]){
+    c.fillStyle='#22262b';c.beginPath();c.arc(sx2*S,sy2*S,1.5*S,0,7);c.fill();
+    c.fillStyle='#4a4f56';c.fillRect((sx2-1)*S,(sy2-.35)*S,2*S,.7);
+  }
+  c.fillStyle='rgba(210,220,230,.42)';c.font='4.5px -apple-system,Arial';c.textAlign='left';
+  c.fillText('TOGETHER · CLEAR EDITION',9*S,62.5*S);
+}
+
+function drawCameraFront(c,S,now,st){
+  const w=st.w*S,h=st.h*S,pal=PAL.camera;
+  drawUI(screenFor('camera',480,320),480,320,now,pal);
+
+  // 机身：黑皮
+  c.fillStyle='#2a2724';c.fillRect(0,0,w,h);
+  for(let i=0;i<1600;i++){
+    const x=Math.random()*w,y=Math.random()*h;
+    c.fillStyle=Math.random()>.5?'rgba(255,255,255,.035)':'rgba(0,0,0,.16)';
+    c.fillRect(x,y,1.5,1.5);
+  }
+  // 顶部银条 13mm
+  const tp=13*S;
+  const sg=c.createLinearGradient(0,0,0,tp);
+  sg.addColorStop(0,'#e8e6e1');sg.addColorStop(.35,'#b9b6b0');
+  sg.addColorStop(.7,'#cfccc6');sg.addColorStop(1,'#8e8b86');
+  c.fillStyle=sg;c.fillRect(0,0,w,tp);
+  c.fillStyle='rgba(255,255,255,.35)';c.fillRect(0,0,w,1.2);
+  c.fillStyle='rgba(0,0,0,.35)';c.fillRect(0,tp-1.2,w,1.2);
+  c.strokeStyle='rgba(255,255,255,.10)';c.lineWidth=1;
+  for(let y=2;y<tp;y+=2){c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke()}
+
+  // 取景窗
+  c.fillStyle='#0b121b';rrPath(c,5*S,3.5*S,12*S,6*S,1.2*S);c.fill();
+  const fg2=c.createLinearGradient(5*S,3.5*S,17*S,9.5*S);
+  fg2.addColorStop(0,'rgba(120,180,255,.45)');fg2.addColorStop(1,'rgba(20,50,90,.15)');
+  c.fillStyle=fg2;rrPath(c,5*S,3.5*S,12*S,6*S,1.2*S);c.fill();
+
+  // 快门钮
+  c.fillStyle='#8e8b86';c.beginPath();c.arc(24*S,7*S,4.4*S,0,7);c.fill();
+  const shg=c.createLinearGradient(0,2.6*S,0,11.4*S);
+  shg.addColorStop(0,'#f2f0ec');shg.addColorStop(1,'#a8a5a0');
+  c.fillStyle=shg;c.beginPath();c.arc(24*S,6.5*S,3.4*S,0,7);c.fill();
+  c.fillStyle='#b8342c';c.beginPath();c.arc(33*S,7*S,1.2*S,0,7);c.fill();
+
+  // 镜头环 D30
+  const lx=27*S,ly=42*S;
+  let rg=c.createLinearGradient(lx-15*S,ly-15*S,lx+15*S,ly+15*S);
+  rg.addColorStop(0,'#d8d5d0');rg.addColorStop(.45,'#8d8a85');rg.addColorStop(1,'#c6c3be');
+  c.fillStyle=rg;c.beginPath();c.arc(lx,ly,15*S,0,7);c.fill();
+  c.strokeStyle='rgba(0,0,0,.25)';c.lineWidth=1;
+  for(let a=0;a<Math.PI*2;a+=0.07){
+    c.beginPath();
+    c.moveTo(lx+Math.cos(a)*14.4*S,ly+Math.sin(a)*14.4*S);
+    c.lineTo(lx+Math.cos(a)*12.6*S,ly+Math.sin(a)*12.6*S);
+    c.stroke();
+  }
+  c.fillStyle='#1a1815';c.beginPath();c.arc(lx,ly,12*S,0,7);c.fill();
+  const lg=c.createRadialGradient(lx-3.5*S,ly-4.5*S,2*S,lx,ly,12*S);
+  lg.addColorStop(0,'#3a5a7a');lg.addColorStop(.35,'#16283c');
+  lg.addColorStop(.75,'#0a1220');lg.addColorStop(1,'#050a12');
+  c.fillStyle=lg;c.beginPath();c.arc(lx,ly,11.4*S,0,7);c.fill();
+  c.strokeStyle='rgba(140,190,255,.35)';c.lineWidth=1.4;
+  c.beginPath();c.arc(lx-2.4*S,ly-3.4*S,5.6*S,Math.PI*0.9,Math.PI*1.5);c.stroke();
+  c.strokeStyle='rgba(216,162,74,.55)';c.lineWidth=1;
+  c.beginPath();c.arc(lx,ly,9.6*S,0,7);c.stroke();
+
+  // 屏幕：2.0 寸，模块 46×40.5
+  const M={x:54,y:18,w:46,h:40.5},WIN={x:56.6,y:22.9,w:40.8,h:30.6};
+  c.fillStyle='#14120f';rrPath(c,M.x*S,M.y*S,M.w*S,M.h*S,2*S);c.fill();
+  c.fillStyle='#000';rrPath(c,WIN.x*S,WIN.y*S,WIN.w*S,WIN.h*S,1.5*S);c.fill();
+  c.drawImage(screens['camera'],WIN.x*S,WIN.y*S,WIN.w*S,WIN.h*S);
+  c.strokeStyle='rgba(255,255,255,.12)';c.lineWidth=1;
+  c.strokeRect(WIN.x*S,WIN.y*S,WIN.w*S,WIN.h*S);
+  // 玻璃斜反光
+  c.save();c.beginPath();c.rect(WIN.x*S,WIN.y*S,WIN.w*S,WIN.h*S);c.clip();
+  c.fillStyle='rgba(255,255,255,.045)';
+  c.beginPath();c.moveTo(WIN.x*S,(WIN.y+WIN.h)*S);
+  c.lineTo((WIN.x+WIN.w*0.42)*S,WIN.y*S);
+  c.lineTo((WIN.x+WIN.w*0.62)*S,WIN.y*S);
+  c.lineTo(WIN.x*S,(WIN.y+WIN.h)*S);c.fill();c.restore();
+
+  // 底部刻字
+  c.fillStyle='rgba(226,175,90,.9)';c.font='bold 6px Georgia';c.textAlign='left';
+  c.fillText('TOGETHER',54*S,61.5*S);
+}
+
+// ===== 原配件版：只用 ESP32 开发板 + 0.96 寸 OLED =====
+// 面板坐标同样是毫米。机身 86×38，是因为内部只有 51.5（开发板）+ 27.3（OLED 模块）
+// 这两段长度必须并排，再加上两侧各 2mm 壁厚。
+function drawPagerFront(c,S,now,st){
+  const w=st.w*S,h=st.h*S,pal=PAL.compact;
+  drawOLEDMain(now,pal);
+
+  // 象牙白面板，跟上油胡桃木的侧身拉出对比
+  const g=c.createLinearGradient(0,0,0,h);
+  g.addColorStop(0,'#f7f3e9');g.addColorStop(.5,'#ece7d9');g.addColorStop(1,'#dcd5c3');
+  c.fillStyle=g;c.fillRect(0,0,w,h);
+  c.strokeStyle='rgba(118,108,88,.18)';c.lineWidth=1.6;
+  rrPath(c,2.6,2.6,w-5.2,h-5.2,Math.max(5,st.r*S-4));c.stroke();
+
+  // 屏窗：面罩开窗 23.5×12.5，里面再露出 21.74×10.86 的有效显示区
+  const CX=20.2,CY=19;
+  const BZ ={x:CX-12.7, y:CY-7.2,  w:25.4, h:14.4 };
+  const OPN={x:CX-11.75,y:CY-6.25, w:23.5, h:12.5 };
+  const ACT={x:CX-10.87,y:CY-5.43, w:21.74,h:10.86};
+  c.fillStyle='#d9d2c1';rrPath(c,BZ.x*S,BZ.y*S,BZ.w*S,BZ.h*S,2.6*S);c.fill();
+  c.fillStyle='#060a0e';rrPath(c,OPN.x*S,OPN.y*S,OPN.w*S,OPN.h*S,1.9*S);c.fill();
+  c.drawImage(oledMain,ACT.x*S,ACT.y*S,ACT.w*S,ACT.h*S);
+
+  // 玻璃斜反光
+  c.save();
+  rrPath(c,OPN.x*S,OPN.y*S,OPN.w*S,OPN.h*S,1.9*S);c.clip();
+  c.fillStyle='rgba(190,225,255,.07)';
+  c.beginPath();
+  c.moveTo(OPN.x*S,(OPN.y+OPN.h)*S);
+  c.lineTo((OPN.x+OPN.w*.42)*S,OPN.y*S);
+  c.lineTo((OPN.x+OPN.w*.60)*S,OPN.y*S);
+  c.lineTo((OPN.x+2)*S,(OPN.y+OPN.h)*S);
+  c.closePath();c.fill();
+  c.restore();
+  c.strokeStyle='rgba(255,255,255,.45)';c.lineWidth=1;
+  rrPath(c,OPN.x*S,OPN.y*S,OPN.w*S,OPN.h*S,1.9*S);c.stroke();
+
+  // 充电小灯 + 一道分界线
+  c.strokeStyle='rgba(120,110,92,.20)';c.lineWidth=1;
+  c.beginPath();c.moveTo(37.6*S,9.5*S);c.lineTo(37.6*S,28.5*S);c.stroke();
+  c.fillStyle='rgba(255,168,108,.22)';c.beginPath();c.arc(35.2*S,19*S,2.2*S,0,7);c.fill();
+  c.fillStyle='#ffb27a';c.beginPath();c.arc(35.2*S,19*S,.85*S,0,7);c.fill();
+
+  // 激光刻字
+  c.textAlign='left';
+  c.fillStyle='rgba(96,86,68,.62)';c.font='bold 11px -apple-system,Arial';
+  c.fillText('TOGETHER',41*S,17.2*S);
+  c.fillStyle='rgba(96,86,68,.40)';c.font='8.5px -apple-system,Arial';
+  c.fillText('EST. 2024',41*S,23.4*S);
+  c.fillStyle='rgba(96,86,68,.32)';c.font='7px -apple-system,Arial';
+  c.fillText('MODEL P1 · MADE FOR YOU',7.5*S,33.4*S);
+
+  // 触摸区：面板上印一圈，正后方就是 TTP223 的感应片
+  const tx=73.5*S,ty=19*S,tr=7.6*S;
+  c.strokeStyle='rgba(118,108,88,.30)';c.lineWidth=1.6;
+  c.beginPath();c.arc(tx,ty,tr,0,7);c.stroke();
+  const rg=c.createRadialGradient(tx-tr*.3,ty-tr*.35,tr*.06,tx,ty,tr);
+  rg.addColorStop(0,'#fcf9f1');rg.addColorStop(.72,'#efeadc');rg.addColorStop(1,'#ded7c5');
+  c.fillStyle=rg;c.beginPath();c.arc(tx,ty,tr*.87,0,7);c.fill();
+  c.strokeStyle='rgba(255,255,255,.65)';c.lineWidth=1;
+  c.beginPath();c.arc(tx,ty,tr*.87,0,7);c.stroke();
+  // 印上去的小心心，用贝塞尔画，比点阵那颗干净
+  const hs=2.9*S;
+  c.fillStyle='rgba(198,104,96,.32)';
+  c.beginPath();
+  c.moveTo(tx,ty+hs*.85);
+  c.bezierCurveTo(tx-hs*1.35,ty-hs*.15,tx-hs*.72,ty-hs*1.05,tx,ty-hs*.34);
+  c.bezierCurveTo(tx+hs*.72,ty-hs*1.05,tx+hs*1.35,ty-hs*.15,tx,ty+hs*.85);
+  c.closePath();c.fill();
+}
+
+// ===== 面包板版：400 孔面包板整块塞进去 =====
+// 面包板 82×55×9，机身内腔至少 84×57×16，所以机身 88×61×20。
+// ESP32 51.5 只能占左半，屏和触摸区挤在右边。前面板用烟灰亚克力，能看见里面。
+function drawBreadboardFront(c,S,now,st){
+  const w=st.w*S,h=st.h*S,pal=PAL.compact;
+  drawOLEDMain(now,pal);
+  c.fillStyle='#0a0c0f';c.fillRect(0,0,w,h);
+
+  // ---------- 面包板 ----------
+  const BX=3,BY=3.2;
+  c.fillStyle='#f4f2ec';rrPath(c,BX*S,BY*S,82*S,55*S,1.4*S);c.fill();
+  c.fillStyle='rgba(70,72,70,.22)';c.fillRect((BX+1.5)*S,(BY+23.6)*S,79*S,2.4*S);
+
+  c.fillStyle='#7e7b74';
+  for(let i=0;i<31;i++)for(let j=0;j<5;j++){
+    const x=(BX+4+i*2.54)*S;
+    c.beginPath();c.arc(x,(BY+11.4+j*2.54)*S,2.5,0,7);c.fill();
+    c.beginPath();c.arc(x,(BY+29.2+j*2.54)*S,2.5,0,7);c.fill();
+  }
+
+  // 四条电源轨
+  const rails=[[6.4,'#b8433a'],[8.9,'#3a6fa8'],[46.2,'#3a6fa8'],[48.7,'#b8433a']];
+  c.lineWidth=1.7;c.setLineDash([3*S,3*S]);
+  for(const [ry,col] of rails){
+    c.strokeStyle=col;c.beginPath();
+    c.moveTo((BX+4)*S,(BY+ry)*S);c.lineTo((BX+79)*S,(BY+ry)*S);c.stroke();
+  }
+  c.setLineDash([]);
+
+  // ---------- ESP32 插在左半 ----------
+  c.fillStyle='#0d2a38';rrPath(c,(BX+1)*S,(BY+13)*S,51.5*S,25.5*S,1*S);c.fill();
+  c.strokeStyle='rgba(140,215,235,.30)';c.lineWidth=1;
+  rrPath(c,(BX+1)*S,(BY+13)*S,51.5*S,25.5*S,1*S);c.stroke();
+  c.fillStyle='#c7d0d8';rrPath(c,(BX+13)*S,(BY+17)*S,23*S,17.5*S,1*S);c.fill();
+  c.fillStyle='#e2e6e9';c.fillRect((BX+44)*S,(BY+20)*S,7*S,9*S);      // USB
+  c.fillStyle='#ffd98a';
+  for(let i=0;i<15;i++){
+    c.fillRect((BX+2.6+i*3.4)*S,(BY+12.4)*S,1.5*S,1.1*S);
+    c.fillRect((BX+2.6+i*3.4)*S,(BY+37.9)*S,1.5*S,1.1*S);
+  }
+  // 几根杜邦线，从针脚绕到面包板另一头
+  const wires=[['#c34d4d',(BX+8),'36'],['#3f7ec3',(BX+11.4),'40'],['#d8b03a',(BX+14.8),'44']];
+  c.lineWidth=2.2;c.lineCap='round';
+  for(const [col,X,ty] of wires){
+    c.strokeStyle=col;c.beginPath();
+    c.moveTo(X*S,(BY+38.5)*S);
+    c.bezierCurveTo((X+4)*S,(BY+42)*S,(BX+62)*S,(BY+39)*S,(BX+70)*S,(BY+Number(ty))*S);
+    c.stroke();
+  }
+
+  // ---------- 烟灰亚克力上盖 ----------
+  const smoke=c.createLinearGradient(0,0,w*0.3,h);
+  smoke.addColorStop(0,'rgba(22,26,32,.60)');
+  smoke.addColorStop(.5,'rgba(16,20,26,.52)');
+  smoke.addColorStop(1,'rgba(26,30,36,.62)');
+  c.fillStyle=smoke;c.fillRect(0,0,w,h);
+  c.save();c.globalCompositeOperation='lighter';
+  const gl=c.createLinearGradient(w*0.1,0,w*0.45,h);
+  gl.addColorStop(0,'rgba(150,190,255,0)');gl.addColorStop(.45,'rgba(150,190,255,.05)');
+  gl.addColorStop(.53,'rgba(190,220,255,.10)');gl.addColorStop(.62,'rgba(150,190,255,.04)');
+  gl.addColorStop(1,'rgba(150,190,255,0)');
+  c.fillStyle=gl;c.fillRect(0,0,w,h);c.restore();
+
+  // 四周一圈不透光的边框，把面包板边缘压住
+  c.strokeStyle='#2a2e34';c.lineWidth=3.2*S;
+  rrPath(c,1.6*S,1.6*S,w-3.2*S,h-3.2*S,Math.max(6,st.r*S-1));c.stroke();
+  c.strokeStyle='rgba(255,255,255,.13)';c.lineWidth=1;
+  rrPath(c,3.4*S,3.4*S,w-6.8*S,h-6.8*S,Math.max(5,st.r*S-6));c.stroke();
+
+  // ---------- 屏窗（挤在右边）----------
+  const CX=69.6,CY=22;
+  const OPN={x:CX-11.75,y:CY-6.25,w:23.5,h:12.5};
+  const ACT={x:CX-10.87,y:CY-5.43,w:21.74,h:10.86};
+  c.fillStyle='#07090c';rrPath(c,OPN.x*S,OPN.y*S,OPN.w*S,OPN.h*S,1.9*S);c.fill();
+  c.drawImage(oledMain,ACT.x*S,ACT.y*S,ACT.w*S,ACT.h*S);
+  c.save();
+  rrPath(c,OPN.x*S,OPN.y*S,OPN.w*S,OPN.h*S,1.9*S);c.clip();
+  c.fillStyle='rgba(190,225,255,.07)';
+  c.beginPath();
+  c.moveTo(OPN.x*S,(OPN.y+OPN.h)*S);
+  c.lineTo((OPN.x+OPN.w*.42)*S,OPN.y*S);
+  c.lineTo((OPN.x+OPN.w*.60)*S,OPN.y*S);
+  c.lineTo((OPN.x+2)*S,(OPN.y+OPN.h)*S);
+  c.closePath();c.fill();
+  c.restore();
+  c.strokeStyle='rgba(255,255,255,.30)';c.lineWidth=1;
+  rrPath(c,OPN.x*S,OPN.y*S,OPN.w*S,OPN.h*S,1.9*S);c.stroke();
+
+  // 刻字
+  c.textAlign='left';
+  c.fillStyle='rgba(210,220,232,.56)';c.font='bold 10px -apple-system,Arial';
+  c.fillText('TOGETHER',58.5*S,34.5*S);
+  c.fillStyle='rgba(210,220,232,.34)';c.font='7.5px -apple-system,Arial';
+  c.fillText('BREADBOARD · 400 HOLES',5*S,54.5*S);
+
+  // ---------- 触摸区 ----------
+  const tx=69.6*S,ty=45*S,tr=6.8*S;
+  c.strokeStyle='rgba(255,255,255,.22)';c.lineWidth=1.6;
+  c.beginPath();c.arc(tx,ty,tr,0,7);c.stroke();
+  c.fillStyle='rgba(255,255,255,.05)';
+  c.beginPath();c.arc(tx,ty,tr*.86,0,7);c.fill();
+  const hs=2.5*S;
+  c.fillStyle='rgba(206,120,112,.42)';
+  c.beginPath();
+  c.moveTo(tx,ty+hs*.85);
+  c.bezierCurveTo(tx-hs*1.35,ty-hs*.15,tx-hs*.72,ty-hs*1.05,tx,ty-hs*.34);
+  c.bezierCurveTo(tx+hs*.72,ty-hs*1.05,tx+hs*1.35,ty-hs*.15,tx,ty+hs*.85);
+  c.closePath();c.fill();
+}
+
+// ===== 螺丝 + 可充电版前面板 =====
+// 纯黑亚克力不透光：正面只看得到屏窗、触摸圈和刻字，里面全部藏住。
+function drawBatteryFront(c,S,now,st){
+  const w=st.w*S,h=st.h*S,pal=PAL.compact;
+  drawOLEDMain(now,pal);
+  c.fillStyle='#0a0d11';c.fillRect(0,0,w,h);
+
+  // ---- 纯黑上盖：不透光，里面全看不见 ----
+  const base=c.createLinearGradient(0,0,w*0.62,h);
+  base.addColorStop(0,'#181a1e');
+  base.addColorStop(.40,'#0b0c0e');
+  base.addColorStop(1,'#111316');
+  c.fillStyle=base;c.fillRect(0,0,w,h);
+  // 亚克力亮面：一道斜向高光
+  c.save();c.globalCompositeOperation='lighter';
+  const gl=c.createLinearGradient(w*.06,0,w*.58,h);
+  gl.addColorStop(0,'rgba(150,180,220,0)');
+  gl.addColorStop(.44,'rgba(150,180,220,.045)');
+  gl.addColorStop(.52,'rgba(205,225,255,.135)');
+  gl.addColorStop(.60,'rgba(150,180,220,.04)');
+  gl.addColorStop(1,'rgba(150,180,220,0)');
+  c.fillStyle=gl;c.fillRect(0,0,w,h);c.restore();
+
+  // 边框
+  c.strokeStyle='#282d34';c.lineWidth=3*S;
+  rrPath(c,1.5*S,1.5*S,w-3*S,h-3*S,Math.max(5,st.r*S-1));c.stroke();
+  c.strokeStyle='rgba(255,255,255,.12)';c.lineWidth=1;
+  rrPath(c,3.3*S,3.3*S,w-6.6*S,h-6.6*S,Math.max(4,st.r*S-5));c.stroke();
+
+  // 四颗 M3 螺丝头
+  for(const [x,y] of [[5,5],[83,5],[5,53],[83,53]]){
+    const sx=x*S,sy=y*S,sr=2.4*S;
+    c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.arc(sx+.5,sy+.8,sr,0,7);c.fill();
+    const mg=c.createRadialGradient(sx-sr*.3,sy-sr*.35,sr*.05,sx,sy,sr);
+    mg.addColorStop(0,'#5d646d');mg.addColorStop(.6,'#2c3137');mg.addColorStop(1,'#0c0e11');
+    c.fillStyle=mg;c.beginPath();c.arc(sx,sy,sr,0,7);c.fill();
+    c.strokeStyle='rgba(150,158,168,.32)';c.lineWidth=1.1;
+    c.beginPath();c.moveTo(sx-sr*.6,sy-sr*.6);c.lineTo(sx+sr*.6,sy+sr*.6);c.stroke();
+    c.beginPath();c.moveTo(sx+sr*.6,sy-sr*.6);c.lineTo(sx-sr*.6,sy+sr*.6);c.stroke();
+  }
+
+  // 屏窗
+  const OPN={x:57.85,y:15.75,w:23.5,h:12.5};
+  const ACT={x:58.53,y:16.57,w:21.74,h:10.86};
+  c.fillStyle='#06090c';rrPath(c,OPN.x*S,OPN.y*S,OPN.w*S,OPN.h*S,1.9*S);c.fill();
+  c.drawImage(oledMain,ACT.x*S,ACT.y*S,ACT.w*S,ACT.h*S);
+  c.save();
+  rrPath(c,OPN.x*S,OPN.y*S,OPN.w*S,OPN.h*S,1.9*S);c.clip();
+  c.fillStyle='rgba(190,225,255,.07)';
+  c.beginPath();
+  c.moveTo(OPN.x*S,(OPN.y+OPN.h)*S);
+  c.lineTo((OPN.x+OPN.w*.42)*S,OPN.y*S);
+  c.lineTo((OPN.x+OPN.w*.60)*S,OPN.y*S);
+  c.lineTo((OPN.x+2)*S,(OPN.y+OPN.h)*S);
+  c.closePath();c.fill();
+  c.restore();
+  c.strokeStyle='rgba(255,255,255,.32)';c.lineWidth=1;
+  rrPath(c,OPN.x*S,OPN.y*S,OPN.w*S,OPN.h*S,1.9*S);c.stroke();
+
+  // 触摸圈 + 刻字
+  const tx=69.6*S,ty=45*S,tr=6.8*S;
+  c.strokeStyle='rgba(255,255,255,.24)';c.lineWidth=1.6;
+  c.beginPath();c.arc(tx,ty,tr,0,7);c.stroke();
+  c.fillStyle='rgba(255,255,255,.05)';c.beginPath();c.arc(tx,ty,tr*.86,0,7);c.fill();
+  const hs=2.5*S;
+  c.fillStyle='rgba(206,120,112,.42)';
+  c.beginPath();
+  c.moveTo(tx,ty+hs*.85);
+  c.bezierCurveTo(tx-hs*1.35,ty-hs*.15,tx-hs*.72,ty-hs*1.05,tx,ty-hs*.34);
+  c.bezierCurveTo(tx+hs*.72,ty-hs*1.05,tx+hs*1.35,ty-hs*.15,tx,ty+hs*.85);
+  c.closePath();c.fill();
+  c.textAlign='left';
+  c.fillStyle='rgba(214,224,236,.58)';c.font='bold 10px -apple-system,Arial';
+  c.fillText('TOGETHER',58.5*S,34.5*S);
+  c.fillStyle='rgba(214,224,236,.34)';c.font='7.5px -apple-system,Arial';
+  c.fillText('Han EDITION',11*S,51.5*S);
+}
+
+// ===== 几何 =====
+function rrPts(w,h,r,seg){
+  const out=[];
+  const cs=[[w/2-r,h/2-r],[-w/2+r,h/2-r],[-w/2+r,-h/2+r],[w/2-r,-h/2+r]];
+  const a0=[0,Math.PI/2,Math.PI,Math.PI*1.5];
+  for(let i=0;i<4;i++)for(let j=0;j<=seg;j++){
+    const a=a0[i]+j/seg*(Math.PI/2);
+    out.push([cs[i][0]+r*Math.cos(a),cs[i][1]+r*Math.sin(a)]);
+  }
+  return out;
+}
+let BW=182,BH=108,BD=26,BR=15,OUT=[],bodyFaces=[];
+const SHRINK=0.992;          // 前面板略内缩，挡住边缘接缝
+
+// 结构：只有上下两片亚克力 + 四根铜柱，四边全敞开，没有侧壁、没有底壳。
+const T_TOP=2.8,T_BOT=2.8;   // 上盖 2.8mm / 底板 2.8mm
+const POST_XY=[[5,5],[83,5],[5,53],[83,53]];
+
+function ringFaces(outline,zA,zB,c,into,g){
+  for(let i=0;i<outline.length;i++){
+    const j=(i+1)%outline.length;
+    into.push({v:[[outline[i][0],outline[i][1],zA],[outline[i][0],outline[i][1],zB],
+                  [outline[j][0],outline[j][1],zB],[outline[j][0],outline[j][1],zA]],
+               tex:'shell',c,g:g||0});
+  }
+}
+
+function boxFaces(x0,y0,z0,x1,y1,z1,c){
+  const v=[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],
+           [x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]];
+  const f=[[0,3,2,1],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]];
+  return f.map(idx=>({v:idx.map(i=>v[i]),tex:'shell',c,g:1}));
+}
+
+function prismFaces(cx,cy,r,z0,z1,n,c,into){
+  const ring=[];
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2+Math.PI/6;ring.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}
+  into.push({v:ring.map(q=>[q[0],q[1],z0]),tex:'shell',c:c.map(v=>v*0.66),g:2});   // 背面端
+  into.push({v:ring.map(q=>[q[0],q[1],z1]).reverse(),tex:'shell',c,g:2});           // 正面端
+  for(let i=0;i<n;i++){
+    const j=(i+1)%n;
+    const f=0.88+0.12*Math.cos(i/n*Math.PI*2+Math.PI/6);   // 每一面给一点明度差，六棱柱才看得出棱
+    into.push({v:[[ring[i][0],ring[i][1],z1],[ring[i][0],ring[i][1],z0],
+                  [ring[j][0],ring[j][1],z0],[ring[j][0],ring[j][1],z1]],
+               tex:'shell',c:c.map(v=>v*f),g:2});
+  }
+}
+
+function rebuild(){
+  BW=ST.w;BH=ST.h;BD=ST.d;BR=ST.r;
+  panel.width=ST.w*S;panel.height=ST.h*S;
+  pc=panel.getContext('2d');
+  OUT=rrPts(BW,BH,BR,18);
+  bodyFaces=[];
+
+  const zF=BD/2, zFT=BD/2-T_TOP;      // 上盖：外表面 / 内表面
+  const zBB=-BD/2+T_BOT, zB=-BD/2;    // 底板：内表面 / 外表面
+  const top=OUT.map(q=>[q[0]*SHRINK,q[1]*SHRINK]);
+  const bot=OUT;
+  const L=(fx,fy)=>[fx-BW/2,BH/2-fy];  // 图面坐标（左上原点）→ 模型坐标（中心原点）
+
+  // ① 上盖 2.8mm：前面贴面板图，背面朝里，一圈 2.8mm 厚边
+  bodyFaces.push({v:top.map(q=>[q[0],q[1],zF]),tex:'front',c:ST.shell,g:3});
+  bodyFaces.push({v:top.map(q=>[q[0],q[1],zFT]).reverse(),tex:'back',c:[30,33,39],g:3});
+  ringFaces(top,zF,zFT,[32,35,41],bodyFaces,3);
+
+  // ② 底板 2.8mm：内表面朝上（装元件那面），外表面朝下
+  bodyFaces.push({v:bot.map(q=>[q[0],q[1],zBB]),tex:'shell',c:[52,57,64],g:0});
+  bodyFaces.push({v:bot.map(q=>[q[0],q[1],zB]).reverse(),tex:'back',c:ST.back,g:0});
+  ringFaces(bot,zBB,zB,[30,33,39],bodyFaces,0);
+
+  // ③ 四根 M3×20 六角铜柱，撑在两片板之间
+  for(const [fx,fy] of POST_XY){
+    const [cx,cy]=L(fx,fy);
+    prismFaces(cx,cy,2.89,zBB,zFT,6,[138,120,84],bodyFaces);
+  }
+
+  // ④ 板间的东西——四边敞开，转一下就能看见
+  // ESP32：PCB 躺在底板上，排针朝上
+  let [ex,ey]=L(8,10);
+  bodyFaces.push(...boxFaces(ex,ey-25.5,zBB,ex+51.5,ey,zBB+1.6,[28,54,44]));
+  bodyFaces.push(...boxFaces(ex,ey-25.5,zBB+1.6,ex+51.5,ey-22.9,zBB+9.6,[15,16,19]));
+  bodyFaces.push(...boxFaces(ex,ey-2.6,zBB+1.6,ex+51.5,ey,zBB+9.6,[15,16,19]));
+  // 402030 电池
+  let [bx,by]=L(62,44);
+  bodyFaces.push(...boxFaces(bx,by,zBB,bx+20,by+30,zBB+4,[38,56,80]));
+  // TP4056 充电板
+  let [tx,ty]=L(8,54);
+  bodyFaces.push(...boxFaces(tx,ty,zBB,tx+25,ty+16,zBB+1.6,[28,50,42]));
+  // OLED 模块挂在顶板内侧，正对屏窗
+  let [ox,oy]=L(56.1,35.5);
+  bodyFaces.push(...boxFaces(ox,oy,zFT-1.6,ox+27,oy+27,zFT,[23,25,29]));
+
+  document.getElementById('tag').innerHTML=
+    '<b>'+ST.name+'</b><br>'+BW+' × '+BH+' × '+BD+'mm · 圆角 R'+BR+
+    '<br><span style="color:#6f7f96">'+(ST.note||'比一包烟小一圈，单手能握住')+'</span>';
+
+  const [ow,oh]=ST.old;
+  const before=ow*oh, after=BW*BH;
+  const cut=Math.round((1-after/before)*100);
+  document.getElementById('info').innerHTML=
+    '桌面版底座 <span class="was">'+ow+' × '+oh+'</span><br>'+
+    '现在 <b>'+BW+' × '+BH+' × '+BD+' mm</b><br>'+
+    '正面占地 <span class="cut">− '+cut+'%</span><br>'+
+    '<span style="color:#5d6b80">'+(after/100).toFixed(0)+' cm²，'+
+    (ST.note2||'')+'</span>';
+}
+
+function standFaces(ang){
+  if(ang<2)return [];   // 收起时完全藏进机身，不画
+  const HX=0,HY=-BH/2+2,HZ=-BD/2-1.2;
+  const sw=Math.min(66,BW*0.58),sh=Math.min(26,BH*0.38),st=4;
+  const rad=ang*Math.PI/180;
+  // v 向下（负），翻转后朝后下方伸出，末端落在机身底边附近
+  const tf=(u,v,z)=>[HX+u,HY+v*Math.cos(rad)-z*Math.sin(rad),HZ+v*Math.sin(rad)+z*Math.cos(rad)];
+  const c=[[-sw/2,0],[-sw/2,-sh],[sw/2,-sh],[sw/2,0]];
+  const fr=c.map(p=>tf(p[0],p[1],0)),bk=c.map(p=>tf(p[0],p[1],-st));
+  const faces=[];
+  const base=ST.side;
+  faces.push({v:fr.slice().reverse(),tex:'none',c:base});
+  faces.push({v:bk,tex:'none',c:base.map(v=>v*0.9)});
+  for(let i=0;i<4;i++){
+    const j=(i+1)%4;
+    faces.push({v:[fr[i],bk[i],bk[j],fr[j]],tex:'none',c:base});
+  }
+  const hw=sw+6,hh=7,hd=5,hz=HZ+1;
+  const h0=[[-hw/2,HY-hh/2,hz],[-hw/2,HY+hh/2,hz],[hw/2,HY+hh/2,hz],[hw/2,HY-hh/2,hz]];
+  const hc=base.map(v=>v*0.82);
+  faces.push({v:h0.slice().reverse(),tex:'none',c:hc});
+  faces.push({v:h0.map(p=>[p[0],p[1],hz-hd]),tex:'none',c:hc});
+  for(let i=0;i<4;i++){
+    const j=(i+1)%4;
+    faces.push({v:[h0[i],[h0[i][0],h0[i][1],hz-hd],[h0[j][0],h0[j][1],hz-hd],h0[j]],tex:'none',c:hc});
+  }
+  return faces;
+}
+
+function rotY(p,a){const c=Math.cos(a),s=Math.sin(a);return[p[0]*c+p[2]*s,p[1],-p[0]*s+p[2]*c]}
+function rotX(p,a){const c=Math.cos(a),s=Math.sin(a);return[p[0],p[1]*c-p[2]*s,p[1]*s+p[2]*c]}
+function view(p){return rotX(rotY(p,yaw),pitch)}
+function sub(a,b){return[a[0]-b[0],a[1]-b[1],a[2]-b[2]]}
+function cross(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
+function norm(a){const l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l]}
+
+let PX=3;
+function project(p){
+  const q=view(p);
+  const k=1200/(1200-q[2]);
+  return {x:W/2+q[0]*k*PX*zoom,y:H/2+30-q[1]*k*PX*zoom,z:q[2]};
+}
+function drawAffine(img,p0,p1,p2){
+  const w=img.width,h=img.height;
+  const a=(p1.x-p0.x)/w,b=(p1.y-p0.y)/w,c=(p2.x-p0.x)/h,d=(p2.y-p0.y)/h;
+  ctx.save();ctx.transform(a,b,c,d,p0.x,p0.y);ctx.drawImage(img,0,0);ctx.restore();
+}
+function shade(rgb,dot){
+  const b=0.62+0.38*Math.max(0,dot);
+  return `rgb(${Math.min(255,rgb[0]*b)|0},${Math.min(255,rgb[1]*b)|0},${Math.min(255,rgb[2]*b)|0})`;
+}
+function heart(c,cx,cy,r,color){
+  c.fillStyle=color;
+  for(let y=Math.floor(cy-r);y<=Math.ceil(cy+r);y++)
+    for(let x=Math.floor(cx-r);x<=Math.ceil(cx+r);x++){
+      const dx=(x-cx)/r,dy=(y-cy)/r;
+      if(Math.pow(dx*dx+dy*dy-1,3)-dx*dx*dy*dy*dy<=0)c.fillRect(x,y,1,1);
+    }
+}
+
+const LIGHT=[-0.42,0.78,0.46];
+
+// 凸包（Andrew monotone chain），屏幕坐标 y 向下
+function hull(pts){
+  const p=pts.slice().sort((a,b)=>a.x-b.x||a.y-b.y);
+  if(p.length<3)return p;
+  const cr=(o,a,b)=>(a.x-o.x)*(b.y-o.y)-(a.y-o.y)*(b.x-o.x);
+  const lo=[],up=[];
+  for(const q of p){
+    while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],q)>=0)lo.pop();
+    lo.push(q);
+  }
+  for(let i=p.length-1;i>=0;i--){
+    const q=p[i];
+    while(up.length>=2&&cr(up[up.length-2],up[up.length-1],q)>=0)up.pop();
+    up.push(q);
+  }
+  lo.pop();up.pop();
+  return lo.concat(up);
+}
+
+// 参照物：一张标准银行卡（85.6 × 54mm），跟机身并排立着，用来判断真实大小
+function cardRef(){
+  const cw=85.6,ch=54;
+  const cx=-BW/2-cw/2-42, cz=-56;
+  const P=[[cx-cw/2,ch/2,cz],[cx+cw/2,ch/2,cz],[cx+cw/2,-ch/2,cz],[cx-cw/2,-ch/2,cz]].map(project);
+  ctx.save();
+  ctx.beginPath();ctx.moveTo(P[0].x,P[0].y);
+  for(let i=1;i<4;i++)ctx.lineTo(P[i].x,P[i].y);
+  ctx.closePath();
+  ctx.fillStyle='rgba(150,178,210,.07)';ctx.fill();
+  ctx.setLineDash([5,4]);
+  ctx.strokeStyle='rgba(150,178,210,.40)';ctx.lineWidth=1.6;ctx.stroke();
+  ctx.setLineDash([]);
+  const mx=P.reduce((s,p)=>s+p.x,0)/4,my=P.reduce((s,p)=>s+p.y,0)/4;
+  ctx.textAlign='center';
+  ctx.fillStyle='rgba(168,192,222,.55)';
+  ctx.font='13px -apple-system,Arial';
+  ctx.fillText('银行卡 85.6 × 54mm',mx,my+4);
+  ctx.restore();
+}
+
+function frame(now){
+  if(autoRot)yaw+=0.0035;
+  standA+=((standOpen?70:0)-standA)*0.14;
+  ST.draw(pc,S,now,ST);
+
+  PX=Math.min(W/(BW*1.55),H/(BH*2.0));
+  if(showCard)PX*=0.66;
+  ctx.clearRect(0,0,W,H);
+  const bg=ctx.createRadialGradient(W/2,H*0.46,40,W/2,H*0.46,Math.max(W,H)*0.55);
+  bg.addColorStop(0,'#111820');bg.addColorStop(1,'#07090d');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+
+  if(showCard)cardRef();
+
+  // 剪影垫底：圆角由几十个小平面拼成，面与面之间会留下抗锯齿细缝。
+  // 现在两片板之间是空的，这层用近黑填，缝隙露出来像内部阴影而不是背景噪点。
+  if(bodyFaces.length){
+    const all=[];
+    for(const p of bodyFaces[0].v)all.push(project(p));
+    for(const p of bodyFaces[1].v)all.push(project(p));
+    const sil=hull(all);
+    ctx.beginPath();ctx.moveTo(sil[0].x,sil[0].y);
+    for(let i=1;i<sil.length;i++)ctx.lineTo(sil[i].x,sil[i].y);
+    ctx.closePath();
+    ctx.fillStyle='#0a0d12';ctx.fill();
+  }
+
+  const items=[];
+  const fromFront=Math.cos(yaw)>=0;      // 从哪一面看，决定层的先后
+  for(const f of bodyFaces.concat(standFaces(standA))){
+    const n=view(norm(cross(sub(f.v[1],f.v[0]),sub(f.v[2],f.v[0]))));
+    if(n[2]<=0.02)continue;
+    const pts=f.v.map(project);
+    let z=-1e9;for(const p of pts)if(p.z>z)z=p.z;
+    const g=f.g||0;
+    items.push({pts,f,n,z,key:(fromFront?g:3-g)*1000+z});
+  }
+  items.sort((a,b)=>a.key-b.key);
+
+  for(const it of items){
+    const {pts,f,n}=it;
+    const path=()=>{ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);
+      for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i].x,pts[i].y);ctx.closePath()};
+    path();
+    const dot=n[0]*LIGHT[0]+n[1]*LIGHT[1]+n[2]*LIGHT[2];
+    ctx.save();ctx.clip();
+    const soft=f.tex==='shell'?shade(f.c,0.45+Math.max(0,dot)*0.55):shade(f.c,dot);
+    ctx.fillStyle=soft;ctx.fill();
+    if(f.tex!=='front'){ctx.strokeStyle=soft;ctx.lineWidth=f.tex==='shell'?2.4:1;ctx.stroke()}
+    if(f.tex==='front'&&n[2]>0.2){
+      const tl=project([-BW/2*SHRINK,BH/2*SHRINK,BD/2]);
+      const tr=project([BW/2*SHRINK,BH/2*SHRINK,BD/2]);
+      const bl=project([-BW/2*SHRINK,-BH/2*SHRINK,BD/2]);
+      drawAffine(panel,tl,tr,bl);
+      const hl=ctx.createLinearGradient(tl.x,tl.y,bl.x,bl.y);
+      hl.addColorStop(0,'rgba(255,255,255,'+ST.gloss+')');
+      hl.addColorStop(.45,'rgba(255,255,255,0)');
+      hl.addColorStop(1,'rgba(0,0,0,.12)');
+      ctx.fillStyle=hl;ctx.fill();
+      // 边缘一圈亮线，做出塑料件的折边
+      ctx.strokeStyle='rgba(255,255,255,.10)';ctx.lineWidth=2;path();ctx.stroke();
+    }
+    ctx.restore();
+    if(showWire){path();ctx.strokeStyle='rgba(90,200,255,.5)';ctx.lineWidth=1;ctx.stroke()}
+  }
+  requestAnimationFrame(frame);
+}
+rebuild();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
